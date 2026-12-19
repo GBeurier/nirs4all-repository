@@ -18,7 +18,7 @@ SUBMISSION_SCHEMA = "nirs4all-repository/project-submission/v1"
 RECORD_SCHEMA = "nirs4all-repository/project-record/v1"
 BODY_LIMIT = 1 << 20
 FILE_LIMIT = 512 << 10
-ALLOWED_FILES = frozenset({"descriptor.yaml", "pipeline.json", "card.md"})
+ALLOWED_FILES = frozenset({"descriptor.yaml", "pipeline.json", "card.md", "requirements.json"})
 HEX = re.compile(r"[0-9a-f]{64}")
 VERSION = re.compile(r"[0-9A-Za-z][0-9A-Za-z.+_-]{0,63}")
 CLAIMS = {
@@ -56,6 +56,15 @@ def record_identity(pipeline_id: str, version: str) -> str:
     return digest((RECORD_SCHEMA + "\0" + pipeline_id + "\0" + version).encode("utf-8"))
 
 
+def record_metadata(descriptor: PipelineDescriptor) -> dict[str, str]:
+    """Return the record fields fixed by the project protocol and source descriptor."""
+    return {
+        "schema": RECORD_SCHEMA, "pipeline_id": descriptor.id, "pipeline_version": descriptor.version,
+        "framework": descriptor.framework.value, "kind": descriptor.kind.value, "task": descriptor.task.value,
+        "recipe_format": descriptor.recipe.format.value, **CLAIMS,
+    }
+
+
 def content_identity(files: list[dict]) -> str:
     return digest(canonical(sorted((f["relpath"], f["sha256"]) for f in files)))
 
@@ -72,6 +81,19 @@ class Submission:
     file_records: list[dict]
     record_id: str
     content_sha256: str
+
+
+def validate_recipe_sources(descriptor: PipelineDescriptor, files: dict[str, bytes]) -> None:
+    """Apply the same recipe and sidecar selection to submitted and retrieved bytes."""
+    if descriptor.recipe.path != "pipeline.json":
+        raise Refusal(422, "recipe_format_unsupported")
+    if (descriptor.recipe.requirements_path is not None) != ("requirements.json" in files):
+        raise Refusal(422, "recipe_requirements_selection_mismatch")
+    if "requirements.json" in files:
+        try:
+            strict_json(files["requirements.json"])
+        except (ValueError, TypeError, UnicodeError, RecursionError):
+            raise Refusal(422, "requirements_not_strict_json") from None
 
 
 def parse_submission(raw: bytes) -> Submission:
@@ -114,8 +136,7 @@ def parse_submission(raw: bytes) -> Submission:
             raise ValueError
     except Exception:
         raise Refusal(422, "invalid_descriptor") from None
-    if descriptor.recipe.path != "pipeline.json":
-        raise Refusal(422, "recipe_format_unsupported")
+    validate_recipe_sources(descriptor, files)
     if (
         descriptor.governance.status.value != "draft"
         or descriptor.governance.trust.value == "official"

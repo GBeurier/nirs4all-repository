@@ -44,6 +44,8 @@ def _entry(root: Path, pipeline_id: str, base_url: str) -> dict[str, Any]:
     path = pipeline_dir(root, pipeline_id)
 
     files: list[dict[str, Any]] = []
+    if descriptor.recipe.requirements_path:
+        files.append(_file_block(path, descriptor.recipe.requirements_path, base_url, pipeline_id, backend=None, storage="inline", download_url=None))
     card = path / CARD_FILENAME
     if card.is_file():
         files.append(_file_block(path, CARD_FILENAME, base_url, pipeline_id, backend=None, storage="inline", download_url=None))

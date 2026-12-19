@@ -7,6 +7,24 @@ shape but may still change before `1.0`.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
+### Added
+
+- Preserve DAG-ML GraphSpec v1 recipes and their optional `requirements.json`
+  through catalogues and local project records. Install the `dagml` extra
+  for owner validation. Retrieval preserves bytes without installing or
+  executing an extension.
+
+### Changed
+
+- The execution requirements schema admits `dag-ml/graph-spec`. Consumers
+  with a closed set of recipe formats need to opt into this series before
+  using the new format. Existing catalogue recipes are unchanged.
+- Distinguish graph revisions by descriptor and requirements hashes in the
+  download cache. Check the source files against project record metadata
+  before materialization.
+
 ## [0.1.15] - 2026-11-10
 
 ### Fixed

@@ -14,8 +14,9 @@ from typing import Any
 
 from .bridge import Pipeline
 from .manifest import write_manifests
-from .project_protocol import ALLOWED_FILES, HEX, SUBMISSION_SCHEMA, content_identity, digest, record_identity, strict_json
+from .project_protocol import ALLOWED_FILES, HEX, SUBMISSION_SCHEMA, content_identity, digest, record_identity, record_metadata, strict_json, validate_recipe_sources
 from .project_store import directory, read_file
+from .recipes import execution_requirements
 from .store import load_descriptor_bytes
 
 
@@ -92,7 +93,7 @@ class ProjectClient:
         return data
 
     def add(self, bundle_dir: str | Path) -> dict:
-        """Send exact descriptor, declared recipe and optional card; never convert."""
+        """Send the descriptor, recipe, declared requirements and optional card exactly."""
         root = Path(bundle_dir).absolute()
         fd = directory(root)
         try:
@@ -109,6 +110,8 @@ class ProjectClient:
             finally:
                 os.close(recipe_parent)
             files = {"descriptor.yaml": raw, descriptor.recipe.path: recipe}
+            if descriptor.recipe.requirements_path is not None:
+                files["requirements.json"] = read_file(fd, "requirements.json")
             if "card.md" in os.listdir(fd):
                 files["card.md"] = read_file(fd, "card.md")
             # Name unsupported entries for an explicit refusal without opening or
@@ -147,7 +150,13 @@ class ProjectClient:
                     raise ValueError
                 files[entry["relpath"]] = raw
             descriptor = load_descriptor_bytes(files["descriptor.yaml"])
-            if descriptor.recipe.path != "pipeline.json" or record_identity(descriptor.id, descriptor.version) != record_id or content_identity(entries) != record["content_sha256"]:
+            validate_recipe_sources(descriptor, files)
+            if (record["record_id"] != record_id or record_identity(descriptor.id, descriptor.version) != record_id
+                    or content_identity(entries) != record["content_sha256"]
+                    or any(record[key] != value for key, value in record_metadata(descriptor).items())):
+                raise ValueError
+            observations = execution_requirements(strict_json(files["pipeline.json"]), descriptor.framework, descriptor.recipe.format)
+            if observations != record["execution_requirements"]:
                 raise ValueError
         except Exception:
             raise ProjectClientError("invalid_response") from None

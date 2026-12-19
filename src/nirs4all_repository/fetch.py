@@ -4,8 +4,8 @@
 The remote path is used only when a pipeline is not available locally (checkout) or in
 the wheel-bundled catalogue. Downloads are HTTPS-only and verified against the
 published SHA-256 *before* use; cached under ``<cache>/<id>/<recipe_sha256>/`` so a
-changed recipe or new version never reads a stale entry. Uses only the standard
-library — no extra runtime dependency.
+changed recipe gets its own directory. GraphSpec cache paths also distinguish
+descriptor revisions and declared requirements.
 """
 
 from __future__ import annotations
@@ -14,8 +14,10 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from .canonical import sha256_bytes
-from .schema import validate_execution_requirements, validate_index_contract
+from .canonical import is_sha256, sha256_bytes
+from .recipes import execution_requirements, load_recipe_file, load_recipe_text
+from .schema import RecipeFormat, validate_execution_requirements, validate_index_contract
+from .store import load_descriptor_bytes
 
 _TIMEOUT = 30
 
@@ -83,15 +85,37 @@ def materialize_remote(
     if "execution_requirements" in entry:
         validate_execution_requirements(entry["execution_requirements"], framework=entry.get("framework"), recipe_format=recipe.get("format"))
     recipe_sha = str(recipe.get("sha256", "nohash"))
+    block = entry["descriptor"]
+    raw = fetch_verified(block["url"], block.get("sha256") if verify else None, timeout=timeout)
+    descriptor = load_descriptor_bytes(raw)
     target = cache_dir / pipeline_id / recipe_sha
+    # Graphs can be identical across dependency revisions. Preserve previously
+    # materialized bundles and never fill a missing declaration from the cache.
+    requirements = descriptor.recipe.requirements_path
+    if descriptor.recipe.format is RecipeFormat.dagml_graph_spec:
+        if (entry["id"] != descriptor.id or entry["version"] != descriptor.version
+                or recipe["relpath"] != descriptor.recipe.path or recipe.get("format") != descriptor.recipe.format.value):
+            raise FetchError("GraphSpec index differs from descriptor")
+        target = target / sha256_bytes(raw)
+        blocks = [item for item in entry.get("files", []) if item["relpath"] == "requirements.json"]
+        if len(blocks) != int(requirements is not None):
+            raise FetchError("GraphSpec requirements differ from descriptor")
+        if requirements:
+            sidecar = blocks[0]
+            digest = sidecar.get("sha256")
+            if sidecar.get("backend") is not None or sidecar.get("storage") != "inline" or not isinstance(digest, str) or not is_sha256(digest):
+                raise FetchError("GraphSpec requirements must be an inline file with a SHA-256 digest")
+            target = target / digest
     target.mkdir(parents=True, exist_ok=True)
 
     def grab(block: dict[str, Any]) -> None:
-        expected = block.get("sha256") if verify else None
+        expected = block.get("sha256") if verify or block["relpath"] == requirements else None
         data = fetch_verified(block["url"], expected, timeout=timeout)
+        if requirements and block["relpath"] == requirements:
+            load_recipe_text(data.decode("utf-8"), filename=requirements)
         _write(target / block["relpath"], data)
 
-    grab(entry["descriptor"])
+    _write(target / block["relpath"], raw)
     grab(recipe)
     for block in entry.get("files", []):
         is_artifact = block.get("backend") is not None
@@ -99,10 +123,6 @@ def materialize_remote(
             continue
         grab(block)
     if "execution_requirements" in entry:
-        from .recipes import execution_requirements, load_recipe_file
-        from .store import load_descriptor_file
-
-        descriptor = load_descriptor_file(target / entry["descriptor"]["relpath"])
         actual = execution_requirements(load_recipe_file(target / descriptor.recipe.path), descriptor.framework, descriptor.recipe.format)
         if entry["execution_requirements"] != actual:
             raise FetchError("downloaded recipe/descriptor differs from index execution requirements")

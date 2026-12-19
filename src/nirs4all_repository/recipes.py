@@ -150,6 +150,9 @@ def validate_recipe_structure(recipe: Any, fmt: RecipeFormat) -> None:
         validate_dagml_dsl_structure(recipe)
     elif fmt is RecipeFormat.dagml_compiled_artifact:
         validate_dagml_compiled_structure(recipe)
+    elif fmt is RecipeFormat.dagml_graph_spec:
+        if not isinstance(recipe, dict):
+            raise RecipeError("dag-ml GraphSpec must be an object")
     else:  # pragma: no cover - exhaustive over the enum
         raise RecipeError(f"unknown recipe format {fmt!r}")
 
@@ -212,7 +215,7 @@ def recipe_class_refs(recipe: Any, fmt: RecipeFormat) -> list[str]:
         elif isinstance(node, str) and context in {"step", "component"}:
             reference(node)
 
-    walk(recipe, "step" if isinstance(recipe, list) else "root")
+    walk(recipe, "graph" if fmt is RecipeFormat.dagml_graph_spec else "step" if isinstance(recipe, list) else "root")
     return found
 
 

@@ -170,7 +170,7 @@ def _security_refs(recipe: object, fmt: RecipeFormat) -> list[str]:
         ):
             found.append(node)
 
-    walk(recipe, "step" if isinstance(recipe, list) else "root")
+    walk(recipe, "graph" if fmt is RecipeFormat.dagml_graph_spec else "step" if isinstance(recipe, list) else "root")
     return found
 
 

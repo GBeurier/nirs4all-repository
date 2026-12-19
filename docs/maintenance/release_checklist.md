@@ -1,6 +1,6 @@
 # Release checklist — nirs4all-repository
 
-Publishing is via **PyPI Trusted Publishing (OIDC)** (`publish.yml`, on GitHub Release / dispatch).
+Publishing is via **PyPI Trusted Publishing (OIDC)** (`publish.yml`, on published GitHub Release).
 Pushing to `main` never publishes, but **does deploy GitHub Pages** to `repository.nirs4all.org`.
 
 ## Pre-release

@@ -33,8 +33,8 @@
 Pydantic v2 model, `schema_version: 1`. YAML on disk.
 
 Framework and recipe format must belong to the same owner: `nirs4all` accepts
-only `nirs4all/pipeline-config`; `dag-ml` accepts only `dag-ml/pipeline-dsl` or
-`dag-ml/compiled-artifact`. Descriptor admission rejects every other pairing before
+only `nirs4all/pipeline-config`. `dag-ml` accepts `dag-ml/pipeline-dsl`,
+`dag-ml/compiled-artifact` and `dag-ml/graph-spec`. Descriptor admission rejects every other pairing before
 scanning, publication, catalogue generation or strict framework parsing. A claimed
 DAG format cannot enable DAG label exemptions for a nirs4all framework handoff.
 
@@ -61,7 +61,7 @@ authors:                                 # list[Author], required, >= 1
 
 recipe:                                  # Recipe, required
   format: nirs4all/pipeline-config       # enum (see §6): nirs4all/pipeline-config
-                                         #   | dag-ml/pipeline-dsl | dag-ml/compiled-artifact
+                                         #   | dag-ml/pipeline-dsl | dag-ml/compiled-artifact | dag-ml/graph-spec
   path: pipeline.json                    # safe relative path inside the bundle (.json only)
 
 artifacts:                               # list[Artifact], optional — required & non-empty iff kind == fitted
@@ -141,8 +141,8 @@ governance:                              # Governance, optional (defaults shown)
 Content manifest / byte-identity authority. Canonical JSON. **Deterministic**: it
 carries no wall-clock build time — `created_at` is copied from the descriptor (an
 authored date), so regenerating it yields byte-identical output and the freshness check
-holds. `files[]` lists exactly the *data files* `{descriptor.yaml, recipe, card.md,
-artifacts/*}` — it never lists `manifest.json` or `ro-crate-metadata.json` (no
+holds. `files[]` lists exactly the *data files* `{descriptor.yaml, recipe, declared
+requirements.json, card.md, artifacts/*}` — it never lists `manifest.json` or `ro-crate-metadata.json` (no
 self-reference).
 
 ```json
@@ -237,6 +237,44 @@ wheel-bundled copy resolves the same `relpath`s offline under
 | `nirs4all/pipeline-config` | a bare step list, or an object containing exactly one of `pipeline` and `steps`; both aliases together are refused even when equal | structural step checks only; list/alias shape, root fields and nested values are preserved. The legacy 16-character `config_sha256` covers steps only and is not a complete recipe identity or guaranteed framework hash. Optional strict check via `nirs4all.PipelineConfigs` |
 | `dag-ml/pipeline-dsl` | a declared dag-ml DSL list or object | non-empty list/object check only; Repository does not compile it |
 | `dag-ml/compiled-artifact` | a declared compiled artifact containing `graph` and `campaign_template` | required root keys present only; Repository does not validate graph semantics or replay |
+| `dag-ml/graph-spec` | a native DAG-ML GraphSpec v1 | admission requires `dag_ml.validate_graph_json` after the security scan |
+
+### Sharing a native graph
+
+Install the `dagml` extra where you validate or build a GraphSpec catalogue
+(`pip install -e '.[dagml]'` from a checkout, with `dag-ml>=0.12.1,<0.13`).
+Use these fields in the descriptor in section 2.
+
+```yaml
+framework: dag-ml
+recipe:
+  format: dag-ml/graph-spec
+  schema_version: 1
+  path: pipeline.json
+  requirements_path: requirements.json
+```
+
+Omit `requirements_path` if no companion file is needed. Only this format
+accepts the field. Its value must be exactly `requirements.json`. A producer
+can include the package, version and state codec its controller needs in that
+file. Repository checks strict JSON and preserves its bytes under a separate
+SHA-256 digest. The file is an inline catalogue entry and travels with the
+graph through the [project service](PROJECT_SERVICE.md).
+
+Given a `Pipeline` returned by `get` or `ProjectClient.materialize`, read the
+graph and the producer's declarations separately.
+
+```python
+graph = pipeline.to_dagml()
+name = pipeline.descriptor.recipe.requirements_path
+declarations = (pipeline.path / name).read_bytes() if name else None
+```
+
+Repository does not interpret the declarations, install packages, import the
+controller or certify compatibility. The receiving runtime must check its own
+requirements before execution. Graph validation does not compile or run a recipe.
+
+### Common checks
 
 Recipe files must be strict JSON, including parsed values: duplicate object keys,
 non-text keys, non-JSON scalars and non-finite numbers (including `Infinity`, `NaN`
@@ -249,7 +287,8 @@ a repository mapping; an unmapped variant is refused even if rendered-card check
 have been refreshed. Duplicate YAML source keys are refused before any import writes
 or source-git query.
 
-Strict framework checks are opt-in and report warnings; structural acceptance is
+Apart from mandatory GraphSpec admission, strict framework checks are opt-in
+and report warnings. Structural acceptance is
 not proof that a runtime will execute the recipe. Security scanning is deliberately
 separate from contextual dependency observations. It examines import-shaped strings
 and native `n4m:`/`n4m.` references throughout **all step subtrees**, including nested
@@ -299,7 +338,7 @@ the same derived block, specified by
 
 Framework and recipe format come from the validated descriptor; roots are sorted,
 unique import-shaped references in explicit component/recipe-node contexts:
-class/function/instance/enum descriptors, bare steps and DSL/compiled operator
+class/function/instance/enum descriptors, bare steps and DSL, compiled or GraphSpec operator
 descriptors (including ref/type/callable). Ordinary dotted parameter and metadata
 strings do not add roots. This contextual observation traversal does **not** limit
 the conservative security scan described above. Roots are not resolved
@@ -307,7 +346,9 @@ distribution names or an exhaustive dependency list. `python_dependencies` is
 **always unknown**, including when roots are empty: no direct reference detected
 does not mean no dependency. Indirect imports (such as a model factory importing
 torch), symbolic/host operators, aliases and dynamically supplied callables are not
-dependency-resolved. No framework label is translated into an inferred package.
+dependency-resolved. For example, `example:sgd.one_pass` adds no import root.
+The companion `requirements.json` never contributes to `execution_requirements`.
+No framework label is translated into an inferred package.
 The API
 recomputes the block from descriptor and recipe, so it also works for materialized
 remote bundles without a manifest. Descriptors remain v1 with `extra=forbid`;
@@ -388,8 +429,11 @@ __version__: str
    the offline path for recipe pipelines.
 3. **remote** — else read `index.json` (bundled or fetched from `base_url`), download
    the recipe (+ artifacts iff `with_artifacts`), SHA-256-verify, and cache under
-   `~/.cache/nirs4all-repository/<id>/<recipe_sha256>/`. Caching by recipe sha256 (not
-   bare id) means a changed recipe or a new pipeline version never reads a stale entry.
+   `~/.cache/nirs4all-repository/<id>/<recipe_sha256>/`. GraphSpec adds the
+   descriptor SHA-256 and, when declared, the requirements SHA-256 as nested
+   directories. A version change can thus preserve both copies of the same graph.
+   The current index must list the declared companion file exactly once, with
+   an inline digest, even if an earlier download is cached.
 4. `verify=True` (default) recomputes every data-file sha256 before returning; any
    mismatch raises. `schema_version` above the supported window also raises.
 

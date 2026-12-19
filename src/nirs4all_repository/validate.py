@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .manifest import verify_bundle
 from .recipes import RecipeError, load_recipe_file, validate_recipe_structure
-from .schema import PipelineDescriptor
+from .schema import PipelineDescriptor, RecipeFormat
 from .security import scan_pipeline_bundle
 from .store import (
     DESCRIPTOR_FILENAME,
@@ -84,7 +84,22 @@ def validate_pipeline(
     scan = scan_pipeline_bundle(path, descriptor, recipe, extra_allowlist=extra_allowlist)
     report.security_findings.extend(scan.findings)
 
+    if descriptor.recipe.requirements_path is not None:
+        try:
+            load_recipe_file(path / descriptor.recipe.requirements_path)
+        except (OSError, ValueError, UnicodeError):
+            report.errors.append("native requirements are missing or not strict JSON")
+            return report
+
     report.errors.extend(verify_bundle(path, descriptor))
+
+    if report.ok and descriptor.recipe.format is RecipeFormat.dagml_graph_spec:
+        from .native_graph import NativeGraphRefusal, validate_graph_spec
+
+        try:
+            validate_graph_spec(recipe)
+        except NativeGraphRefusal as error:
+            report.errors.append(error.code)
 
     if strict and report.ok:
         report.warnings.extend(_strict_check(recipe, descriptor))

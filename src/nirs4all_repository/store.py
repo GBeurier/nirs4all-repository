@@ -219,6 +219,8 @@ def data_files(pipeline_path: Path, descriptor: PipelineDescriptor) -> list[Path
     are deliberately excluded so checksum coverage is never self-referential.
     """
     files = [pipeline_path / DESCRIPTOR_FILENAME, pipeline_path / descriptor.recipe.path]
+    if descriptor.recipe.requirements_path is not None:
+        files.append(pipeline_path / descriptor.recipe.requirements_path)
     card = pipeline_path / CARD_FILENAME
     if card.is_file():
         files.append(card)

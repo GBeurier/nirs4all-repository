@@ -95,6 +95,7 @@ class RecipeFormat(StrEnum):
     nirs4all_pipeline_config = "nirs4all/pipeline-config"
     dagml_pipeline_dsl = "dag-ml/pipeline-dsl"
     dagml_compiled_artifact = "dag-ml/compiled-artifact"
+    dagml_graph_spec = "dag-ml/graph-spec"
 
 
 EXECUTION_REQUIREMENTS_UNKNOWN = (
@@ -109,7 +110,7 @@ class ExecutionRequirements(BaseModel):
 
     schema_id: Literal["nirs4all-repository.execution-requirements.v1"] = Field(alias="schema")
     framework: Literal["nirs4all", "dag-ml"]
-    recipe_format: Literal["nirs4all/pipeline-config", "dag-ml/pipeline-dsl", "dag-ml/compiled-artifact"]
+    recipe_format: Literal["nirs4all/pipeline-config", "dag-ml/pipeline-dsl", "dag-ml/compiled-artifact", "dag-ml/graph-spec"]
     python_module_roots: list[str]
     unknown: list[str]
 
@@ -237,6 +238,19 @@ class Recipe(BaseModel):
 
     format: RecipeFormat
     path: str
+    schema_version: int | None = Field(default=None, strict=True)
+    requirements_path: Literal["requirements.json"] | None = None
+
+    @model_validator(mode="after")
+    def _native_graph_contract(self) -> Recipe:
+        if self.format is RecipeFormat.dagml_graph_spec:
+            if self.schema_version != 1:
+                raise ValueError("dag-ml/graph-spec requires declared schema_version 1")
+            if self.path == self.requirements_path or not self.path.endswith(".json"):
+                raise ValueError("GraphSpec requires a separate JSON recipe")
+        elif self.schema_version is not None or self.requirements_path is not None:
+            raise ValueError("native graph version/requirements fields require dag-ml/graph-spec")
+        return self
 
     @field_validator("path")
     @classmethod
@@ -411,6 +425,8 @@ class PipelineDescriptor(BaseModel):
 
     @model_validator(mode="after")
     def _kind_artifacts_consistency(self) -> PipelineDescriptor:
+        if self.recipe.requirements_path and any(a.relpath == self.recipe.requirements_path for a in self.artifacts):
+            raise ValueError("recipe requirements cannot also be a fitted artifact")
         if self.kind is Kind.fitted and not self.artifacts:
             raise ValueError("kind=fitted requires at least one artifact")
         if self.kind is Kind.recipe and self.artifacts:

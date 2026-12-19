@@ -14,6 +14,7 @@ from .canonical import write_canonical_json
 from .index import build_index
 from .manifest import write_manifests
 from .recipes import load_recipe_file, validate_recipe_structure
+from .schema import RecipeFormat
 from .security import scan_pipeline_bundle
 from .settings import DEFAULT_BASE_URL
 from .store import (
@@ -36,6 +37,12 @@ def build_catalog(root: Path, *, base_url: str = DEFAULT_BASE_URL, repository_ve
         recipe = load_recipe_file(path / descriptor.recipe.path)
         validate_recipe_structure(recipe, descriptor.recipe.format)
         scan_pipeline_bundle(path, descriptor, recipe).raise_for_findings()
+        if descriptor.recipe.format is RecipeFormat.dagml_graph_spec:
+            from .native_graph import validate_graph_spec
+
+            if descriptor.recipe.requirements_path:
+                load_recipe_file(path / descriptor.recipe.requirements_path)
+            validate_graph_spec(recipe)
         write_manifests(path, descriptor)
     index = build_index(root, base_url=base_url, repository_version=repository_version)
     write_canonical_json(index_path(root), index)

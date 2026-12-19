@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from .manifest import write_manifests
-from .project_protocol import CLAIMS, HEX, RECORD_SCHEMA, Refusal, Submission, canonical, content_identity, digest, record_identity, strict_json
+from .project_protocol import ALLOWED_FILES, CLAIMS, HEX, RECORD_SCHEMA, Refusal, Submission, canonical, content_identity, digest, record_identity, record_metadata, strict_json
 from .validate import validate_pipeline
 
 DISK_FLOOR = 2_147_483_648
@@ -130,10 +130,10 @@ class ProjectStore:
             if record_identity(pid, version) != record_id:
                 raise ValueError
             files = record["files"]
-            if not isinstance(files, list) or len(files) not in (2, 3):
+            if not isinstance(files, list) or not 2 <= len(files) <= len(ALLOWED_FILES):
                 raise ValueError
             names = [f["relpath"] for f in files]
-            if sorted(names) not in (["descriptor.yaml", "pipeline.json"], ["card.md", "descriptor.yaml", "pipeline.json"]):
+            if len(names) != len(set(names)) or not {"descriptor.yaml", "pipeline.json"} <= set(names) <= ALLOWED_FILES:
                 raise ValueError
             if content_identity(files) != record["content_sha256"]:
                 raise ValueError
@@ -227,6 +227,8 @@ class ProjectStore:
             if report.security_findings:
                 raise Refusal(422, "security_refused")
             if report.errors:
+                if report.errors[0] in {"dagml_graph_validator_unavailable", "dagml_graph_validator_unsupported", "dagml_graph_invalid"}:
+                    raise Refusal(422, report.errors[0])
                 raise Refusal(422, "recipe_structure_invalid")
             write_manifests(bundle, descriptor)
             for name, data in submission.files.items():
@@ -234,13 +236,10 @@ class ProjectStore:
                     raise Refusal(422, "digest_mismatch")
             manifest = strict_json((bundle / "manifest.json").read_bytes())
             record = {
-                "schema": RECORD_SCHEMA, "record_id": submission.record_id,
+                **record_metadata(descriptor), "record_id": submission.record_id,
                 "content_sha256": submission.content_sha256, "project_id": project,
                 "stored_by": principal.principal_id, "stored_at": datetime.now(UTC).isoformat(),
-                "pipeline_id": descriptor.id, "pipeline_version": descriptor.version,
-                "framework": descriptor.framework.value, "kind": descriptor.kind.value,
-                "task": descriptor.task.value, "recipe_format": descriptor.recipe.format.value,
-                "files": submission.file_records, "execution_requirements": manifest["execution_requirements"], **CLAIMS,
+                "files": submission.file_records, "execution_requirements": manifest["execution_requirements"],
             }
             (stage / "record.json").write_bytes(canonical(record) + b"\n")
             fsync_tree(stage)

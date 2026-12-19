@@ -26,7 +26,8 @@
       "enum": [
         "nirs4all/pipeline-config",
         "dag-ml/pipeline-dsl",
-        "dag-ml/compiled-artifact"
+        "dag-ml/compiled-artifact",
+        "dag-ml/graph-spec"
       ]
     },
     "python_module_roots": {

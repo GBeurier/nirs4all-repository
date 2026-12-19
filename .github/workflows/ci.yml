@@ -41,7 +41,11 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,dagml]"
+      - name: Validate GraphSpec admission and both recipe transports
+        run: |
+          python -c "from dag_ml import validate_graph_json"
+          python -m pytest -q tests/test_native_graph_spec.py
       - name: Every descriptor is valid (schema + structure + checksums + security)
         run: n4a-repository validate --all
       - name: Generated catalogue is current

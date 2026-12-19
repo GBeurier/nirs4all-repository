@@ -338,7 +338,8 @@ def test_real_http_newline_slug_refused_before_writes(tmp_path, make_catalog, mo
 
 
 def test_documented_local_client_exceptions(tmp_path, make_catalog, monkeypatch):
-    from nirs4all_repository.project_protocol import content_identity, digest, record_identity
+    from nirs4all_repository import get
+    from nirs4all_repository.project_protocol import content_identity, digest, record_identity, record_metadata
 
     monkeypatch.setenv("NIRS4ALL_PROJECT_TOKEN", access.generate_token())
     client = ProjectClient("http://127.0.0.1:8123")
@@ -352,7 +353,10 @@ def test_documented_local_client_exceptions(tmp_path, make_catalog, monkeypatch)
     files = {"descriptor.yaml": descriptor, "pipeline.json": (bundle / "pipeline.json").read_bytes()}
     entries = [{"relpath": name, "sha256": digest(raw), "size_bytes": len(raw), "content_base64": base64.b64encode(raw).decode()}
                for name, raw in files.items()]
-    monkeypatch.setattr(client, "record", lambda _: {"files": entries, "content_sha256": content_identity(entries)})
+    pipe = get(data["id"], root=bundle.parents[1])
+    response = {"files": entries, "content_sha256": content_identity(entries), "record_id": record_id,
+                **record_metadata(pipe.descriptor), "execution_requirements": pipe.execution_requirements()}
+    monkeypatch.setattr(client, "record", lambda _: response)
     destination = tmp_path / "existing"
     destination.mkdir()
     sentinel = destination / "sentinel"

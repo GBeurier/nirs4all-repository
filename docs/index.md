@@ -35,7 +35,8 @@ getting_started
 DESIGN
 SPECIFICATION
 ROADMAP
-maintenance/repository_preset_batch
+maintenance/quality_gates
+maintenance/release_checklist
 PROJECT_SERVICE
 ```
 
