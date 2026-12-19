@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from .._version import __version__
+from ..canonical import is_safe_relpath
 from ..markdown_safe import render_markdown
 from ..settings import DEFAULT_BASE_URL
 from ..store import CARD_FILENAME, load_index, pipeline_dir
@@ -374,6 +375,8 @@ def build_site(root: Path, out_dir: Path, *, base_url: str = DEFAULT_BASE_URL) -
     for pid, entry in index.get("pipelines", {}).items():
         src = pipeline_dir(root, pid)
         recipe_rel = entry["recipe"]["relpath"]
+        if not is_safe_relpath(recipe_rel):
+            raise ValueError(f"invalid recipe path for {pid}")
         recipe_text = (src / recipe_rel).read_text(encoding="utf-8")
         card_path = src / CARD_FILENAME
         card_html = render_markdown(card_path.read_text(encoding="utf-8")) if card_path.is_file() else ""
@@ -385,6 +388,11 @@ def build_site(root: Path, out_dir: Path, *, base_url: str = DEFAULT_BASE_URL) -
         for child in src.iterdir():
             if child.is_file():
                 shutil.copy2(child, data_dir / child.name)
+        # Publish only the declared nested recipe, leaving adjacent files private.
+        recipe_target = data_dir / recipe_rel
+        if recipe_target.parent != data_dir:
+            recipe_target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src / recipe_rel, recipe_target)
 
     # brand assets
     brand_src = root / "assets" / "brand"

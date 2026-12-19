@@ -298,3 +298,24 @@ def test_graph_unicode_escapes_have_a_stable_owner_refusal():
     value["nodes"][0]["id"] = "\ud800"
     with pytest.raises(NativeGraphRefusal, match="dagml_graph_invalid"):
         validate_graph_spec(value)
+
+
+def test_published_graph_preserves_nested_recipe_and_requirements(make_catalog, tmp_path, monkeypatch):
+    pytest.importorskip("dag_ml")
+    from nirs4all_repository.site.build import build_site
+
+    transport = importlib.import_module("nirs4all_repository.fetch")
+    bundle, files = files_for(make_catalog)
+    (bundle / "graphs").mkdir()
+    (bundle / "graphs/notes.txt").write_text("local notes", encoding="utf-8")
+    (bundle / "pipeline.json").rename(bundle / "graphs/workflow.json")
+    (bundle / "descriptor.yaml").write_bytes(files["descriptor.yaml"].replace(b"pipeline.json", b"graphs/workflow.json"))
+    root = bundle.parents[1]
+    build_catalog(root, base_url="https://example.invalid")
+    output = build_site(root, tmp_path / "site")
+    assert not (output / "data/pipelines/demo_pipe/graphs/notes.txt").exists()
+    monkeypatch.setattr(transport, "http_get", lambda url, **kwargs: (output / url.removeprefix("https://example.invalid/")).read_bytes())
+    entry = load_index(root)["pipelines"]["demo_pipe"]
+    downloaded = transport.materialize_remote(entry, tmp_path / "cache")
+    assert (downloaded / "graphs/workflow.json").read_bytes() == files["pipeline.json"]
+    assert (downloaded / "requirements.json").read_bytes() == files["requirements.json"]
