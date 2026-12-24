@@ -213,16 +213,11 @@
       }
     },
     {
-      "class": "n4m.roles.OSC",
-      "params": {
-        "n_components": 1
-      }
-    },
-    {
       "model": {
-        "class": "n4m.roles.PLSDA",
+        "class": "n4m.roles.OPLSDA",
         "params": {
-          "n_components": 15
+          "n_components": 16,
+          "pls_components": 15
         }
       },
       "name": "OPLSDA"

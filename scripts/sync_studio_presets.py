@@ -63,9 +63,12 @@ _DROPPED = {
     f"{_OLD}models.sklearn.ikpls.IKPLS": {"backend"},
     f"{_OLD}models.sklearn.aom_pls.AOMPLSRegressor": {"scale_x"},
 }
-#: The old O-PLS models were an orthogonal filter, then a PLS that scales the filtered spectra again.
-#: ``n4m.roles.OPLS`` and ``OPLSDA`` do not scale again, so the recipe writes the two steps.
-_FILTERED_PLS = {f"{_OLD}models.sklearn.opls.OPLS": "n4m.roles.PLSRegression", f"{_OLD}models.sklearn.oplsda.OPLSDA": "n4m.roles.PLSDA"}
+#: The old O-PLS was an orthogonal filter, then a PLS that scales the filtered spectra again.
+#: ``n4m.roles.OPLS`` does not scale again, so the recipe writes the two steps.
+_FILTERED_PLS = {f"{_OLD}models.sklearn.opls.OPLS": "n4m.roles.PLSRegression"}
+#: The old class filtered with the class numbers 0, 1, 2 as if they were a quantity: the recipe takes the
+#: classifier of n4m, which has one column for each class.
+_OPLSDA = f"{_OLD}models.sklearn.oplsda.OPLSDA"
 
 
 def _with_n4m_classes(node: object) -> object:
@@ -96,6 +99,10 @@ def rewrite_for_n4m(recipe: dict) -> dict:
             # The filter acts on the steps that follow it, so this model comes last.
             filtered += [{"class": "n4m.roles.OSC", "params": {"n_components": params["n_components"]}},
                          {**step, "model": {"class": _FILTERED_PLS[model["class"]], "params": {"n_components": params["pls_components"]}}}]
+        elif isinstance(model, dict) and model.get("class") == _OPLSDA:
+            # n4m counts all components: those of the orthogonal filter, then those of the PLS.
+            kept = model["params"]["pls_components"]
+            steps.append({**step, "model": {"class": "n4m.roles.OPLSDA", "params": {"n_components": model["params"]["n_components"] + kept, "pls_components": kept}}})
         else:
             steps.append(_with_n4m_classes(step))
     return {**recipe, root: steps + filtered}

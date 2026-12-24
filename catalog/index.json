@@ -1488,8 +1488,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "0cd98b38b1f0a86393d490a0f3a646e4316f75361cea6789f414784d93c4cc41",
-        "size_bytes": 5248,
+        "sha256": "9e80be07f5823c2b10992db73a561ca656eeaa4a3a843ac8ea655033f6f0b96c",
+        "size_bytes": 5184,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_pls_classification/pipeline.json"
       },
       "reference": null,

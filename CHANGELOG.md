@@ -49,9 +49,11 @@ identity of a record contains the schema ID, so an old record reads as `corrupt_
 ### Changed
 
 - Write the 26 recipes with the classes of `n4m`, for nirs4all `>=1.11,<1.12`. The old
-  default values are written where those of `n4m` differ. The O-PLS models are now an
-  `OSC` filter followed by a PLS, which is what the old classes computed. Their version
+  default values are written where those of `n4m` differ. The O-PLS model is now an
+  `OSC` filter followed by a PLS, which is what the old class computed. Their version
   is 1.1.0.
+- `studio_ultra_pls_classification` takes `n4m.roles.OPLSDA`, with one column for each class.
+  The old class filtered the spectra with the class numbers 0, 1, 2 as if they were a quantity.
 - The five regression recipes with `SPXYFold` and a choice of preprocessing name the
   splitter first. All choices are compared on the same folds. nirs4all 1.10 refused them.
 - The four `studio_*nonlinear_exploration_*` recipes no longer give a cyclic learning rate.
