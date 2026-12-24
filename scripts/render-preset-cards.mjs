@@ -14,7 +14,7 @@ const icons = { simple_pls: Calculator, fast_result: Zap, simple_trees_boosting:
 const complexityIcons = { starter: Zap, quick: Sparkles, balanced: Gauge, heavy: Boxes, exhaustive: Flame }
 
 /**
- * Render the Repository-owned preset snapshot into the generated cards document.
+ * Render the Recipes-owned preset snapshot into the generated cards document.
  *
  * @param {Uint8Array | string} sourceBytes Exact bytes of `catalog/studio-presets.json`.
  * @returns {string} The `catalog/studio-presets.cards.json` text for those bytes.

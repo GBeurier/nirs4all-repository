@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-import nirs4all_recipes as repository
+import nirs4all_recipes as n4r
 from nirs4all_recipes.builder import build_catalog
 from nirs4all_recipes.schema import PipelineDescriptor
 from nirs4all_recipes.store import DescriptorSyntaxError, load_descriptor_bytes, load_descriptor_file, parse_descriptor_bytes
@@ -37,11 +37,11 @@ def test_owner_file_bytes_remote_and_validation_refuse(tmp_path, monkeypatch, co
     path = tmp_path / "pipelines" / "remote" / "descriptor.yaml"
     path.parent.mkdir(parents=True)
     path.write_bytes(raw)
-    monkeypatch.setattr(repository, "_catalog_root", lambda *a: None)
-    monkeypatch.setattr(repository, "bundled_root", lambda: None)
-    monkeypatch.setattr(repository, "_load_index_any", lambda *a: {"pipelines": {"remote": {"descriptor": {"url": "synthetic"}}}})
-    monkeypatch.setattr(repository._fetch_module, "fetch_verified", lambda *a: raw)
-    for call in (lambda: load_descriptor_bytes(raw), lambda: load_descriptor_file(path), lambda: repository.card("remote")):
+    monkeypatch.setattr(n4r, "_catalog_root", lambda *a: None)
+    monkeypatch.setattr(n4r, "bundled_root", lambda: None)
+    monkeypatch.setattr(n4r, "_load_index_any", lambda *a: {"pipelines": {"remote": {"descriptor": {"url": "synthetic"}}}})
+    monkeypatch.setattr(n4r._fetch_module, "fetch_verified", lambda *a: raw)
+    for call in (lambda: load_descriptor_bytes(raw), lambda: load_descriptor_file(path), lambda: n4r.card("remote")):
         with pytest.raises(DescriptorSyntaxError) as error:
             call()
         assert error.value.code == code

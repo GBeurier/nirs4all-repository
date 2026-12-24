@@ -9,7 +9,7 @@
 
 ## 1. Objectives — what this project is, and is not
 
-`nirs4all-recipes` is the public, versioned **repository of pre-configured, tested
+`nirs4all-recipes` is the public, versioned **collection of pre-configured, tested
 NIRS pipelines** for the nirs4all ecosystem. It has exactly **one job**: be the place
 where a pipeline — a `nirs4all` recipe or a `dag-ml` recipe, with or without fitted
 artifacts — is **stored, described with provenance, validated, secured, and then
@@ -407,7 +407,7 @@ No framework, no bundler, no dataset/heavy imports in the renderer — inline SV
 brand assets copied in. Deployed to GitHub Pages via
 `configure-pages`/`upload-pages-artifact`/`deploy-pages` with a committed
 `CNAME = recipes.nirs4all.org`, `.nojekyll`, and the GoatCounter embed
-(`path: "/repository"`).
+(`path: "/recipes"`).
 
 **Site safety (no stored XSS).** All authored content is treated as untrusted: the
 renderer HTML-escapes every descriptor field, and `card.md` is converted by a *minimal,
@@ -447,7 +447,7 @@ docstrings and a `py.typed` marker.
   is the *source*; benchmarks is the *Arena*.
 - **`nirs4all-studio` / `nirs4all-web` / portable bindings** — consumers of the static
   contract: pick a pre-configured pipeline by name from the UI or a binding.
-- **`nirs4all-org`** — the umbrella landing page; its `repository` ecosystem card links
+- **`nirs4all-org`** — the umbrella landing page; its `recipes` ecosystem card links
   here. **`nirs4all-cockpit`** — already tracks this repo's release/health and gains a
   `pages` target once the site is live.
 

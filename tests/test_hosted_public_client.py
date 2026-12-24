@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
 """Hosted public acquisition uses real owner parsing and exact source bytes.
 
-Transport doubles isolate the Repository boundary; real HTTP/host acceptance is
+Transport doubles isolate the Recipes boundary; real HTTP/host acceptance is
 covered by the Server integration batch, not claimed by these unit tests.
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ from types import ModuleType
 import pytest
 import yaml
 
-import nirs4all_recipes as repository
+import nirs4all_recipes as n4r
 from nirs4all_recipes.bridge import Pipeline
 from nirs4all_recipes.public_client import PublicPreset, PublicPresetError, fetch_public, get_public
 from nirs4all_recipes.store import load_descriptor_bytes
@@ -298,8 +298,8 @@ def test_only_explicit_publication_ids_are_accepted(value, tmp_path):
 
 
 def test_public_facades_return_the_public_handle(hosted, tmp_path):
-    first = repository.get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
-    second = repository.fetch_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
+    first = n4r.get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
+    second = n4r.fetch_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
     assert isinstance(first, PublicPreset) and isinstance(second, PublicPreset)
     assert first.directory == second.directory
 

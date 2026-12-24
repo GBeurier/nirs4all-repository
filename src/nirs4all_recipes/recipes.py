@@ -4,7 +4,7 @@
 The repository validates recipes *structurally* without importing the heavy
 frameworks, so the hermetic CI gate stays dependency-light. Strict, framework-level
 validation via ``nirs4all.PipelineConfigs`` is opt-in; DAG-ML compilation remains
-an owner responsibility, not a Repository check.
+an owner responsibility, not a Recipes check.
 """
 
 from __future__ import annotations

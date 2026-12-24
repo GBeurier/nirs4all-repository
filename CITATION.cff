@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 title: "nirs4all-recipes"
 abstract: >-
-  A curated, versioned repository of pre-configured, tested nirs4all pipeline recipes,
+  A curated, versioned collection of pre-configured, tested nirs4all pipeline recipes,
   loadable by name across the nirs4all ecosystem (Python and the portable R/MATLAB/WASM bindings).
 type: software
 authors:
@@ -15,7 +15,7 @@ url: "https://recipes.nirs4all.org"
 license:
   - CeCILL-2.1
   - AGPL-3.0-or-later
-version: "0.2.0"
+version: "0.3.0"
 keywords:
   - NIRS
   - spectroscopy

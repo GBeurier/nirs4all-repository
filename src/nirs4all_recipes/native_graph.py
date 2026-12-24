@@ -21,7 +21,7 @@ class NativeGraphRefusal(RecipeError):
 def validate_graph_spec(recipe: Any) -> None:
     """Validate a GraphSpec with DAG, without compilation, execution or rewriting.
 
-    Missing owner validation is a refusal for this format. Other Repository
+    Missing owner validation is a refusal for this format. Other Recipes
     formats retain their existing dependency-light structural admission.
     """
     try:

@@ -1,8 +1,8 @@
-# Repository contributor instructions
+# Recipes contributor instructions
 
 ## Recipes and requirements
 
-Repository owns complete recipes, presets, provenance and versioned execution requirements; runtime/compiler owners lower and execute them or explicitly refuse. Preserve parameters, branches, search, targets, scalar types, aliases and mapping order. Storage/static validation is not runtime qualification; keep unknown versions/profiles/operations/artifact versions and dependency coverage explicitly unknown.
+Recipes owns complete recipes, presets, provenance and versioned execution requirements; runtime/compiler owners lower and execute them or explicitly refuse. Preserve parameters, branches, search, targets, scalar types, aliases and mapping order. Storage/static validation is not runtime qualification; keep unknown versions/profiles/operations/artifact versions and dependency coverage explicitly unknown.
 
 Keep recipe security scanning separate from contextual dependency observations. Static structure/security/checksum failures must prevent opt-in strict framework imports. Preserve curated module-root admission, uncertain executable-reference refusals and unqualified native-alias refusals. Complete class paths in `n4m.roles`, `n4m.model_selection` and `n4m.model_selection.aom_search` are admitted; `n4m:pls` and `n4m.SNV` stay refused. The developer allowlist environment override never widens CI/publication. Pickle scanning is heuristic, not a sandbox; fitted artifacts remain opt-in with warnings.
 
@@ -14,7 +14,7 @@ The optional [local project service](docs/PROJECT_SERVICE.md#startup-and-credent
 
 Preserve fixed quiet transport/error diagnostics and bounded descriptor parsing. Keep mandatory POSIX service qualification distinct from optional dependency skips; required mode must fail when its leaf is absent. Throwaway-token negative-control logs remain private and must never use production credentials. Local materialization errors may retain local paths; do not claim a universal client diagnostic guarantee.
 
-Studio preset authoring inversion, snapshot sync, frontend pins and generated rendering remain deferred to the joint maintainer batch. Preserve full-tree recipe parity and unevaluated status; importing a preset does not establish results or model dependencies. `docs/maintenance/repository_preset_batch.md` is historical evidence, not operative instruction authority.
+Studio preset authoring inversion, snapshot sync, frontend pins and generated rendering remain deferred to the joint maintainer batch. Preserve full-tree recipe parity and unevaluated status; importing a preset does not establish results or model dependencies.
 
 ## Commands and licensing
 

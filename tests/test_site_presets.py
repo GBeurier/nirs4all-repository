@@ -33,7 +33,7 @@ def test_static_gallery_uses_shared_cards_and_keeps_variant_links(tmp_path):
     output = build_site(ROOT, tmp_path / "site")
     page = (output / "index.html").read_text(encoding="utf-8")
     assert page.count('class="n4-preset-card"') == 10
-    assert "Additional repository recipes (6)" in page
+    assert "Additional recipes (6)" in page
     studio = json.loads((ROOT / "catalog" / "studio-presets.json").read_text(encoding="utf-8"))
     for preset in studio["presets"]:
         assert preset["name"] in page

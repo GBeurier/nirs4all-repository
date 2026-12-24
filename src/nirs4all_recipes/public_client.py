@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""Explicit anonymous acquisition of hosted experimental Repository recipes.
+"""Explicit anonymous acquisition of hosted experimental recipes.
 
-The optional Server client owns HTTP. Repository validates its own descriptors,
+The optional Server client owns HTTP. Recipes validates its own descriptors,
 recipes and security policy without executing or qualifying the recipe.
 """
 from __future__ import annotations

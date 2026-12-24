@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the Repository V1 surface and probe exact nirs4all train sources."""
+"""Validate the Recipes V1 surface and probe exact nirs4all train sources."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ SCHEMA_VERSION = "n4a.recipes-public-v1-surface/v1"
 
 
 class SurfaceContractError(RuntimeError):
-    """Raised when the declared Repository surface does not match the code."""
+    """Raised when the declared Recipes surface does not match the code."""
 
 
 def _require(condition: bool, message: str) -> None:
@@ -30,13 +30,13 @@ def _require(condition: bool, message: str) -> None:
 
 def _load_contract() -> dict[str, Any]:
     data = json.loads(CONTRACT.read_text(encoding="utf-8"))
-    _require(data.get("schema_version") == SCHEMA_VERSION, "unsupported contract schema")
+    _require(data.get("schema_version") == SCHEMA_VERSION, f"unsupported contract schema, expected {SCHEMA_VERSION}")
     _require(data.get("surface_id") == "nirs4all.recipes.catalog", "unexpected surface id")
     _require(data.get("release_train") == "native-v1-r1-r4", "unexpected release train")
     return data
 
 
-def _load_repository_package() -> Any:
+def _load_recipes_package() -> Any:
     source = str(ROOT / "src")
     if source not in sys.path:
         sys.path.insert(0, source)
@@ -45,9 +45,9 @@ def _load_repository_package() -> Any:
     return nirs4all_recipes
 
 
-def validate_repository_surface(contract: dict[str, Any]) -> dict[str, Any]:
+def validate_recipes_surface(contract: dict[str, Any]) -> dict[str, Any]:
     """Validate the declared package API, dependency window, and recipe set."""
-    package = _load_repository_package()
+    package = _load_recipes_package()
     distribution = contract["distribution"]
     _require(package.__version__ == distribution["version"], "package version differs from contract")
     _require(package.__all__ == contract["public_exports"], "public exports differ from contract")
@@ -91,7 +91,7 @@ def _git(source: Path, *args: str) -> str:
 
 
 def probe_source(contract: dict[str, Any], milestone: str, source: Path) -> dict[str, Any]:
-    """Probe all Repository recipes against one exact nirs4all source checkout."""
+    """Probe all recipes against one exact nirs4all source checkout."""
     expected = contract["nirs4all_integration"]["milestones"].get(milestone)
     _require(expected is not None, f"unknown milestone: {milestone}")
     source = source.resolve()
@@ -107,10 +107,10 @@ def probe_source(contract: dict[str, Any], milestone: str, source: Path) -> dict
     _require(nirs4all.__version__ == expected["version"], f"{milestone}: imported version differs from contract")
     _require(hasattr(nirs4all, "PipelineConfigs"), f"{milestone}: public PipelineConfigs export is missing")
 
-    repository = _load_repository_package()
+    recipes = _load_recipes_package()
     loaded: list[str] = []
     for pipeline_id in contract["nirs4all_integration"]["recipe_ids"]:
-        recipe = repository.get_pipeline(pipeline_id, root=ROOT).to_nirs4all()
+        recipe = recipes.get_pipeline(pipeline_id, root=ROOT).to_nirs4all()
         nirs4all.PipelineConfigs(recipe)
         loaded.append(pipeline_id)
 
@@ -156,7 +156,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument(
         "--surface-only",
         action="store_true",
-        help="Validate the Repository package surface without claiming train compatibility.",
+        help="Validate the Recipes package surface without claiming train compatibility.",
     )
     parser.add_argument("--probe", nargs=2, metavar=("MILESTONE", "PATH"), help=argparse.SUPPRESS)
     return parser.parse_args(argv)
@@ -170,7 +170,7 @@ def main(argv: list[str]) -> int:
             print(json.dumps(probe_source(contract, args.probe[0], Path(args.probe[1])), sort_keys=True))
             return 0
 
-        surface = validate_repository_surface(contract)
+        surface = validate_recipes_surface(contract)
         requested = [milestone for milestone, _ in args.source]
         _require(len(requested) == len(set(requested)), "each milestone may be probed only once")
         expected = list(contract["nirs4all_integration"]["milestones"])

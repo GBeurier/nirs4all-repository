@@ -86,7 +86,7 @@ types, order and complete variant mappings.
 
 ## V1 release-train surface contract
 
-`contracts/public-v1-surface.n4a.json` freezes the Repository exports, provider
+`contracts/public-v1-surface.n4a.json` freezes the Recipes exports, provider
 entry points, bundled nirs4all recipe set, and the exact R1/R2/R3 Python source
 identities. `scripts/check_public_v1_surface.py` validates those three source
 checkouts in isolated interpreter processes and emits one JSON receipt suitable

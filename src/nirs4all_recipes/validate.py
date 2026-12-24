@@ -116,7 +116,7 @@ def _strict_check(recipe: object, descriptor: PipelineDescriptor) -> list[str]:
     if descriptor.framework is Framework.nirs4all:
         try:
             # PipelineConfigs is part of the public nirs4all surface in R1 and the
-            # R2/R3 release candidates. Do not couple Repository to its module layout.
+            # R2/R3 release candidates. Do not couple Recipes to its module layout.
             from nirs4all import PipelineConfigs
         except Exception:
             warnings.append("strict nirs4all check skipped: nirs4all not installed")

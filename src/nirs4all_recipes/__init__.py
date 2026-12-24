@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""nirs4all-recipes — the public, versioned repository of pre-configured NIRS pipelines.
+"""nirs4all-recipes — the public, versioned collection of pre-configured NIRS pipelines.
 
 Resolve pipelines by name (local checkout → wheel-bundled catalogue → remote), inspect
 their metadata, and bridge them to ``nirs4all`` / ``dag-ml``. Importing this package is

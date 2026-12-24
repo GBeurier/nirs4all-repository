@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "nirs4all-recipes"
-description = "Public, versioned repository of pre-configured, tested NIRS pipelines: store, validate, secure and serve nirs4all + dag-ml pipelines by name, across languages."
+description = "Public, versioned collection of pre-configured, tested NIRS pipelines: store, validate, secure and serve nirs4all + dag-ml pipelines by name, across languages."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "CeCILL-2.1 OR AGPL-3.0-or-later"
@@ -14,7 +14,7 @@ authors = [
     { name = "Gregory Beurier", email = "gregory.beurier@cirad.fr" },
 ]
 keywords = [
-    "nirs", "spectroscopy", "pipeline", "repository", "registry", "chemometrics",
+    "nirs", "spectroscopy", "pipeline", "recipes", "registry", "chemometrics",
     "machine-learning", "dag-ml", "provenance", "reproducibility",
 ]
 classifiers = [

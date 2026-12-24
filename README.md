@@ -11,7 +11,7 @@
 > contract are frozen at `schema_version: 1`. Catalogue website:
 > **[recipes.nirs4all.org](https://recipes.nirs4all.org)**.
 
-The public, versioned **repository of pre-configured, tested nirs4all pipelines** —
+The public, versioned **collection of pre-configured, tested nirs4all pipelines** —
 ready-to-run recipes (preprocessing → model → evaluation) stored with provenance,
 validated against reference datasets, and loadable **by name** instead of rebuilt by
 hand. It is the remote, name-addressable layer the ecosystem otherwise lacks.
@@ -19,7 +19,7 @@ hand. It is the remote, name-addressable layer the ecosystem otherwise lacks.
 Part of the [nirs4all ecosystem](https://github.com/GBeurier/nirs4all-ecosystem).
 See also the public [open-source NIRS tools](https://nirs4all.org/open-source-nirs-tools.html)
 hub for the file readers, datasets, methods engine, browser modelling app, reproducible
-pipeline repository, papers archive, benchmarks, and release cockpit.
+pipeline recipes, papers archive, benchmarks, and release cockpit.
 
 ## What it does
 
@@ -48,7 +48,7 @@ pip install "nirs4all-recipes[nirs4all]"
 ```
 
 That extra supports the existing nirs4all 0.10–0.12 line, R1 (`0.13.0`), and the
-R2/R3 `1.0.0rc*` train. Repository itself remains lightweight and can browse or fetch
+R2/R3 `1.0.0rc*` train. Recipes itself remains lightweight and can browse or fetch
 recipes without installing nirs4all.
 
 ```python
@@ -136,20 +136,20 @@ cannot meet the copyleft obligations (contact <nirs4all-admin@cirad.fr>). Bundle
 ### Studio preset catalogue
 
 The main gallery uses the ten default Studio presets, ordered by complexity, with
-separate regression and classification recipe bundles. Existing repository recipes
-remain available under **Additional repository recipes** and through the API.
+separate regression and classification recipe bundles. Existing recipes
+remain available under **Additional recipes** and through the API.
 
-The committed definitions still originate in Studio. Repository serves their content;
-the ownership inversion to Repository as the authoring source remains deferred to the
+The committed definitions still originate in Studio. Recipes serves their content;
+the ownership inversion to Recipes as the authoring source remains deferred to the
 joint Studio/UI batch. The following is the existing maintenance sequence for that
 joint batch, not an instruction to regenerate snapshots during backend-only work.
 First regenerate the shared snapshot with
 `nirs4all-ui/scripts/sync-studio-presets.py --studio ../nirs4all-studio` and update
 the pinned UI artifact in each consumer. Studio's `check:ui-package` checks the
-original YAML hashes; Repository's `build:cards` refuses a snapshot that differs
+original YAML hashes; the `build:cards` script of Recipes refuses a snapshot that differs
 from the shared catalogue consumed by Web.
 
-Then update the Repository bundles from the same Studio checkout:
+Then update the Recipes bundles from the same Studio checkout:
 
 ```bash
 python scripts/sync_studio_presets.py --studio ../nirs4all-studio
@@ -188,5 +188,4 @@ artifact versions explicitly unknown. Dependency coverage is also explicitly unk
 observations use recipe-node reference contexts, exclude ordinary dotted metadata
 and parameter strings, and do not resolve indirect imports or native aliases.
 Storage is not runtime qualification; see
-[`SPECIFICATION.md`](docs/SPECIFICATION.md#derived-execution-requirements) and the
-[batch notes](docs/maintenance/repository_preset_batch.md).
+[`SPECIFICATION.md`](docs/SPECIFICATION.md#derived-execution-requirements).

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later -->
 # nirs4all-recipes
 
-The public, versioned **repository of pre-configured, tested NIRS pipelines** for the
+The public, versioned **collection of pre-configured, tested NIRS pipelines** for the
 nirs4all ecosystem. Store a `nirs4all` or `dag-ml` pipeline — with or without fitted
 artifacts — with provenance, validate and secure it, and serve it **by name** to every
 nirs4all library and tool, across languages, plus a catalogue website at

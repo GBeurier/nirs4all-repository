@@ -31,7 +31,7 @@ The complete, versioned, deployed beta.
 - **Docs** on ReadTheDocs (Sphinx) + this design set.
 - **CI green**: lint + type + validate + freshness + tests + docs + Pages deploy +
   version-guard, all passing. Tag `v0.1.0`.
-- **Ecosystem wiring**: `nirs4all-org` repository card → *Prototype* + link;
+- **Ecosystem wiring**: `nirs4all-org` recipes card → *Prototype* + link;
   `nirs4all-cockpit` gains the `pages` target + link map entry.
 
 ## 0.2.0 — Fitted artifacts at scale
@@ -48,7 +48,7 @@ The complete, versioned, deployed beta.
 - Thin **R / MATLAB / JS-WASM** client packages over the frozen `index.json` contract
   (read + fetch + sha256-verify), mirroring the `nirs4all-formats` binding pattern.
 - A small browser fetch helper shipped from the site for in-page "run this pipeline".
-- `nirs4all-studio` integration: pick a repository pipeline by name from the UI.
+- `nirs4all-studio` integration: pick a recipe by name from the UI.
 
 ## 0.4.0 — Submission & curation
 

@@ -7,6 +7,36 @@ shape but may still change before `1.0`.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+The project is now **nirs4all-recipes**. Its former name, nirs4all-repository, ends with
+0.2.0. The old names are not accepted: there is no alias module, and files or credentials
+with the old names are refused.
+
+### Moving from nirs4all-repository
+
+| | Old name | New name |
+| --- | --- | --- |
+| Distribution | `nirs4all-repository` | `nirs4all-recipes` |
+| Python import | `nirs4all_repository` | `nirs4all_recipes` |
+| Commands | `n4a-repository`, `n4a-repository-project` | `n4a-recipes`, `n4a-recipes-project` |
+| Environment variables | `NIRS4ALL_REPOSITORY_ROOT`, `_CACHE`, `_BASE_URL`, `_ALLOWLIST` | `NIRS4ALL_RECIPES_ROOT`, `_CACHE`, `_BASE_URL`, `_ALLOWLIST` |
+| Cache folder | `~/.cache/nirs4all-repository` | `~/.cache/nirs4all-recipes` |
+| Service route | `/api/repository` | `/api/recipes` |
+| Access service and rights | `repository`, `repository.read`, `repository.add` | `recipes`, `recipes.read`, `recipes.add` |
+| Destination of a hosted publication | `repository` | `recipes` |
+| Derived requirements | `nirs4all-repository.execution-requirements.v1` | `nirs4all-recipes.execution-requirements.v1` |
+| Project submission | `nirs4all-repository/project-submission/v1` | `nirs4all-recipes/project-submission/v1` |
+| Project record | `nirs4all-repository/project-record/v1` | `nirs4all-recipes/project-record/v1` |
+| Public recipe | `repository.project-public-recipe/v1` | `recipes.project-public-recipe/v1` |
+| Surface contract | `n4a.repository-public-v1-surface/v1`, `nirs4all.repository.catalog` | `n4a.recipes-public-v1-surface/v1`, `nirs4all.recipes.catalog` |
+| Website | `https://repository.nirs4all.org` | `https://recipes.nirs4all.org` |
+| Documentation | `https://nirs4all-repository.readthedocs.io` | `https://nirs4all-recipes.readthedocs.io` |
+| Source code | `https://github.com/GBeurier/nirs4all-repository` | `https://github.com/GBeurier/nirs4all-recipes` |
+
+Issue new credentials, and add the private recipes again to an empty project store: the
+identity of a record contains the schema ID, so an old record reads as `corrupt_record`.
+
 ### Added
 
 - `get` and `fetch` accept `server_url` with a token, and `upload` sends a bundle, for

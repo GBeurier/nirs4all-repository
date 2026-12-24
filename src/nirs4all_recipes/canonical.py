@@ -121,7 +121,7 @@ def sha256_file(path: Path) -> str:
 
 
 def nirs4all_config_hash(steps: Any) -> str:
-    """Return Repository's legacy 16-char fingerprint of a step list.
+    """Return the legacy 16-char fingerprint of a step list.
 
     SHA-256 of compact sorted JSON, truncated to 16 hex characters. This is not
     guaranteed to match a framework's processed configuration hash and omits root

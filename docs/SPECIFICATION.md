@@ -235,8 +235,8 @@ wheel-bundled copy resolves the same `relpath`s offline under
 | value | meaning | parsed/validated as |
 |---|---|---|
 | `nirs4all/pipeline-config` | a bare step list, or an object containing exactly one of `pipeline` and `steps`; both aliases together are refused even when equal | structural step checks only; list/alias shape, root fields and nested values are preserved. The legacy 16-character `config_sha256` covers steps only and is not a complete recipe identity or guaranteed framework hash. Optional strict check via `nirs4all.PipelineConfigs` |
-| `dag-ml/pipeline-dsl` | a declared dag-ml DSL list or object | non-empty list/object check only; Repository does not compile it |
-| `dag-ml/compiled-artifact` | a declared compiled artifact containing `graph` and `campaign_template` | required root keys present only; Repository does not validate graph semantics or replay |
+| `dag-ml/pipeline-dsl` | a declared dag-ml DSL list or object | non-empty list/object check only; Recipes does not compile it |
+| `dag-ml/compiled-artifact` | a declared compiled artifact containing `graph` and `campaign_template` | required root keys present only; Recipes does not validate graph semantics or replay |
 | `dag-ml/graph-spec` | a native DAG-ML GraphSpec v1 | admission requires `dag_ml.validate_graph_json` after the security scan |
 
 ### Sharing a native graph
@@ -257,7 +257,7 @@ recipe:
 Omit `requirements_path` if no companion file is needed. Only this format
 accepts the field. Its value must be exactly `requirements.json`. A producer
 can include the package, version and state codec its controller needs in that
-file. Repository checks strict JSON and preserves its bytes under a separate
+file. Recipes checks strict JSON and preserves its bytes under a separate
 SHA-256 digest. The file is an inline catalogue entry and travels with the
 graph through the [project service](PROJECT_SERVICE.md).
 
@@ -270,7 +270,7 @@ name = pipeline.descriptor.recipe.requirements_path
 declarations = (pipeline.path / name).read_bytes() if name else None
 ```
 
-Repository does not interpret the declarations, install packages, import the
+Recipes does not interpret the declarations, install packages, import the
 controller or certify compatibility. The receiving runtime must check its own
 requirements before execution. Graph validation does not compile or run a recipe.
 
@@ -320,7 +320,7 @@ The scan admits the complete import path of a public class in `n4m.roles`,
 `n4m.model_selection` or `n4m.model_selection.aom_search`, such as `n4m.roles.SNV`,
 and counts `n4m` as its Python module root. Every other `n4m` reference is refused as
 an unqualified owner namespace: `n4m:` role references such as `n4m:pls`, and aliases
-such as `n4m.SNV`. Repository does not expand them.
+such as `n4m.SNV`. Recipes does not expand them.
 
 ### Derived execution requirements
 

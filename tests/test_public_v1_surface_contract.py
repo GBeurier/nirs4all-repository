@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""Executable contract for the Repository surface required by the V1 train."""
+"""Executable contract for the Recipes surface required by the V1 train."""
 
 from __future__ import annotations
 
@@ -24,15 +24,15 @@ def _load_checker() -> ModuleType:
     return module
 
 
-def test_public_v1_surface_contract_matches_repository() -> None:
+def test_public_v1_surface_contract_matches_recipes() -> None:
     checker = _load_checker()
     contract = checker._load_contract()
 
-    report = checker.validate_repository_surface(contract)
+    report = checker.validate_recipes_surface(contract)
 
     assert report["distribution"] == {
         "name": "nirs4all-recipes",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "namespace": "nirs4all_recipes",
     }
     assert report["provider_entry_points"] == [
@@ -46,7 +46,7 @@ def test_public_v1_surface_contract_matches_repository() -> None:
 
 def test_frozen_train_recipes_remain_required(monkeypatch) -> None:
     checker = _load_checker()
-    package = checker._load_repository_package()
+    package = checker._load_recipes_package()
     original_list = package.list
 
     @wraps(original_list)
@@ -55,7 +55,7 @@ def test_frozen_train_recipes_remain_required(monkeypatch) -> None:
 
     monkeypatch.setattr(package, "list", without_required_recipe)
     with pytest.raises(checker.SurfaceContractError, match="missing contract recipes"):
-        checker.validate_repository_surface(checker._load_contract())
+        checker.validate_recipes_surface(checker._load_contract())
 
 
 def test_public_v1_surface_contract_pins_exact_python_train() -> None:

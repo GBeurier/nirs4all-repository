@@ -29,7 +29,7 @@ from .presets import load_studio_presets
 
 _GOATCOUNTER = (
     '<script data-goatcounter="https://nirs4all.goatcounter.com/count" '
-    "data-goatcounter-settings='{\"path\": \"/repository\"}' "
+    "data-goatcounter-settings='{\"path\": \"/recipes\"}' "
     'async src="//gc.zgo.at/count.js"></script>'
 )
 _FONTS = (
@@ -92,7 +92,7 @@ def _header(prefix: str) -> str:
         '<div class="spectrum-strip"></div>'
         '<header class="site"><div class="container header-row">'
         f'<a href="{prefix}index.html"><img class="logo" src="{prefix}assets/brand/horizontal.svg" alt="nirs4all-recipes"></a>'
-        '<span class="pill-badge">repository</span><span class="spacer"></span>'
+        '<span class="pill-badge">recipes</span><span class="spacer"></span>'
         '<nav><a href="https://nirs4all.org">nirs4all.org</a>'
         '<a href="https://github.com/GBeurier/nirs4all-recipes">GitHub</a>'
         '<a href="https://nirs4all-recipes.readthedocs.io">Docs</a></nav>'
@@ -216,11 +216,11 @@ def render_index(index: dict[str, Any], base_url: str, studio: dict[str, Any] | 
         legacy = [entry for entry in pipelines if "studio_preset" not in entry.get("tags", [])]
         if legacy:
             links = "".join(f'<li><a href="pipeline/{_esc(entry["id"])}.html">{_esc(entry["name"])}</a></li>' for entry in legacy)
-            additional = f'<details class="additional-recipes"><summary>Additional repository recipes ({len(legacy)})</summary><ul>{links}</ul></details>'
+            additional = f'<details class="additional-recipes"><summary>Additional recipes ({len(legacy)})</summary><ul>{links}</ul></details>'
 
     head = _head(
         "nirs4all-recipes — pre-configured, tested NIRS pipelines",
-        "A public, versioned repository of pre-configured, tested NIRS pipelines for nirs4all and dag-ml — loadable by name, with provenance and validation.",
+        "A public, versioned collection of pre-configured, tested NIRS pipelines for nirs4all and dag-ml — loadable by name, with provenance and validation.",
         base_url,
         "",
         schema={
@@ -228,7 +228,7 @@ def render_index(index: dict[str, Any], base_url: str, studio: dict[str, Any] | 
             "@type": "CollectionPage",
             "name": "nirs4all-recipes",
             "url": f"{base_url.rstrip('/')}/",
-            "description": "A public repository of pre-configured, tested NIRS pipelines for nirs4all and dag-ml.",
+            "description": "A public collection of pre-configured, tested NIRS pipelines for nirs4all and dag-ml.",
             "isPartOf": {"@type": "WebSite", "name": "nirs4all", "url": "https://nirs4all.org/"},
         },
     )

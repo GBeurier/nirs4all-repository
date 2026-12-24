@@ -19,7 +19,7 @@ from .settings import DEFAULT_BASE_URL
 app = typer.Typer(
     add_completion=False,
     no_args_is_help=True,
-    help="The nirs4all pipeline repository: store, validate, secure and serve pipelines.",
+    help="The nirs4all pipeline recipes: store, validate, secure and serve pipelines.",
 )
 
 

@@ -4,7 +4,7 @@
   "release_train": "native-v1-r1-r4",
   "distribution": {
     "name": "nirs4all-recipes",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "namespace": "nirs4all_recipes"
   },
   "public_exports": [

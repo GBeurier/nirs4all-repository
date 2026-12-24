@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""Exact native GraphSpec preservation through Repository's production paths."""
+"""Exact native GraphSpec preservation through the production paths of Recipes."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from pydantic import ValidationError
 if sys.platform == "win32":
     pytest.skip("Project materialization requires POSIX", allow_module_level=True)
 
-import nirs4all_recipes as repository
+import nirs4all_recipes as n4r
 from nirs4all_recipes.builder import build_catalog
 from nirs4all_recipes.native_graph import NativeGraphRefusal, validate_graph_spec
 from nirs4all_recipes.project_client import ProjectClient, ProjectClientError
@@ -233,7 +233,7 @@ def test_packaged_graph_survives_both_transports(make_catalog, tmp_path, monkeyp
         return ((root / "catalog" if url.endswith("/index.json") else bundle) / url.rsplit("/", 1)[-1]).read_bytes()
 
     monkeypatch.setattr(transport, "http_get", get_bytes)
-    remote = repository.get("demo_pipe", cache_dir=tmp_path / "cache")
+    remote = n4r.get("demo_pipe", cache_dir=tmp_path / "cache")
     store = ProjectStore(tmp_path / "store")
     client = ProjectClient.__new__(ProjectClient)
 
