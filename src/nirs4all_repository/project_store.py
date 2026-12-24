@@ -193,6 +193,20 @@ class ProjectStore:
                 records.append({"record_id": name, "error": "corrupt_record"})
         return records
 
+    def resolve(self, project: str, code: str, version: str | None = None) -> dict:
+        """Resolve across the complete project namespace, refusing ambiguity."""
+        matches = []
+        for record in self.list(project):
+            if "error" in record:
+                raise Refusal(409, "corrupt_project")
+            if record["pipeline_id"] == code and (version is None or record["pipeline_version"] == version):
+                matches.append(record)
+        if not matches:
+            raise Refusal(404, "not_found")
+        if len(matches) != 1:
+            raise Refusal(409, "ambiguous_selection")
+        return matches[0]
+
     def _existing(self, project: str, submission: Submission) -> dict | None:
         try:
             record = self.read(project, submission.record_id)

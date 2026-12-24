@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import builtins
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from . import fetch as _fetch_module
 from ._version import __version__
@@ -31,6 +31,9 @@ from .store import (
     pipeline_dir,
 )
 
+if TYPE_CHECKING:
+    from .public_client import PublicPreset
+
 __all__ = [
     "Pipeline",
     "PipelineDescriptor",
@@ -43,6 +46,9 @@ __all__ = [
     "get_pipeline",
     "fetch",
     "get_bundle",
+    "upload",
+    "get_public",
+    "fetch_public",
     "__version__",
 ]
 
@@ -154,13 +160,33 @@ def get(
     cache_dir: str | Path | None = None,
     verify: bool = True,
     with_artifacts: bool = False,
-) -> Pipeline:
+    server_url: str | None = None,
+    token: str | None = None,
+    token_file: str | Path | None = None,
+    ca_file: str | Path | None = None,
+    version: str | None = None,
+    record_id: str | None = None,
+    content_sha256: str | None = None,
+) -> Any:
     """Resolve the pipeline *name* and return a :class:`Pipeline` handle.
 
     Resolution is local-first (a checkout), then the wheel-bundled catalogue, then a
     remote download with SHA-256 verification into the cache.
+
+    With *server_url*, the recipe comes from that private project service only, and the
+    result is a :class:`~nirs4all_repository.project_client.ProjectRecipe`.
     """
     settings = get_settings()
+    if server_url is not None:
+        from .project_client import ProjectClient
+
+        if root is not None or not verify or with_artifacts:
+            raise ValueError("unsupported project options")
+        cache = Path(cache_dir) if cache_dir is not None else settings.cache_dir / "private-projects"
+        return ProjectClient(server_url.rstrip("/") + "/api/repository", token=token, token_file=token_file, ca_file=ca_file).get(
+            name, version=version, record_id=record_id, content_sha256=content_sha256, cache_dir=cache)
+    if any(value is not None for value in (token, token_file, ca_file, version, record_id, content_sha256)):
+        raise ValueError("project options require server_url")
     root_path = Path(root) if root else None
 
     local = _catalog_root(root_path, settings)
@@ -201,13 +227,14 @@ def get_pipeline(
     with_artifacts: bool = False,
 ) -> Pipeline:
     """Return a resolved pipeline through the provider-facing API."""
-    return get(
+    pipeline: Pipeline = get(
         name,
         root=root,
         cache_dir=cache_dir,
         verify=verify,
         with_artifacts=with_artifacts,
     )
+    return pipeline
 
 
 def _descriptor_from_dir(directory: Path, name: str) -> PipelineDescriptor:
@@ -226,9 +253,41 @@ def fetch(
     cache_dir: str | Path | None = None,
     verify: bool = True,
     with_artifacts: bool = False,
+    server_url: str | None = None,
+    token: str | None = None,
+    token_file: str | Path | None = None,
+    ca_file: str | Path | None = None,
+    version: str | None = None,
+    record_id: str | None = None,
+    content_sha256: str | None = None,
 ) -> Path:
     """Materialise the bundle for *name* locally and return its directory path."""
-    return get(name, root=root, cache_dir=cache_dir, verify=verify, with_artifacts=with_artifacts).path
+    path: Path = get(name, root=root, cache_dir=cache_dir, verify=verify, with_artifacts=with_artifacts,
+                     server_url=server_url, token=token, token_file=token_file, ca_file=ca_file, version=version,
+                     record_id=record_id, content_sha256=content_sha256).path
+    return path
+
+
+def upload(bundle_dir: str | Path, *, server_url: str, token: str | None = None,
+           token_file: str | Path | None = None, ca_file: str | Path | None = None) -> dict:
+    """Upload a private project bundle without publishing it."""
+    from .project_client import ProjectClient
+
+    return ProjectClient(server_url.rstrip("/") + "/api/repository", token=token, token_file=token_file, ca_file=ca_file).add(bundle_dir)
+
+
+def get_public(publication_id: str, *, server_url: str, cache_dir: str | Path | None = None,
+               timeout: float = 60.0, ca_bundle: str | Path | None = None) -> PublicPreset:
+    """Acquire an explicit hosted public recipe without private credentials."""
+    from .public_client import get_public as acquire
+
+    return acquire(publication_id, server_url=server_url, cache_dir=cache_dir, timeout=timeout, ca_bundle=ca_bundle)
+
+
+def fetch_public(publication_id: str, *, server_url: str, cache_dir: str | Path | None = None,
+                 timeout: float = 60.0, ca_bundle: str | Path | None = None) -> PublicPreset:
+    """Return the same public preset handle as :func:`get_public`."""
+    return get_public(publication_id, server_url=server_url, cache_dir=cache_dir, timeout=timeout, ca_bundle=ca_bundle)
 
 
 def get_bundle(
@@ -240,10 +299,11 @@ def get_bundle(
     with_artifacts: bool = False,
 ) -> Path:
     """Return a local bundle path through the provider-facing API."""
-    return get(
+    pipeline: Pipeline = get(
         name,
         root=root,
         cache_dir=cache_dir,
         verify=verify,
         with_artifacts=with_artifacts,
-    ).path
+    )
+    return pipeline.path

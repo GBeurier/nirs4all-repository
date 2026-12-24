@@ -7,6 +7,20 @@ shape but may still change before `1.0`.
 
 ## [Unreleased]
 
+### Added
+
+- `get` and `fetch` accept `server_url` with a token, and `upload` sends a bundle, for
+  private project recipes on a loopback or verified HTTPS service. `ProjectClient` gains
+  `principal`, `resolve` and `get`, with pinned identities and a private cache.
+- `get_public` and `fetch_public` acquire an experimental recipe that a project published
+  on a nirs4all-server host, without credentials.
+
+### Changed
+
+- `ProjectClient` takes an explicit token first, then a token file, then
+  `NIRS4ALL_PROJECT_TOKEN`. The environment variable came first before.
+- A token file must belong to the current user and have no other hard link.
+
 ## [0.2.0] - 2026-12-19
 
 ### Added

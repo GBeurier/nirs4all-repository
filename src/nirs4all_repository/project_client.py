@@ -1,23 +1,44 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""Dedicated localhost project client; credentials never come from command lines."""
+"""Project-scoped client for loopback or verified HTTPS owner services."""
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
+import re
+import shutil
+import ssl
 import stat
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from .bridge import Pipeline
 from .manifest import write_manifests
 from .project_protocol import ALLOWED_FILES, HEX, SUBMISSION_SCHEMA, content_identity, digest, record_identity, record_metadata, strict_json, validate_recipe_sources
-from .project_store import directory, read_file
 from .recipes import execution_requirements
 from .store import load_descriptor_bytes
+
+
+def directory(path: Path, *, create: bool = False) -> int:
+    """Use the POSIX private-store directory policy for local files."""
+    if os.name != "posix":
+        raise ProjectClientError("local_files_require_posix")
+    from .project_store import directory as open_directory
+
+    return open_directory(path, create=create)
+
+
+def read_file(fd: int, name: str) -> bytes:
+    """Read a local file without following links."""
+    from .project_store import read_file as read_local_file
+
+    return read_local_file(fd, name)
 
 
 class ProjectClientError(Exception):
@@ -33,16 +54,19 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def _token(token_file: Path | None) -> str:
-    value = os.environ.get("NIRS4ALL_PROJECT_TOKEN")
+def _token(token: str | None, token_file: str | Path | None) -> str:
+    value = token
     if value is None and token_file is not None:
+        if os.name != "posix":
+            raise ProjectClientError("local_files_require_posix")
         try:
             fd = os.open(token_file, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
         except OSError:
             raise ProjectClientError("invalid_token_file") from None
         try:
             info = os.fstat(fd)
-            if not stat.S_ISREG(info.st_mode) or info.st_mode & 0o077 or info.st_size > 1024:
+            if (not stat.S_ISREG(info.st_mode) or info.st_mode & 0o077 or info.st_size > 1024
+                    or info.st_uid != os.getuid() or info.st_nlink != 1):
                 raise ProjectClientError("invalid_token_file")
             with os.fdopen(fd, "rb", closefd=False) as stream:
                 value = stream.read(1025).decode("ascii").strip()
@@ -50,27 +74,56 @@ def _token(token_file: Path | None) -> str:
             raise ProjectClientError("invalid_token_file") from None
         finally:
             os.close(fd)
-    if not value or len(value) > 1024 or any(c.isspace() or ord(c) < 33 or ord(c) > 126 for c in value):
+    if value is None:
+        value = os.environ.get("NIRS4ALL_PROJECT_TOKEN")
+    if not isinstance(value, str) or not value or len(value) > 1024 or any(c.isspace() or ord(c) < 33 or ord(c) > 126 for c in value):
         raise ProjectClientError("missing_or_invalid_token")
     return value
+
+
+@dataclass(frozen=True)
+class ProjectRecipe:
+    """Verified owner bundle and its immutable project identity."""
+
+    path: Path
+    recipe_path: Path
+    requirements_path: Path | None
+    execution_requirements: dict
+    project_id: str
+    record_id: str
+    content_sha256: str
+    code: str
+    version: str
+    recipe_format: str
+    framework: str
 
 
 class ProjectClient:
     """Header-only bearer client with proxies and redirects disabled."""
 
-    def __init__(self, base_url: str, *, token_file: Path | None = None, timeout: float = 35):
+    def __init__(self, base_url: str, *, token: str | None = None, token_file: str | Path | None = None,
+                 ca_file: str | Path | None = None, timeout: float = 35):
         try:
             url = urllib.parse.urlsplit(base_url)
-            if (url.scheme != "http" or url.hostname not in {"127.0.0.1", "::1", "localhost"} or url.username is not None
-                    or url.password is not None or url.path not in ("", "/") or "?" in base_url or "#" in base_url
-                    or any(ord(c) < 33 or ord(c) > 126 for c in base_url) or url.port is None or not 1 <= url.port <= 65535):
+            loopback = url.scheme == "http" and url.hostname in {"127.0.0.1", "::1", "localhost"} and url.port is not None
+            if (not url.hostname or not (url.scheme == "https" or loopback)
+                    or url.username is not None or url.password is not None or "?" in base_url or "#" in base_url
+                    or not re.fullmatch(r"(?:/[A-Za-z0-9._~-]+)*/?", url.path)
+                    or any(part in {".", ".."} for part in url.path.split("/"))
+                    or any(ord(c) < 33 or ord(c) > 126 for c in base_url)
+                    or (url.port is not None and not 1 <= url.port <= 65535)):
                 raise ValueError
         except ValueError:
             raise ProjectClientError("invalid_loopback_url") from None
         self._base = base_url.rstrip("/")
-        self._credential = _token(token_file)
+        self._credential = _token(token, token_file)
         self._timeout = timeout
-        self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
+        try:
+            context = ssl.create_default_context(cafile=str(ca_file) if ca_file is not None else None)
+        except (OSError, ValueError):
+            raise ProjectClientError("invalid_ca_file") from None
+        self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect(),
+                                                  urllib.request.HTTPSHandler(context=context))
 
     def _request(self, method: str, path: str, body: dict | None = None) -> dict:
         try:
@@ -135,7 +188,81 @@ class ProjectClient:
             raise ProjectClientError("invalid_record_id")
         return self._request("GET", "/v1/records/" + record_id)
 
-    def materialize(self, record_id: str, dest: str | Path) -> Pipeline:
+    def principal(self) -> str:
+        """Return the project authenticated by the owner service."""
+        project = self._request("GET", "/v1/principal").get("project_id")
+        if not isinstance(project, str) or not re.fullmatch(r"[a-z0-9_-]{1,63}", project):
+            raise ProjectClientError("invalid_response")
+        return project
+
+    def resolve(self, code: str, *, version: str | None = None) -> dict:
+        """Resolve a code and optional exact descriptor version at the owner."""
+        if not isinstance(code, str) or not re.fullmatch(r"[a-z0-9_]{1,128}", code):
+            raise ProjectClientError("invalid_code")
+        if version is not None and (not isinstance(version, str) or not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z.+_-]{0,63}", version)):
+            raise ProjectClientError("invalid_version")
+        return self._request("GET", "/v1/resolve/" + code + ("/" + version if version is not None else ""))
+
+    def get(self, code: str, *, version: str | None = None, record_id: str | None = None,
+            content_sha256: str | None = None, cache_dir: str | Path) -> ProjectRecipe:
+        """Fetch an immutable bundle into a private, service/project-scoped cache."""
+        project = self.principal()
+        selected = self.record(record_id) if record_id is not None else self.resolve(code, version=version)
+        try:
+            rid = selected["record_id"]
+            content = selected["content_sha256"]
+            if (not HEX.fullmatch(rid) or not HEX.fullmatch(content) or selected["project_id"] != project
+                    or selected["pipeline_id"] != code or (version is not None and selected["pipeline_version"] != version)
+                    or (record_id is not None and rid != record_id)
+                    or (content_sha256 is not None and content != content_sha256)):
+                raise ValueError
+        except (KeyError, TypeError, ValueError):
+            raise ProjectClientError("identity_mismatch") from None
+        root = Path(cache_dir).absolute()
+        fd = directory(root, create=True)
+        try:
+            if os.fstat(fd).st_mode & 0o077:
+                raise ProjectClientError("cache_not_private")
+        finally:
+            os.close(fd)
+        namespace = hashlib.sha256((self._base + "\0" + project).encode()).hexdigest()
+        parent = root / namespace
+        fd = directory(parent, create=True)
+        try:
+            if os.fstat(fd).st_mode & 0o077:
+                raise ProjectClientError("cache_not_private")
+        finally:
+            os.close(fd)
+        stage = Path(tempfile.mkdtemp(prefix=".stage-", dir=parent))
+        target = parent / rid
+        try:
+            pipeline = self.materialize(rid, stage / "bundle", expected_project=project, expected_content=content,
+                                        expected_record=selected)
+            try:
+                os.rename(pipeline.path, target)
+            except OSError:
+                # Never trust a pre-existing cache entry: verify exact bytes against
+                # the newly verified transfer before reusing it.
+                existing = directory(target)
+                try:
+                    if os.fstat(existing).st_mode & 0o077:
+                        raise ProjectClientError("cache_not_private")
+                    for item in selected["files"]:
+                        raw = read_file(existing, item["relpath"])
+                        if len(raw) != item["size_bytes"] or digest(raw) != item["sha256"]:
+                            raise ProjectClientError("cache_corrupt")
+                finally:
+                    os.close(existing)
+            descriptor = pipeline.descriptor
+            return ProjectRecipe(target, target / descriptor.recipe.path,
+                                 target / descriptor.recipe.requirements_path if descriptor.recipe.requirements_path else None,
+                                 selected["execution_requirements"], project, rid, content, code,
+                                 selected["pipeline_version"], selected["recipe_format"], selected["framework"])
+        finally:
+            shutil.rmtree(stage, ignore_errors=True)
+
+    def materialize(self, record_id: str, dest: str | Path, *, expected_project: str | None = None,
+                    expected_content: str | None = None, expected_record: dict | None = None) -> Pipeline:
         """Verify source digests and construct a Pipeline directly, with no fallback."""
         record = self.record(record_id)
         try:
@@ -158,6 +285,17 @@ class ProjectClient:
             observations = execution_requirements(strict_json(files["pipeline.json"]), descriptor.framework, descriptor.recipe.format)
             if observations != record["execution_requirements"]:
                 raise ValueError
+            if ((expected_project is not None and record["project_id"] != expected_project)
+                    or (expected_content is not None and record["content_sha256"] != expected_content)
+                    or (expected_record is not None and any(record[key] != expected_record[key] for key in
+                        ("project_id", "pipeline_id", "pipeline_version", "execution_requirements")))):
+                raise ValueError
+            if expected_record is not None:
+                def metadata(items: list[dict]) -> list[dict]:
+                    return [{k: entry[k] for k in ("relpath", "sha256", "size_bytes")} for entry in items]
+
+                if metadata(entries) != metadata(expected_record["files"]):
+                    raise ValueError
         except Exception:
             raise ProjectClientError("invalid_response") from None
         dest = Path(dest)

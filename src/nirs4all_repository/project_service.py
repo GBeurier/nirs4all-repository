@@ -68,10 +68,11 @@ class ProjectService:
         if method == "GET" and path == "/healthz" and not scope.get("query_string"):
             return 200, {"status": "ok"}
         record_match = re.fullmatch(r"/v1/records/([0-9a-f]{64})", path)
+        resolve_match = re.fullmatch(r"/v1/resolve/([a-z0-9_]{1,128})(?:/([0-9A-Za-z][0-9A-Za-z.+_-]{0,63}))?", path)
         right = None
         if path == "/v1/records" and method in ("GET", "POST"):
             right = "repository.read" if method == "GET" else "repository.add"
-        elif record_match and method == "GET":
+        elif (record_match or resolve_match or path == "/v1/principal") and method == "GET":
             right = "repository.read"
         headers: dict[bytes, list[bytes]] = {}
         for key, value in scope.get("headers", []):
@@ -122,6 +123,10 @@ class ProjectService:
                 return await asyncio.to_thread(self._add, principal, bytes(data))
         if record_match:
             return 200, await asyncio.to_thread(self.store.read, principal.project_id, record_match[1], include_files=True)
+        if resolve_match:
+            return 200, await asyncio.to_thread(self.store.resolve, principal.project_id, resolve_match[1], resolve_match[2])
+        if path == "/v1/principal":
+            return 200, {"project_id": principal.project_id}
         return 200, {"records": await asyncio.to_thread(self.store.list, principal.project_id)}
 
     def _add(self, principal: Any, raw: bytes) -> tuple[int, dict]:

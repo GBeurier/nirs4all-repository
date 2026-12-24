@@ -234,7 +234,7 @@ def test_client_private_file_and_invalid_urls(tmp_path, monkeypatch):
     with pytest.raises(ProjectClientError, match="invalid_token_file"):
         ProjectClient("http://localhost:8123", token_file=token_file)
     monkeypatch.setenv("NIRS4ALL_PROJECT_TOKEN", access.generate_token())
-    for url in ("http://example.org:80", "https://localhost:8123", "http://localhost:8123?token=x", "http://x@localhost:8123", "http://localhost:8123/#token=x"):
+    for url in ("http://example.org:80", "http://localhost", "http://localhost:8123?token=x", "http://x@localhost:8123", "http://localhost:8123/#token=x"):
         with pytest.raises(ProjectClientError, match="invalid_loopback_url"):
             ProjectClient(url)
 

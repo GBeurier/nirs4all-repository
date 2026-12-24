@@ -241,18 +241,57 @@ pipeline = client.materialize(record_id, Path("/private/new-destination"))
 pipeline.verify()
 ```
 
-The environment token takes precedence. URLs must be loopback HTTP with an explicit
-port and no userinfo, path, query or fragment. Proxies and redirects are disabled;
-a redirect raises `ProjectClientError` without forwarding the bearer. HTTP refusals
-are available in its `status` and structured `response`, not in exception text.
+An explicit `token` takes precedence over a private `token_file`, then over the
+`NIRS4ALL_PROJECT_TOKEN` environment variable. HTTP is restricted to loopback with
+an explicit port. HTTPS owner mounts such as `https://example.org/api/repository`
+use normal certificate and hostname verification; `ca_file` adds a trusted CA.
+URLs reject userinfo, query, fragment and unsafe paths. Proxies and redirects are
+disabled; a redirect raises `ProjectClientError` without forwarding the bearer. HTTP
+refusals are available in its `status` and structured `response`, not in exception
+text. Local bundle, token-file and cache operations use the POSIX private-file
+profile; other platforms are not qualified for materialization.
 `add` reads the declared recipe unchanged, so YAML reaches the server for an explicit
 refusal. Generated local manifests are excluded. Before creating the destination,
 `materialize` checks the requested record ID, record schema and fixed project
 claims. It verifies pipeline ID and version, framework, kind, task, recipe format,
 file selection, digests and static execution observations against the sources.
 It recreates owner manifests and returns `Pipeline` directly without resolving a
-public name. The destination must be new. Neither client nor service is exported
-through the frozen package `__all__`.
+public name. The destination must be new.
+
+The owner endpoints `/v1/principal` and `/v1/resolve/{code}[/version]` require
+`repository.read`. Resolution scans the complete project namespace and refuses
+ambiguity; the version is the exact descriptor version. A pinned, private cached
+retrieval is:
+
+```python
+recipe = client.get(record["pipeline_id"], version=record["pipeline_version"],
+                    record_id=record["record_id"], content_sha256=record["content_sha256"],
+                    cache_dir=Path("/private/cache"))
+print(recipe.recipe_path, recipe.requirements_path, recipe.execution_requirements)
+```
+
+`ProjectRecipe` exposes those paths and requirements, `path`, `project_id`,
+`record_id`, `content_sha256`, `code`, `version`, `framework` and `recipe_format`.
+Files are verified and published atomically from private staging, scoped to service,
+verified project and record. Transport does not qualify a run.
+
+The package functions `get` and `fetch` do the same when they receive a platform
+`server_url`, a token or token file, and optionally a version and pinned identities;
+they append `/api/repository`. Without `cache_dir` they use the `private-projects`
+directory of the configured cache. Private requests never fall back to the public
+catalogue. `upload(bundle_dir, server_url=..., token=...)` adds project content and
+does not publish it. Calls without `server_url` keep their catalogue behavior.
+
+## Hosted public recipes
+
+`get_public(publication_id, server_url=...)`, and `fetch_public` under its other name,
+acquire one experimental recipe that a project published on a nirs4all-server host.
+They need no token and require the optional `nirs4all-server` client. Every call asks
+the server for the current publication, also on a cache hit, so a withdrawn recipe is
+refused. The returned `PublicPreset` has `directory`, `publication_id`, `record` and
+`load()`, which checks the local bytes again and returns the `Pipeline`. Refusals raise
+`PublicPresetError`. The recipe stays labelled experimental and functionally
+unvalidated.
 
 `ProjectClientError` covers transport failures, HTTP refusals and invalid remote
 responses. Local bundle and destination operations retain their Python/owner
@@ -269,8 +308,8 @@ local materialization may leave a partial destination; the caller handles it.
 ## Qualification
 
 Run the owner/offline suite in the normal package environment. Without the optional
-access leaf, the two service test modules (`test_project_service.py` and
-`test_project_loopback.py`) use `pytest.importorskip`; all owner descriptor tests
+access leaf, the three service test modules (`test_project_service.py`,
+`test_project_loopback.py` and `test_project_https.py`) use `pytest.importorskip`; all owner descriptor tests
 still run. The existing CI-shaped command remains:
 
 ```bash

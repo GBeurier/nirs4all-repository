@@ -19,6 +19,9 @@
     "get_pipeline",
     "fetch",
     "get_bundle",
+    "upload",
+    "get_public",
+    "fetch_public",
     "__version__"
   ],
   "callable_signatures": {
@@ -26,10 +29,13 @@
     "list": "(*, framework: 'str | None' = None, task: 'str | None' = None, tag: 'str | None' = None, kind: 'str | None' = None, trust: 'str | None' = None, root: 'str | Path | None' = None) -> 'builtins.list[dict[str, Any]]'",
     "get_pipeline_list": "(*, framework: 'str | None' = None, task: 'str | None' = None, tag: 'str | None' = None, kind: 'str | None' = None, trust: 'str | None' = None, root: 'str | Path | None' = None) -> 'builtins.list[dict[str, Any]]'",
     "card": "(name: 'str', *, root: 'str | Path | None' = None) -> 'dict[str, Any]'",
-    "get": "(name: 'str', *, root: 'str | Path | None' = None, cache_dir: 'str | Path | None' = None, verify: 'bool' = True, with_artifacts: 'bool' = False) -> 'Pipeline'",
+    "get": "(name: 'str', *, root: 'str | Path | None' = None, cache_dir: 'str | Path | None' = None, verify: 'bool' = True, with_artifacts: 'bool' = False, server_url: 'str | None' = None, token: 'str | None' = None, token_file: 'str | Path | None' = None, ca_file: 'str | Path | None' = None, version: 'str | None' = None, record_id: 'str | None' = None, content_sha256: 'str | None' = None) -> 'Any'",
     "get_pipeline": "(name: 'str', *, root: 'str | Path | None' = None, cache_dir: 'str | Path | None' = None, verify: 'bool' = True, with_artifacts: 'bool' = False) -> 'Pipeline'",
-    "fetch": "(name: 'str', *, root: 'str | Path | None' = None, cache_dir: 'str | Path | None' = None, verify: 'bool' = True, with_artifacts: 'bool' = False) -> 'Path'",
-    "get_bundle": "(name: 'str', *, root: 'str | Path | None' = None, cache_dir: 'str | Path | None' = None, verify: 'bool' = True, with_artifacts: 'bool' = False) -> 'Path'"
+    "fetch": "(name: 'str', *, root: 'str | Path | None' = None, cache_dir: 'str | Path | None' = None, verify: 'bool' = True, with_artifacts: 'bool' = False, server_url: 'str | None' = None, token: 'str | None' = None, token_file: 'str | Path | None' = None, ca_file: 'str | Path | None' = None, version: 'str | None' = None, record_id: 'str | None' = None, content_sha256: 'str | None' = None) -> 'Path'",
+    "get_bundle": "(name: 'str', *, root: 'str | Path | None' = None, cache_dir: 'str | Path | None' = None, verify: 'bool' = True, with_artifacts: 'bool' = False) -> 'Path'",
+    "upload": "(bundle_dir: 'str | Path', *, server_url: 'str', token: 'str | None' = None, token_file: 'str | Path | None' = None, ca_file: 'str | Path | None' = None) -> 'dict'",
+    "get_public": "(publication_id: 'str', *, server_url: 'str', cache_dir: 'str | Path | None' = None, timeout: 'float' = 60.0, ca_bundle: 'str | Path | None' = None) -> 'PublicPreset'",
+    "fetch_public": "(publication_id: 'str', *, server_url: 'str', cache_dir: 'str | Path | None' = None, timeout: 'float' = 60.0, ca_bundle: 'str | Path | None' = None) -> 'PublicPreset'"
   },
   "provider_entry_points": [
     "get_pipeline_list",
