@@ -36,7 +36,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dagml = ["dag-ml>=0.12.1,<0.13"]
+dagml = ["dag-ml>=0.13,<0.14"]
 project-service = ["nirs4all-access>=0.1,<0.2", "uvicorn>=0.30,<1"]
 # Strict, framework-level recipe validation + functional evaluation against a
 # reference dataset. Lazy-imported; the package works without these installed.

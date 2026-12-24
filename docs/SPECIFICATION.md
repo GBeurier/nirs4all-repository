@@ -243,7 +243,7 @@ wheel-bundled copy resolves the same `relpath`s offline under
 ### Sharing a native graph
 
 Install the `dagml` extra where you validate or build a GraphSpec catalogue
-(`pip install -e '.[dagml]'` from a checkout, with `dag-ml>=0.12.1,<0.13`).
+(`pip install -e '.[dagml]'` from a checkout, with `dag-ml>=0.13,<0.14`).
 Use these fields in the descriptor in section 2.
 
 ```yaml
