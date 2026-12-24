@@ -60,11 +60,11 @@
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 848,
-      "dagml:sha256": "e84df5a138b15d7c500e8038461f232e6b8e36729a174079ef8949c3c12ac650",
+      "contentSize": 790,
+      "dagml:sha256": "c60913102432923e43e900693ebf0c4b46b85df6cc5e0cac3062e5107316c880",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "e84df5a138b15d7c500e8038461f232e6b8e36729a174079ef8949c3c12ac650"
+      "sha256": "c60913102432923e43e900693ebf0c4b46b85df6cc5e0cac3062e5107316c880"
     }
   ]
 }

@@ -59,7 +59,9 @@ identity of a record contains the schema ID, so an old record reads as `corrupt_
 - The four `studio_*nonlinear_exploration_*` recipes no longer give a cyclic learning rate.
   The Torch controller of nirs4all never read these options and refuses them.
 - The AOM-PLS classifier is `n4m.roles.AOMPLSDA`, new in Methods 1.11, with the same number
-  of components.
+  of components. The regression model is `n4m.roles.AOMPLS`. It tries the operators of the AOM
+  paper with 5 folds, the defaults of Methods 1.11, and no longer names `scale_x`, which never
+  had an effect.
 - The `nirs4all` extra asks for nirs4all `>=1.11,<1.12`. The support of the versions 0.10 to
   1.0.0rc2 ends, with the pinned source trees in `contracts/public-v1-surface.n4a.json`.
   `scripts/check_public_v1_surface.py` loads every nirs4all recipe with the installed nirs4all.

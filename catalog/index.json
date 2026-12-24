@@ -607,8 +607,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "3b2bfe98d4f81f1e367a2f37f2fd0b095394d3a949262674c5c19799afb81e9a",
-        "size_bytes": 4841,
+        "sha256": "40139412a25d4f3a9f3e5513d2f7fd89ca0d51b8870f357f7e8e43d5cbee4af8",
+        "size_bytes": 4783,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_pls_regression/pipeline.json"
       },
       "reference": null,
@@ -1016,8 +1016,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "e84df5a138b15d7c500e8038461f232e6b8e36729a174079ef8949c3c12ac650",
-        "size_bytes": 848,
+        "sha256": "c60913102432923e43e900693ebf0c4b46b85df6cc5e0cac3062e5107316c880",
+        "size_bytes": 790,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_fast_result_regression/pipeline.json"
       },
       "reference": null,
@@ -1690,8 +1690,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "ff6d007305f340d5b44d4e68bcdd2ce02e003d2492eca452ba291f2b4f56229f",
-        "size_bytes": 5710,
+        "sha256": "8c60ff735ab5a18dfc04956ffe5f8c34c98262f2d3459080a8d001951f7cbb40",
+        "size_bytes": 5652,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_slow_regression/pipeline.json"
       },
       "reference": null,

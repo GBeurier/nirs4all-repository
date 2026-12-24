@@ -55,10 +55,14 @@ N4M_CLASSES: dict[str, tuple[str, dict]] = {
     f"{_OLD}splitters.splitters.SPXYFold": ("n4m.roles.SPXYFold", {}),
     f"{_OLD}models.sklearn.plsda.PLSDA": ("n4m.roles.PLSDA", {"n_components": 5}),
     f"{_OLD}models.sklearn.ikpls.IKPLS": ("n4m.roles.PLSRegression", {"n_components": 10}),
-    f"{_OLD}models.sklearn.aom_pls.AOMPLSRegressor": ("n4m.model_selection.aom_search.AOMPLSRegressor", {}),
+    f"{_OLD}models.sklearn.aom_pls.AOMPLSRegressor": ("n4m.roles.AOMPLS", {}),
 }
-#: Old parameters without a counterpart: they chose a backend, or a random state that the class never used.
-_DROPPED = {f"{_OLD}splitters.splitters.SPXYFold": {"random_state"}, f"{_OLD}models.sklearn.ikpls.IKPLS": {"backend"}}
+#: Old parameters without a counterpart: they chose a backend, or the class never used them.
+_DROPPED = {
+    f"{_OLD}splitters.splitters.SPXYFold": {"random_state"},
+    f"{_OLD}models.sklearn.ikpls.IKPLS": {"backend"},
+    f"{_OLD}models.sklearn.aom_pls.AOMPLSRegressor": {"scale_x"},
+}
 #: The old O-PLS models were an orthogonal filter, then a PLS that scales the filtered spectra again.
 #: ``n4m.roles.OPLS`` and ``OPLSDA`` do not scale again, so the recipe writes the two steps.
 _FILTERED_PLS = {f"{_OLD}models.sklearn.opls.OPLS": "n4m.roles.PLSRegression", f"{_OLD}models.sklearn.oplsda.OPLSDA": "n4m.roles.PLSDA"}

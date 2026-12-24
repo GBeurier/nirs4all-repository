@@ -231,10 +231,9 @@
     },
     {
       "model": {
-        "class": "n4m.model_selection.aom_search.AOMPLSRegressor",
+        "class": "n4m.roles.AOMPLS",
         "params": {
-          "center_x": true,
-          "scale_x": false
+          "center_x": true
         }
       },
       "name": "AOM-PLS-Finetuned",
