@@ -37,6 +37,7 @@ with the old names are refused.
 
 Issue new credentials, and add the private recipes again to an empty project store: the
 identity of a record contains the schema ID, so an old record reads as `corrupt_record`.
+`n4a-recipes build` updates the index of a catalogue folder made with 0.2.0.
 
 ### Added
 
@@ -54,6 +55,9 @@ identity of a record contains the schema ID, so an old record reads as `corrupt_
   is 1.1.0.
 - `studio_ultra_pls_classification` takes `n4m.roles.OPLSDA`, with one column for each class.
   The old class filtered the spectra with the class numbers 0, 1, 2 as if they were a quantity.
+- Two operators give other values. `EMSC` divided by a mean of zero, and its spectra reached
+  1e21: they are now usable. `WaveletDenoise` stops at the largest level that PyWavelets advises,
+  which changes spectra below 224 wavelengths by about 0.1 %.
 - The five regression recipes with `SPXYFold` and a choice of preprocessing name the
   splitter first. All choices are compared on the same folds. nirs4all 1.10 refused them.
 - The four `studio_*nonlinear_exploration_*` recipes no longer give a cyclic learning rate.
