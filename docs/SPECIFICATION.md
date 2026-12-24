@@ -106,12 +106,12 @@ evaluation:                              # Evaluation, optional
   expected:                              # map of partition -> {value, tol}
     val:  { value: 0.118, tol: 0.02 }
     test: { value: 0.149, tol: 0.03 }
-  nirs4all_version: ">=0.10,<0.11"       # version spec the metrics were produced under
+  nirs4all_version: ">=1.11,<1.12"       # version spec the metrics were produced under
   status: unvalidated                    # enum: unvalidated | validated | failed — set by `evaluate`
   validated_at: null                     # ISO datetime, set by `evaluate`
 
 provenance:                              # Provenance, optional
-  generated_by: "nirs4all 0.10.2"        # tool + version that produced the recipe/artifacts
+  generated_by: "nirs4all 1.11.0"        # tool + version that produced the recipe/artifacts
   fingerprints:                          # framework-native identity (see DESIGN §4.3)
     config_sha256: "a1b2c3d4e5f60718"    # nirs4all 16-char config hash
     # graph_fingerprint / campaign_fingerprint / controller_fingerprint for dag-ml
@@ -153,7 +153,7 @@ self-reference).
   "framework": "nirs4all",
   "kind": "recipe",
   "pipeline_version": "1.0.0",
-  "generated_by": "nirs4all 0.10.2",
+  "generated_by": "nirs4all 1.11.0",
   "created_at": "2026-06-17",
   "fingerprints": { "config_sha256": "a1b2c3d4e5f60718" },
   "files": [
