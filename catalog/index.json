@@ -509,7 +509,6 @@
         "framework": "nirs4all",
         "python_module_roots": [
           "n4m",
-          "nirs4all",
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
@@ -542,8 +541,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "1a93e8b2a46cc66e03e191cf874efe7ed7a8b3ec05d9df4e505dd8b90d7ccd9a",
-        "size_bytes": 4575,
+        "sha256": "b45d8c8aa665d67e719d70ad0051214783daa4db1a3b7c3a5a5fcad48d32efb0",
+        "size_bytes": 4524,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_pls_classification/pipeline.json"
       },
       "reference": null,
@@ -814,8 +813,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "12309e9b277285c11a2d1c2b29727bb22b3c4097b555d0c934940e85a2480d65",
-        "size_bytes": 7476,
+        "sha256": "b59ef23e5714a4eab71006d5daab0872ecc98b876455bf6082ebacb189d46c55",
+        "size_bytes": 7331,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_classification/pipeline.json"
       },
       "reference": null,
@@ -884,8 +883,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "c7960f75c8955c69d9c655759b67f925ae807ff4682b8fb51cc4ff10b1aa341c",
-        "size_bytes": 7377,
+        "sha256": "1d74a1a711133d1dc94cf85dd3f82041ce59915bdb44c9a5542d39a0d5dce47f",
+        "size_bytes": 7232,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_regression/pipeline.json"
       },
       "reference": null,
@@ -918,7 +917,6 @@
         "framework": "nirs4all",
         "python_module_roots": [
           "n4m",
-          "nirs4all",
           "sklearn",
           "tabpfn"
         ],
@@ -952,8 +950,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "23e61c7223fc89b37f769c407416800c769f3d45c6bcb37b84f3b116ffddc84c",
-        "size_bytes": 895,
+        "sha256": "782c2a104168b914c66640292ec93ddd5b36bcade083fd234195b57f0f607a94",
+        "size_bytes": 844,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_fast_result_classification/pipeline.json"
       },
       "reference": null,
@@ -1018,7 +1016,7 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "1a1422d72c27051462a04287f2aeb0cc8d2ba73c1ef2360aadde266e4df841f1",
+        "sha256": "e84df5a138b15d7c500e8038461f232e6b8e36729a174079ef8949c3c12ac650",
         "size_bytes": 848,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_fast_result_regression/pipeline.json"
       },
@@ -1088,8 +1086,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "313fa45fa260913e687f12196aa4a197417c3589719e015c1964fbaf992c0a7a",
-        "size_bytes": 5158,
+        "sha256": "b5d8878052459ad84b9c328f35109f9eefaf7273675abd967e3ead63b9e050dd",
+        "size_bytes": 5013,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_nonlinear_exploration_classification/pipeline.json"
       },
       "reference": null,
@@ -1158,8 +1156,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "40253b044652a7181b7326ddae6f589b6a8cc9f9ff62381e22d72c9537685513",
-        "size_bytes": 5059,
+        "sha256": "dda5a045b255f9ea4d92972e90717854c2698e03aee33ade0b51fc4f2caed866",
+        "size_bytes": 4914,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_nonlinear_exploration_regression/pipeline.json"
       },
       "reference": null,
@@ -1458,7 +1456,6 @@
         "framework": "nirs4all",
         "python_module_roots": [
           "n4m",
-          "nirs4all",
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
@@ -1491,8 +1488,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "ace3b34f65ea9ba6c35089d5900888b15367ad3653b23d74fb826b9c53735862",
-        "size_bytes": 5299,
+        "sha256": "0cd98b38b1f0a86393d490a0f3a646e4316f75361cea6789f414784d93c4cc41",
+        "size_bytes": 5248,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_pls_classification/pipeline.json"
       },
       "reference": null,
@@ -1592,7 +1589,6 @@
         "python_module_roots": [
           "lightgbm",
           "n4m",
-          "nirs4all",
           "sklearn",
           "tabpfn"
         ],
@@ -1626,8 +1622,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "d61939194b879304facc63c53783863c6ed2b0054c021013a4fd359e60572a62",
-        "size_bytes": 5515,
+        "sha256": "737e8ad31f8973b35f4ae6af8946bf8cca1bcaf6f90b917aca7cef3a51ba3b1a",
+        "size_bytes": 5464,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_slow_classification/pipeline.json"
       },
       "reference": null,
@@ -1694,7 +1690,7 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "53e4bb05187dc989ceb29cc62933403c86a14cb9e6f31de195d3fd08763091a3",
+        "sha256": "ff6d007305f340d5b44d4e68bcdd2ce02e003d2492eca452ba291f2b4f56229f",
         "size_bytes": 5710,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_slow_regression/pipeline.json"
       },
@@ -1830,7 +1826,7 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "140c740413c02beffce340b636d09491e8f5d222ceefc2b5d5bb0178bf2133a4",
+        "sha256": "73249796f14f9505586011f15054baca7e239b3c6298342ef953ff88fa6b25a8",
         "size_bytes": 7558,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_trees_regression/pipeline.json"
       },

@@ -11,9 +11,6 @@ import pytest
 import nirs4all_recipes as n4r
 from nirs4all_recipes.recipes import python_reference_root, recipe_class_refs
 
-#: Left nirs4all 1.11 and is planned in n4m; the path changes when the class exists there.
-PLANNED_IN_N4M = {"nirs4all.operators.models.sklearn.aom_pls_classifier.AOMPLSClassifier"}
-
 
 def _release(package: str) -> tuple[int, ...]:
     try:
@@ -30,7 +27,7 @@ def test_every_recipe_class_can_be_imported(repo_root):
                   for ref in recipe_class_refs(pipe.recipe(), pipe.descriptor.recipe.format)}
     assert any(ref.startswith("n4m.") for ref in references)
     missing = []
-    for reference in sorted(references - PLANNED_IN_N4M):
+    for reference in sorted(references):
         # The other libraries are optional: a recipe with XGBoost or TabPFN needs their installation.
         if python_reference_root(reference) in {"nirs4all", "n4m", "sklearn"}:
             module, _, name = reference.rpartition(".")

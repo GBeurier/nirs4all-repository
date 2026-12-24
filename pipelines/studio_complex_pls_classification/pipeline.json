@@ -192,7 +192,7 @@
     },
     {
       "model": {
-        "class": "nirs4all.operators.models.sklearn.aom_pls_classifier.AOMPLSClassifier",
+        "class": "n4m.roles.AOMPLSDA",
         "params": {
           "n_components": 12
         }

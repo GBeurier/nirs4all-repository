@@ -223,7 +223,7 @@
       }
     },
     {
-      "model": "nirs4all.operators.models.sklearn.aom_pls_classifier.AOMPLSClassifier",
+      "model": "n4m.roles.AOMPLSDA",
       "name": "AOM-PLS-Finetuned",
       "finetune_params": {
         "n_trials": 30,

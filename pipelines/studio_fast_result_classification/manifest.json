@@ -5,7 +5,6 @@
     "framework": "nirs4all",
     "python_module_roots": [
       "n4m",
-      "nirs4all",
       "sklearn",
       "tabpfn"
     ],
@@ -32,12 +31,12 @@
     },
     {
       "relpath": "pipeline.json",
-      "sha256": "23e61c7223fc89b37f769c407416800c769f3d45c6bcb37b84f3b116ffddc84c",
-      "size_bytes": 895
+      "sha256": "782c2a104168b914c66640292ec93ddd5b36bcade083fd234195b57f0f607a94",
+      "size_bytes": 844
     }
   ],
   "fingerprints": {
-    "config_sha256": "cc874e25719c86ea"
+    "config_sha256": "efe5c657a501ee05"
   },
   "framework": "nirs4all",
   "generated_by": "nirs4all-studio preset import",

@@ -1,6 +1,12 @@
 {
   "pipeline": [
     {
+      "class": "n4m.roles.SPXYFold",
+      "params": {
+        "n_splits": 3
+      }
+    },
+    {
       "_or_": [
         "n4m.roles.SNV",
         "n4m.roles.MSC",
@@ -14,12 +20,6 @@
           }
         }
       ]
-    },
-    {
-      "class": "n4m.roles.SPXYFold",
-      "params": {
-        "n_splits": 3
-      }
     },
     {
       "model": {

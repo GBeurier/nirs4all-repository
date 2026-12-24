@@ -207,12 +207,7 @@
       "name": "NICON-CNN",
       "train_params": {
         "epochs": 250,
-        "patience": 60,
-        "cyclic_lr": true,
-        "cyclic_lr_mode": "triangular2",
-        "base_lr": 0.0005,
-        "max_lr": 0.01,
-        "step_size": 120
+        "patience": 60
       }
     },
     {

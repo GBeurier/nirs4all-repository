@@ -6,7 +6,6 @@
     "python_module_roots": [
       "lightgbm",
       "n4m",
-      "nirs4all",
       "sklearn",
       "tabpfn"
     ],
@@ -33,12 +32,12 @@
     },
     {
       "relpath": "pipeline.json",
-      "sha256": "d61939194b879304facc63c53783863c6ed2b0054c021013a4fd359e60572a62",
-      "size_bytes": 5515
+      "sha256": "737e8ad31f8973b35f4ae6af8946bf8cca1bcaf6f90b917aca7cef3a51ba3b1a",
+      "size_bytes": 5464
     }
   ],
   "fingerprints": {
-    "config_sha256": "0c1133c6ad372f00"
+    "config_sha256": "e6529bc1fc4a7b01"
   },
   "framework": "nirs4all",
   "generated_by": "nirs4all-studio preset import",

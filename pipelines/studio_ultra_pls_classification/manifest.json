@@ -5,7 +5,6 @@
     "framework": "nirs4all",
     "python_module_roots": [
       "n4m",
-      "nirs4all",
       "sklearn"
     ],
     "recipe_format": "nirs4all/pipeline-config",
@@ -31,12 +30,12 @@
     },
     {
       "relpath": "pipeline.json",
-      "sha256": "ace3b34f65ea9ba6c35089d5900888b15367ad3653b23d74fb826b9c53735862",
-      "size_bytes": 5299
+      "sha256": "0cd98b38b1f0a86393d490a0f3a646e4316f75361cea6789f414784d93c4cc41",
+      "size_bytes": 5248
     }
   ],
   "fingerprints": {
-    "config_sha256": "13b5c550ef7eca6d"
+    "config_sha256": "26b085771ea42244"
   },
   "framework": "nirs4all",
   "generated_by": "nirs4all-studio preset import",

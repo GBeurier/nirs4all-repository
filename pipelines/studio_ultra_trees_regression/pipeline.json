@@ -1,6 +1,12 @@
 {
   "pipeline": [
     {
+      "class": "n4m.roles.SPXYFold",
+      "params": {
+        "n_splits": 3
+      }
+    },
+    {
       "_cartesian_": [
         {
           "_or_": [
@@ -157,12 +163,6 @@
         }
       ],
       "count": 80
-    },
-    {
-      "class": "n4m.roles.SPXYFold",
-      "params": {
-        "n_splits": 3
-      }
     },
     {
       "model": {

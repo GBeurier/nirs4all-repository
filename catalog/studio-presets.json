@@ -122,6 +122,12 @@
           "format": "yaml",
           "pipeline": [
             {
+              "class": "n4m.roles.SPXYFold",
+              "params": {
+                "n_splits": 3
+              }
+            },
+            {
               "_or_": [
                 "n4m.roles.SNV",
                 "n4m.roles.MSC",
@@ -135,12 +141,6 @@
                   }
                 }
               ]
-            },
-            {
-              "class": "n4m.roles.SPXYFold",
-              "params": {
-                "n_splits": 3
-              }
             },
             {
               "model": {
@@ -192,7 +192,7 @@
             },
             {
               "model": {
-                "class": "nirs4all.operators.models.sklearn.aom_pls_classifier.AOMPLSClassifier",
+                "class": "n4m.roles.AOMPLSDA",
                 "params": {
                   "n_components": 12
                 }
@@ -827,7 +827,7 @@
             },
             {
               "model": {
-                "class": "nirs4all.operators.models.sklearn.aom_pls_classifier.AOMPLSClassifier",
+                "class": "n4m.roles.AOMPLSDA",
                 "params": {
                   "n_components": 12
                 }
@@ -1344,6 +1344,12 @@
           "format": "yaml",
           "pipeline": [
             {
+              "class": "n4m.roles.SPXYFold",
+              "params": {
+                "n_splits": 3
+              }
+            },
+            {
               "_cartesian_": [
                 {
                   "_or_": [
@@ -1468,12 +1474,6 @@
               ],
               "count": 40
             },
-            {
-              "class": "n4m.roles.SPXYFold",
-              "params": {
-                "n_splits": 3
-              }
-            },
             "sklearn.preprocessing._data.StandardScaler",
             {
               "model": {
@@ -1548,12 +1548,7 @@
               "name": "NICON-CNN",
               "train_params": {
                 "epochs": 250,
-                "patience": 60,
-                "cyclic_lr": true,
-                "cyclic_lr_mode": "triangular2",
-                "base_lr": 0.0005,
-                "max_lr": 0.01,
-                "step_size": 120
+                "patience": 60
               }
             },
             {
@@ -1777,12 +1772,7 @@
               "name": "NICON-CNN",
               "train_params": {
                 "epochs": 250,
-                "patience": 60,
-                "cyclic_lr": true,
-                "cyclic_lr_mode": "triangular2",
-                "base_lr": 0.0005,
-                "max_lr": 0.01,
-                "step_size": 120
+                "patience": 60
               }
             },
             {
@@ -2242,7 +2232,7 @@
             },
             {
               "model": {
-                "class": "nirs4all.operators.models.sklearn.aom_pls_classifier.AOMPLSClassifier",
+                "class": "n4m.roles.AOMPLSDA",
                 "params": {
                   "n_components": 15
                 }
@@ -2309,6 +2299,12 @@
         "regression": {
           "format": "yaml",
           "pipeline": [
+            {
+              "class": "n4m.roles.SPXYFold",
+              "params": {
+                "n_splits": 3
+              }
+            },
             {
               "_cartesian_": [
                 {
@@ -2466,12 +2462,6 @@
                 }
               ],
               "count": 80
-            },
-            {
-              "class": "n4m.roles.SPXYFold",
-              "params": {
-                "n_splits": 3
-              }
             },
             {
               "model": {
@@ -3032,6 +3022,12 @@
           "format": "yaml",
           "pipeline": [
             {
+              "class": "n4m.roles.SPXYFold",
+              "params": {
+                "n_splits": 3
+              }
+            },
+            {
               "_cartesian_": [
                 {
                   "_or_": [
@@ -3189,12 +3185,6 @@
               ],
               "count": 80
             },
-            {
-              "class": "n4m.roles.SPXYFold",
-              "params": {
-                "n_splits": 3
-              }
-            },
             "sklearn.preprocessing._data.StandardScaler",
             {
               "model": {
@@ -3346,12 +3336,7 @@
               },
               "train_params": {
                 "epochs": 400,
-                "patience": 100,
-                "cyclic_lr": true,
-                "cyclic_lr_mode": "triangular2",
-                "base_lr": 0.0005,
-                "max_lr": 0.01,
-                "step_size": 120
+                "patience": 100
               }
             },
             {
@@ -3685,12 +3670,7 @@
               },
               "train_params": {
                 "epochs": 400,
-                "patience": 100,
-                "cyclic_lr": true,
-                "cyclic_lr_mode": "triangular2",
-                "base_lr": 0.0005,
-                "max_lr": 0.01,
-                "step_size": 120
+                "patience": 100
               }
             },
             {
@@ -3725,6 +3705,12 @@
         "regression": {
           "format": "yaml",
           "pipeline": [
+            {
+              "class": "n4m.roles.SPXYFold",
+              "params": {
+                "n_splits": 3
+              }
+            },
             {
               "_cartesian_": [
                 {
@@ -3849,12 +3835,6 @@
                 }
               ],
               "count": 90
-            },
-            {
-              "class": "n4m.roles.SPXYFold",
-              "params": {
-                "n_splits": 3
-              }
             },
             {
               "class": "sklearn.preprocessing._data.StandardScaler",
@@ -4212,7 +4192,7 @@
               }
             },
             {
-              "model": "nirs4all.operators.models.sklearn.aom_pls_classifier.AOMPLSClassifier",
+              "model": "n4m.roles.AOMPLSDA",
               "name": "AOM-PLS-Finetuned",
               "finetune_params": {
                 "n_trials": 30,
