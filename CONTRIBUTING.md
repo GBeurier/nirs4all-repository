@@ -51,7 +51,7 @@ By contributing you agree your contribution is licensed under
 ## Cross-repository version constraints
 
 Dependencies on packages from other nirs4all repositories are declared at
-**minor** granularity, never more precisely: `nirs4all-datasets>=0.3,<0.4`,
+**minor** granularity, never more precisely: `nirs4all-datasets>=0.5,<0.6`,
 `nirs4all-access>=0.1,<0.2` and `nirs4all>=1.11,<1.12` (the version for which the
 recipes are written; see `tests/test_nirs4all_compatibility.py`). Exact
 versions live in lockfiles and the release order; the `nirs4all-ui` tarball in

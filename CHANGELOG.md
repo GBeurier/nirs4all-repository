@@ -65,6 +65,7 @@ identity of a record contains the schema ID, so an old record reads as `corrupt_
 - The `nirs4all` extra asks for nirs4all `>=1.11,<1.12`. The support of the versions 0.10 to
   1.0.0rc2 ends, with the pinned source trees in `contracts/public-v1-surface.n4a.json`.
   `scripts/check_public_v1_surface.py` loads every nirs4all recipe with the installed nirs4all.
+- The `datasets` extra asks for Datasets `>=0.5,<0.6`, whose extras fit nirs4all 1.11.
 - The security scan admits the complete path of a public class in `n4m.roles`,
   `n4m.model_selection` and `n4m.model_selection.aom_search`. It still refuses `n4m:pls`
   and `n4m.SNV`.
