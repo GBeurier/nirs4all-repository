@@ -31,9 +31,9 @@ def test_public_v1_surface_contract_matches_repository() -> None:
     report = checker.validate_repository_surface(contract)
 
     assert report["distribution"] == {
-        "name": "nirs4all-repository",
+        "name": "nirs4all-recipes",
         "version": "0.2.0",
-        "namespace": "nirs4all_repository",
+        "namespace": "nirs4all_recipes",
     }
     assert report["provider_entry_points"] == [
         "get_pipeline_list",

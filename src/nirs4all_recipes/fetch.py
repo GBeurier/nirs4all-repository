@@ -34,7 +34,7 @@ def _require_https(url: str) -> None:
 def http_get(url: str, *, timeout: int = _TIMEOUT) -> bytes:
     """GET *url* over HTTPS and return the raw bytes."""
     _require_https(url)
-    request = urllib.request.Request(url, headers={"User-Agent": "nirs4all-repository"})
+    request = urllib.request.Request(url, headers={"User-Agent": "nirs4all-recipes"})
     with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310 - scheme checked above
         data: bytes = response.read()
     return data

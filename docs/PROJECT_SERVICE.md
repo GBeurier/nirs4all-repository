@@ -17,14 +17,14 @@ access 0.1.0 environment and Uvicorn **0.49.0**; no other Uvicorn version is qua
 by these tests.
 
 ```bash
-n4a-repository-project serve --store /private/project-records \
+n4a-recipes-project serve --store /private/project-records \
   --credentials /private/project-credentials.json --port 8123
 ```
 
-`python -m nirs4all_repository.project_service serve` provides the same entry point.
+`python -m nirs4all_recipes.project_service serve` provides the same entry point.
 The credential file is the leaf's private, hash-only credential store, not a token
 file. Startup freezes an immutable verifier snapshot and requires at least one
-unrevoked, unexpired credential granting `repository.read` or `repository.add`.
+unrevoked, unexpired credential granting `recipes.read` or `recipes.add`.
 Revocation or rights changes take effect on restart. An admin-only credential does
 not satisfy startup. Tokens are never accepted in command-line arguments.
 
@@ -55,9 +55,9 @@ unsupported for this service.
 | Method and path | Right | Response |
 | --- | --- | --- |
 | `GET /healthz` without a query | None | 200 `{"status":"ok"}` |
-| `POST /v1/records` | `repository.add` | 201 `{"status":"created","record":{…}}`, or 200 with `status: already_present` and the original record |
-| `GET /v1/records` | `repository.read` | 200 `{"records":[…]}` |
-| `GET /v1/records/{record_id}` | `repository.read` | 200 record with base64 source files |
+| `POST /v1/records` | `recipes.add` | 201 `{"status":"created","record":{…}}`, or 200 with `status: already_present` and the original record |
+| `GET /v1/records` | `recipes.read` | 200 `{"records":[…]}` |
+| `GET /v1/records/{record_id}` | `recipes.read` | 200 record with base64 source files |
 
 There are no selectors, filters, pagination, update, delete or file routes. Clients
 filter locally. All protected routes, including unknown methods and paths, require
@@ -70,7 +70,7 @@ Project ownership comes exclusively from the verifier principal, never from inpu
 
 401 is exactly `{"error":"invalid_credential"}` with `WWW-Authenticate: Bearer`.
 403 is `{"error":"service_not_granted"}` or
-`{"error":"missing_rights","missing_rights":["repository.add"]}` (sorted required
+`{"error":"missing_rights","missing_rights":["recipes.add"]}` (sorted required
 rights). Leaf diagnostic text and principal IDs are never included in errors.
 Unknown and foreign records return identical 404 `{"error":"not_found"}` bodies.
 All responses are JSON, `Cache-Control: no-store`, and close the connection, including
@@ -91,7 +91,7 @@ The wire shape is specified in
 [`project-submission.v1.schema.json`](../contracts/project-submission.v1.schema.json):
 
 ```json
-{"schema":"nirs4all-repository/project-submission/v1","files":[
+{"schema":"nirs4all-recipes/project-submission/v1","files":[
   {"relpath":"descriptor.yaml","sha256":"<64 lowercase hex>","content_base64":"<exact bytes>"},
   {"relpath":"pipeline.json","sha256":"<64 lowercase hex>","content_base64":"<exact bytes>"}
 ]}
@@ -166,7 +166,7 @@ dag-ml remains open, with no owner integration decision or execution qualificati
 ## Immutable storage and reads
 
 `record_id` is SHA256 of the UTF-8 concatenation
-`"nirs4all-repository/project-record/v1\0" + id + "\0" + version`.
+`"nirs4all-recipes/project-record/v1\0" + id + "\0" + version`.
 `content_sha256` is SHA256 of canonical JSON over sorted `[relpath, sha256]` pairs
 (compact separators, UTF-8, no nonfinite numbers). It includes all submitted files
 and excludes project, principal, time and generated files. Different formatting is
@@ -202,7 +202,7 @@ the generated manifest with all unknown dimensions retained. Its fixed claims ar
 
 | Field | Server value |
 | --- | --- |
-| `schema` | `nirs4all-repository/project-record/v1` |
+| `schema` | `nirs4all-recipes/project-record/v1` |
 | `scope` | `project` |
 | `provenance_status`, `rights_status` | `asserted_unverified` |
 | `static_validation` | `passed_at_ingest` |
@@ -229,7 +229,7 @@ protection against an operator rewriting metadata or proof of its provenance.
 
 ```python
 from pathlib import Path
-from nirs4all_repository.project_client import ProjectClient
+from nirs4all_recipes.project_client import ProjectClient
 
 # Token comes from NIRS4ALL_PROJECT_TOKEN, or a private regular 0600 token_file.
 client = ProjectClient("http://127.0.0.1:8123", token_file=Path("/private/token"))
@@ -243,7 +243,7 @@ pipeline.verify()
 
 An explicit `token` takes precedence over a private `token_file`, then over the
 `NIRS4ALL_PROJECT_TOKEN` environment variable. HTTP is restricted to loopback with
-an explicit port. HTTPS owner mounts such as `https://example.org/api/repository`
+an explicit port. HTTPS owner mounts such as `https://example.org/api/recipes`
 use normal certificate and hostname verification; `ca_file` adds a trusted CA.
 URLs reject userinfo, query, fragment and unsafe paths. Proxies and redirects are
 disabled; a redirect raises `ProjectClientError` without forwarding the bearer. HTTP
@@ -259,7 +259,7 @@ It recreates owner manifests and returns `Pipeline` directly without resolving a
 public name. The destination must be new.
 
 The owner endpoints `/v1/principal` and `/v1/resolve/{code}[/version]` require
-`repository.read`. Resolution scans the complete project namespace and refuses
+`recipes.read`. Resolution scans the complete project namespace and refuses
 ambiguity; the version is the exact descriptor version. A pinned, private cached
 retrieval is:
 
@@ -277,7 +277,7 @@ verified project and record. Transport does not qualify a run.
 
 The package functions `get` and `fetch` do the same when they receive a platform
 `server_url`, a token or token file, and optionally a version and pinned identities;
-they append `/api/repository`. Without `cache_dir` they use the `private-projects`
+they append `/api/recipes`. Without `cache_dir` they use the `private-projects`
 directory of the configured cache. Private requests never fall back to the public
 catalogue. `upload(bundle_dir, server_url=..., token=...)` adds project content and
 does not publish it. Calls without `server_url` keep their catalogue behavior.

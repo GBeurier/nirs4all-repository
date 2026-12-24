@@ -110,7 +110,7 @@ def build_index(root: Path, *, base_url: str = DEFAULT_BASE_URL, repository_vers
     pipelines = {pid: _entry(root, pid, base_url) for pid in ids}
     index: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
-        "repository": "nirs4all-repository",
+        "repository": "nirs4all-recipes",
         "repository_version": repository_version or __version__,
         "generated_at": _preserved_generated_at(root, pipelines, base_url, repository_version or __version__),
         "base_url": base_url,

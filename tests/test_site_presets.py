@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from nirs4all_repository.site.build import build_site
-from nirs4all_repository.site.presets import load_studio_presets
-from nirs4all_repository.store import load_index
-from nirs4all_repository.validate import validate_pipeline
+from nirs4all_recipes.site.build import build_site
+from nirs4all_recipes.site.presets import load_studio_presets
+from nirs4all_recipes.store import load_index
+from nirs4all_recipes.validate import validate_pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
 

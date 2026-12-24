@@ -1,11 +1,11 @@
 {
-  "schema_version": "n4a.repository-public-v1-surface/v1",
-  "surface_id": "nirs4all.repository.catalog",
+  "schema_version": "n4a.recipes-public-v1-surface/v1",
+  "surface_id": "nirs4all.recipes.catalog",
   "release_train": "native-v1-r1-r4",
   "distribution": {
-    "name": "nirs4all-repository",
+    "name": "nirs4all-recipes",
     "version": "0.2.0",
-    "namespace": "nirs4all_repository"
+    "namespace": "nirs4all_recipes"
   },
   "public_exports": [
     "Pipeline",

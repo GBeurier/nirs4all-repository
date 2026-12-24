@@ -16,13 +16,13 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from nirs4all_repository.builder import build_catalog
-from nirs4all_repository.cli import app
-from nirs4all_repository.recipes import execution_requirements, validate_recipe_structure
-from nirs4all_repository.schema import Framework, RecipeFormat
-from nirs4all_repository.security import SecurityError, scan_config, scan_pickle_bytes
-from nirs4all_repository.store import pipeline_dir
-from nirs4all_repository.validate import validate_pipeline
+from nirs4all_recipes.builder import build_catalog
+from nirs4all_recipes.cli import app
+from nirs4all_recipes.recipes import execution_requirements, validate_recipe_structure
+from nirs4all_recipes.schema import Framework, RecipeFormat
+from nirs4all_recipes.security import SecurityError, scan_config, scan_pickle_bytes
+from nirs4all_recipes.store import pipeline_dir
+from nirs4all_recipes.validate import validate_pipeline
 
 
 class DangerousPickle:
@@ -165,7 +165,7 @@ def test_strict_check_is_not_called_after_prior_errors(make_catalog, monkeypatch
     if failure == "checksum":
         build_catalog(root)
         (root / "pipelines/demo_pipe/card.md").write_text("Changed card\n")
-    validation = importlib.import_module("nirs4all_repository.validate")
+    validation = importlib.import_module("nirs4all_recipes.validate")
     monkeypatch.setattr(validation, "_strict_check", lambda *args: pytest.fail("strict checker reached an invalid bundle"))
     report = validation.validate_pipeline(root, "demo_pipe", strict=True)
     assert report.errors
@@ -191,7 +191,7 @@ def test_strict_rejection_prevents_marker_import_and_clean_input_calls_checker(m
     else:
         step["params"] = {"func": f"{module_name}.not_called"}
     root = make_catalog(recipe={"pipeline": [step]})
-    validation = importlib.import_module("nirs4all_repository.validate")
+    validation = importlib.import_module("nirs4all_recipes.validate")
     calls = []
 
     def marker_strict_check(recipe, descriptor):

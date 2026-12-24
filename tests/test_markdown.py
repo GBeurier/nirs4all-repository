@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from nirs4all_repository.markdown_safe import render_markdown
+from nirs4all_recipes.markdown_safe import render_markdown
 
 
 def test_escapes_raw_html():

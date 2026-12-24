@@ -10,11 +10,11 @@ from pathlib import Path
 
 import yaml
 
-from nirs4all_repository.builder import build_catalog
-from nirs4all_repository.canonical import validate_json_value, write_ordered_json
-from nirs4all_repository.recipes import RecipeError, normalize_nirs4all_steps, validate_recipe_structure
-from nirs4all_repository.schema import RecipeFormat
-from nirs4all_repository.security import scan_config
+from nirs4all_recipes.builder import build_catalog
+from nirs4all_recipes.canonical import validate_json_value, write_ordered_json
+from nirs4all_recipes.recipes import RecipeError, normalize_nirs4all_steps, validate_recipe_structure
+from nirs4all_recipes.schema import RecipeFormat
+from nirs4all_recipes.security import scan_config
 
 
 class _UniqueKeyLoader(yaml.SafeLoader):

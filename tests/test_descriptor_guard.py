@@ -8,11 +8,11 @@ from pathlib import Path
 import pytest
 import yaml
 
-import nirs4all_repository as repository
-from nirs4all_repository.builder import build_catalog
-from nirs4all_repository.schema import PipelineDescriptor
-from nirs4all_repository.store import DescriptorSyntaxError, load_descriptor_bytes, load_descriptor_file, parse_descriptor_bytes
-from nirs4all_repository.validate import validate_all, validate_pipeline
+import nirs4all_recipes as repository
+from nirs4all_recipes.builder import build_catalog
+from nirs4all_recipes.schema import PipelineDescriptor
+from nirs4all_recipes.store import DescriptorSyntaxError, load_descriptor_bytes, load_descriptor_file, parse_descriptor_bytes
+from nirs4all_recipes.validate import validate_all, validate_pipeline
 
 REFUSALS = [
     ("descriptor_too_large", b"x" * ((1 << 20) + 1)),
@@ -109,7 +109,7 @@ def test_quoted_descriptive_strings_and_remaining_coercion():
 
 
 def test_scaffold_writer_passes_guard(tmp_path):
-    from nirs4all_repository.scaffold import scaffold_pipeline
+    from nirs4all_recipes.scaffold import scaffold_pipeline
 
     recipe = tmp_path / "recipe.json"
     recipe.write_text('[{"class":"sklearn.preprocessing.StandardScaler"}]')

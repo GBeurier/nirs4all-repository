@@ -8,7 +8,7 @@ from pathlib import Path
 
 import uvicorn
 
-from nirs4all_repository.project_service import ProjectService, create_app, serve
+from nirs4all_recipes.project_service import ProjectService, create_app, serve
 
 credentials, store, port, profile, seen = sys.argv[1:]
 app = create_app(Path(store), Path(credentials))

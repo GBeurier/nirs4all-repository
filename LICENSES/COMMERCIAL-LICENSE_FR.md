@@ -1,7 +1,7 @@
-# Licence commerciale — nirs4all-repository
+# Licence commerciale — nirs4all-recipes
 
 **Résumé (non contractuel).** Cette licence commerciale vous autorise à utiliser,
-modifier, intégrer et distribuer `nirs4all-repository` et ses œuvres dérivées dans des produits et
+modifier, intégrer et distribuer `nirs4all-recipes` et ses œuvres dérivées dans des produits et
 services **propriétaires, à code fermé**, **y compris en SaaS**, sans les obligations de
 copyleft de CeCILL-2.1 / AGPL-3.0-or-later (c.-à-d. sans obligation de publier votre code
 source), sous réserve des conditions convenues et des frais applicables.

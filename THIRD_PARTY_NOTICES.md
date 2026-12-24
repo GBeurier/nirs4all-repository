@@ -1,7 +1,7 @@
-# Third-Party Notices — nirs4all-repository
+# Third-Party Notices — nirs4all-recipes
 
-`nirs4all-repository` is distributed under `CeCILL-2.1 OR AGPL-3.0-or-later` (plus an optional
-commercial license; see [`LICENSING.md`](LICENSING.md)). nirs4all-repository does **not** vendor the
+`nirs4all-recipes` is distributed under `CeCILL-2.1 OR AGPL-3.0-or-later` (plus an optional
+commercial license; see [`LICENSING.md`](LICENSING.md)). nirs4all-recipes does **not** vendor the
 components below — they are pulled from their official distributions — but their licenses are
 acknowledged here as a courtesy and for compliance. Licenses are reported on a best-effort
 basis; the authoritative text always ships with each upstream project.

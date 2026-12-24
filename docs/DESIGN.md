@@ -1,20 +1,20 @@
 <!-- SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later -->
-# nirs4all-repository — Design
+# nirs4all-recipes — Design
 
 > Status: **design (0.1.0 beta)**. This document is the authoritative design and
-> objectives narrative for `nirs4all-repository`. The concrete schemas, public API,
+> objectives narrative for `nirs4all-recipes`. The concrete schemas, public API,
 > and CLI surface are specified in [`SPECIFICATION.md`](SPECIFICATION.md); the delivery
 > plan is in [`ROADMAP.md`](ROADMAP.md); the safety model is in
-> [`SECURITY.md`](https://github.com/GBeurier/nirs4all-repository/blob/main/SECURITY.md).
+> [`SECURITY.md`](https://github.com/GBeurier/nirs4all-recipes/blob/main/SECURITY.md).
 
 ## 1. Objectives — what this project is, and is not
 
-`nirs4all-repository` is the public, versioned **repository of pre-configured, tested
+`nirs4all-recipes` is the public, versioned **repository of pre-configured, tested
 NIRS pipelines** for the nirs4all ecosystem. It has exactly **one job**: be the place
 where a pipeline — a `nirs4all` recipe or a `dag-ml` recipe, with or without fitted
 artifacts — is **stored, described with provenance, validated, secured, and then
 served by name** to every nirs4all library and tool, across languages, plus a public
-catalogue website at `repository.nirs4all.org`.
+catalogue website at `recipes.nirs4all.org`.
 
 It is the missing **remote, name-addressable layer** that neither `nirs4all` nor
 `dag-ml` provides today: `nirs4all` can serialise a pipeline config and export a
@@ -36,7 +36,7 @@ layer.
 - **Serve** pipelines by name through a language-agnostic static contract
   (`index.json` + content-addressed bundles over HTTPS) consumed by the Python
   reference client and by thin clients in any language.
-- **Publish** a catalogue website (`repository.nirs4all.org`) listing every pipeline,
+- **Publish** a catalogue website (`recipes.nirs4all.org`) listing every pipeline,
   its description, metadata, provenance, and validation status.
 
 ### Out of scope (delegated to the layer that owns it)
@@ -101,7 +101,7 @@ handed to `nirs4all.predict()` / `explain()`. `retrain()`, `session()`, and
 5. **The store is the source of truth; clients are thin.** Cross-language reach is a
    static `index.json` + content-addressed downloads, not N reimplementations. The
    Python client is the reference; other languages read the same contract.
-6. **Cheap import, lazy heavy deps.** `import nirs4all_repository` pulls in nothing
+6. **Cheap import, lazy heavy deps.** `import nirs4all_recipes` pulls in nothing
    heavy. `numpy`/`nirs4all`/`dag-ml` are imported only on the code paths that need
    them (evaluation, bridging).
 7. **Match the ecosystem, don't invent.** Pure-Python (the `nirs4all`/`nirs4all-io`
@@ -113,14 +113,14 @@ handed to `nirs4all.predict()` / `explain()`. `retrain()`, `session()`, and
 
 ```
                          ┌──────────────────────────────────────────────┐
-   author / CI           │              nirs4all-repository              │
+   author / CI           │              nirs4all-recipes              │
    ───────────►          │                                              │
    descriptor.yaml       │  pipelines/<id>/                              │
    pipeline.json         │    descriptor.yaml   (hand-authored)          │
    card.md               │    pipeline.json     (the recipe)             │
                          │    card.md           (human card)             │
                          │    manifest.json     (generated, sha256s)     │
-   `n4a-repository build`│    ro-crate-metadata.json (generated, PROV)   │
+   `n4a-recipes build`│    ro-crate-metadata.json (generated, PROV)   │
    ───────────►          │    artifacts/<sha256>.<ext>  (fitted only,    │
                          │                       hosted as Release asset)│
                          │                                              │
@@ -130,13 +130,13 @@ handed to `nirs4all.predict()` / `explain()`. `retrain()`, `session()`, and
                                          │  build / publish
                  ┌───────────────────────┼───────────────────────────────┐
                  ▼                        ▼                               ▼
-   repository.nirs4all.org        GitHub Release assets         catalog/index.json
+   recipes.nirs4all.org        GitHub Release assets         catalog/index.json
    (static site, GH Pages)        (artifact blobs, by sha256)   (served at /data/)
                  │                        │                               │
                  └────────────┬───────────┴───────────────┬──────────────┘
                               ▼                            ▼
                    Python reference client        thin clients (R / MATLAB /
-                   nirs4all_repository.get(name)   JS-WASM): read index.json,
+                   nirs4all_recipes.get(name)   JS-WASM): read index.json,
                    → to_nirs4all() / to_dagml()     fetch + verify sha256
                               │
                               ▼
@@ -145,16 +145,16 @@ handed to `nirs4all.predict()` / `explain()`. `retrain()`, `session()`, and
 
 ### Components
 
-- **The package `nirs4all_repository`** (src-layout, pure-Python): schema models,
+- **The package `nirs4all_recipes`** (src-layout, pure-Python): schema models,
   catalogue store, fetch/verify/cache, validation, security scanning, evaluation
-  bridge, the static-site renderer, and the `n4a-repository` CLI.
+  bridge, the static-site renderer, and the `n4a-recipes` CLI.
 - **The on-disk catalogue** (`pipelines/<id>/` + `catalog/index.json`): the committed
   store. Recipes are tiny text and live in git. Fitted artifact *blobs* never live in
   git; they are published as GitHub Release assets and referenced by URL + sha256.
 - **The static site** (`site/`, generated): the catalogue website, deployed to GitHub
-  Pages at `repository.nirs4all.org`.
+  Pages at `recipes.nirs4all.org`.
 - **The cross-language contract** (`catalog/index.json`): a single canonical-JSON
-  registry, bundled into the wheel and served at `https://repository.nirs4all.org/data/index.json`.
+  registry, bundled into the wheel and served at `https://recipes.nirs4all.org/data/index.json`.
 
 ## 4. Storage & provenance model
 
@@ -227,11 +227,11 @@ verify exactly what they fetched.
 
 **Offline resolution** is real: the wheel bundles, as package data, both
 `catalog/index.json` *and* the per-pipeline text (`descriptor.yaml`, the recipe, the
-card) under `nirs4all_repository/_catalog/`. So `pip install nirs4all-repository` then
+card) under `nirs4all_recipes/_catalog/`. So `pip install nirs4all-recipes` then
 `get(name)` resolves any **recipe** pipeline with no network; only `storage: release`
 artifact blobs require a download.
 
-The index is regenerated by `n4a-repository build` and CI fails if it drifts
+The index is regenerated by `n4a-recipes build` and CI fails if it drifts
 (`git diff --exit-code`). **`build` is deterministic** — it embeds no wall-clock build
 time (dates come from authored descriptor fields) and preserves `index.json`'s
 `generated_at` when nothing else changed — so the freshness check is stable.
@@ -245,7 +245,7 @@ Mirrors `nirs4all-datasets`' three-tier storage:
 2. **GitHub Release assets** — large `storage: release` fitted artifact blobs,
    content-addressed by sha256 (0.2).
 3. **local cache** — a content-addressed OS cache
-   (`~/.cache/nirs4all-repository/<id>/<recipe_sha256>/`) holding verified downloads.
+   (`~/.cache/nirs4all-recipes/<id>/<recipe_sha256>/`) holding verified downloads.
    Keying by recipe sha256 (not bare id) means different pipeline versions never
    collide and a changed recipe is auto-refetched. Recipes resolve with no network when
    the package is installed (bundled catalogue) or when running inside the checkout
@@ -265,7 +265,7 @@ The "cross-language API" is **not** a running server. It is a versioned static
 artefact contract — the same model `nirs4all-datasets` uses to reach R/MATLAB/WASM:
 
 1. **`index.json`** — the registry. Any language fetches it from
-   `https://repository.nirs4all.org/data/index.json` (or reads the wheel-bundled copy).
+   `https://recipes.nirs4all.org/data/index.json` (or reads the wheel-bundled copy).
 2. **Bundles by name** — for a given id, the index gives the recipe URL/relpath and any
    artifact `download_url`s, each with a `sha256`. A client downloads, verifies the
    sha256, and caches.
@@ -323,7 +323,7 @@ verified before use, credentials never replayed across a redirect.
 ### 6.2 Functional evaluation (heavy — separate job / local)
 
 Needs `nirs4all` + a pinned reference dataset (from `nirs4all-datasets`). Not part of
-the hermetic unit gate; runs as an opt-in CI job and locally via `n4a-repository
+the hermetic unit gate; runs as an opt-in CI job and locally via `n4a-recipes
 evaluate`:
 
 - Resolve the bundle, fetch the reference dataset by name/DOI.
@@ -343,7 +343,7 @@ artifacts are pickle/joblib blobs — both are code-execution vectors. The stanc
 - **Recipe class allow-list.** `scan_config` walks the recipe, extracts every `class`
   reference, and rejects any whose top-level module is not in a **curated** allow-list
   (`sklearn`, `scipy`, `numpy`, `nirs4all`, `dag_ml`, `aom_nirs`, …). Blocks config-borne
-  injection (`os.system`, `builtins.eval`, …). The `NIRS4ALL_REPOSITORY_ALLOWLIST` env
+  injection (`os.system`, `builtins.eval`, …). The `NIRS4ALL_RECIPES_ALLOWLIST` env
   override is a **local developer convenience only** — it is ignored by the publication
   gate and CI, which always use the curated list, so it can never widen what ships.
   (Exact, per-class allow-listing is a 0.2 hardening.)
@@ -351,7 +351,7 @@ artifacts are pickle/joblib blobs — both are code-execution vectors. The stanc
   any `GLOBAL`/`STACK_GLOBAL` importing outside the allow-list, or a known-dangerous
   callable (`os`, `posix`, `subprocess`, `builtins.eval/exec`, `nt`, `socket`, …), is
   flagged. This is a *heuristic safety net*, not a sandbox — documented as such in
-  [`SECURITY.md`](https://github.com/GBeurier/nirs4all-repository/blob/main/SECURITY.md).
+  [`SECURITY.md`](https://github.com/GBeurier/nirs4all-recipes/blob/main/SECURITY.md).
 - **Tamper-evidence.** Per-file sha256 in the manifest + RO-Crate; `verify()` recomputes
   the data-file digests and refuses on mismatch. Downloads are HTTPS-only and
   sha256-verified before use; credentials are never replayed across a redirect.
@@ -386,9 +386,9 @@ fitted bundles*, not runs. dag-ml emits OpenLineage at execution time; re-emitti
 here would duplicate a concern that belongs to the runner (`nirs4all-benchmarks` / the
 execution engine), not the catalogue.
 
-## 7. The catalogue website (`repository.nirs4all.org`)
+## 7. The catalogue website (`recipes.nirs4all.org`)
 
-A static site, generated by a pure-Python renderer (`nirs4all_repository.site`) from
+A static site, generated by a pure-Python renderer (`nirs4all_recipes.site`) from
 the committed catalogue — the `nirs4all-datasets` `build_site` pattern. It reuses the
 **nirs4all.org visual system** verbatim — the warm-paper canvas, the teal-led ecosystem
 palette (`#0d9488` / `#0f766e` / `#06b6d4`), IBM Plex Sans / Inter / JetBrains Mono, the
@@ -406,7 +406,7 @@ logo) leads the hero. It renders:
 No framework, no bundler, no dataset/heavy imports in the renderer — inline SVG charts,
 brand assets copied in. Deployed to GitHub Pages via
 `configure-pages`/`upload-pages-artifact`/`deploy-pages` with a committed
-`CNAME = repository.nirs4all.org`, `.nojekyll`, and the GoatCounter embed
+`CNAME = recipes.nirs4all.org`, `.nojekyll`, and the GoatCounter embed
 (`path: "/repository"`).
 
 **Site safety (no stored XSS).** All authored content is treated as untrusted: the
@@ -424,13 +424,13 @@ catalogue-freshness check:
 
 ```bash
 ruff check .                                   # lint (line-length 220, py311)
-mypy src/nirs4all_repository                   # types
-n4a-repository validate --all                  # every descriptor schema/structure/security
-n4a-repository build && git diff --exit-code   # generated index/manifests are current
+mypy src/nirs4all_recipes                   # types
+n4a-recipes validate --all                  # every descriptor schema/structure/security
+n4a-recipes build && git diff --exit-code   # generated index/manifests are current
 pytest -m "not network and not evaluate"       # hermetic unit tests
 ```
 
-Functional evaluation (`pytest -m evaluate` / `n4a-repository evaluate`) and live
+Functional evaluation (`pytest -m evaluate` / `n4a-recipes evaluate`) and live
 downloads (`-m network`) run out of the hermetic gate. Docs build under Sphinx with
 the standard ecosystem extension set; the public surface carries Google-style
 docstrings and a `py.typed` marker.

@@ -4,7 +4,7 @@
 ## Top-level
 
 ```{eval-rst}
-.. automodule:: nirs4all_repository
+.. automodule:: nirs4all_recipes
    :members: list, card, get, fetch
    :undoc-members:
 ```
@@ -19,15 +19,15 @@ semantics and signatures** as the catalogue-native `list()`, `get()`, and
 `fetch()` APIs, and are frozen as part of the 0.1.0 public API.
 
 ```{eval-rst}
-.. autofunction:: nirs4all_repository.get_pipeline_list
-.. autofunction:: nirs4all_repository.get_pipeline
-.. autofunction:: nirs4all_repository.get_bundle
+.. autofunction:: nirs4all_recipes.get_pipeline_list
+.. autofunction:: nirs4all_recipes.get_pipeline
+.. autofunction:: nirs4all_recipes.get_bundle
 ```
 
 ## Pipeline
 
 ```{eval-rst}
-.. autoclass:: nirs4all_repository.bridge.Pipeline
+.. autoclass:: nirs4all_recipes.bridge.Pipeline
    :members:
 ```
 
@@ -54,7 +54,7 @@ unqualified. Recipe JSON preserves recursive mapping order; site parity also che
 types, order and complete variant mappings.
 
 ```{eval-rst}
-.. automodule:: nirs4all_repository.schema
+.. automodule:: nirs4all_recipes.schema
    :members: PipelineDescriptor, Recipe, Artifact, Reference, Evaluation, Provenance, Governance
    :undoc-members:
 ```
@@ -62,26 +62,26 @@ types, order and complete variant mappings.
 ## Settings
 
 ```{eval-rst}
-.. autoclass:: nirs4all_repository.settings.Settings
+.. autoclass:: nirs4all_recipes.settings.Settings
    :members:
 
-.. autofunction:: nirs4all_repository.settings.get_settings
+.. autofunction:: nirs4all_recipes.settings.get_settings
 ```
 
 ## Validation & security
 
 ```{eval-rst}
-.. autofunction:: nirs4all_repository.validate.validate_pipeline
-.. autofunction:: nirs4all_repository.validate.validate_all
-.. autofunction:: nirs4all_repository.security.scan_config
-.. autofunction:: nirs4all_repository.security.scan_pickle_bytes
+.. autofunction:: nirs4all_recipes.validate.validate_pipeline
+.. autofunction:: nirs4all_recipes.validate.validate_all
+.. autofunction:: nirs4all_recipes.security.scan_config
+.. autofunction:: nirs4all_recipes.security.scan_pickle_bytes
 ```
 
 ## Building the catalogue
 
 ```{eval-rst}
-.. autofunction:: nirs4all_repository.builder.build_catalog
-.. autofunction:: nirs4all_repository.site.build_site
+.. autofunction:: nirs4all_recipes.builder.build_catalog
+.. autofunction:: nirs4all_recipes.site.build_site
 ```
 
 ## V1 release-train surface contract

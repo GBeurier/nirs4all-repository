@@ -33,7 +33,7 @@ def fetch_release(repo: str, tag: str | None, token: str | None) -> dict[str, An
     """Fetch release metadata from the GitHub REST API."""
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "nirs4all-repository-release-assets-check",
+        "User-Agent": "nirs4all-recipes-release-assets-check",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"

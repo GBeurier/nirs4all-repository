@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from nirs4all_repository.canonical import (
+from nirs4all_recipes.canonical import (
     canonical_json,
     is_safe_relpath,
     is_sha256,

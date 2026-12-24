@@ -28,5 +28,5 @@ What you expected to happen.
 
 - OS:
 - Python version:
-- nirs4all-repository version:
+- nirs4all-recipes version:
 - Install method (pip / source):

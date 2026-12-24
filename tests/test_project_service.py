@@ -23,12 +23,12 @@ if os.environ.get("N4R_REQUIRE_PROJECT_SERVICE") == "1":
 else:
     access = pytest.importorskip("nirs4all_access")
 
-from nirs4all_repository.project_protocol import BODY_LIMIT, CLAIMS, SUBMISSION_SCHEMA, Refusal, digest, parse_submission
-from nirs4all_repository.project_service import ProjectService, create_app
-from nirs4all_repository.project_store import ProjectStore
+from nirs4all_recipes.project_protocol import BODY_LIMIT, CLAIMS, SUBMISSION_SCHEMA, Refusal, digest, parse_submission
+from nirs4all_recipes.project_service import ProjectService, create_app
+from nirs4all_recipes.project_store import ProjectStore
 
 
-def principal(project="a", who="writer", rights=("repository.read", "repository.add")):
+def principal(project="a", who="writer", rights=("recipes.read", "recipes.add")):
     return access.ProjectPrincipal(project, who, frozenset({r.split(".")[0] for r in rights}), frozenset(rights))
 
 
@@ -78,7 +78,7 @@ def service(tmp_path):
 
 def test_auth_rights_exact_errors_and_no_body_reads(tmp_path):
     good, c = access.issue_credential(principal())
-    read, r = access.issue_credential(principal(who="reader", rights=("repository.read",)))
+    read, r = access.issue_credential(principal(who="reader", rights=("recipes.read",)))
     other, o = access.issue_credential(principal(who="other", rights=("datasets.read",)))
     expired, e = access.issue_credential(principal(who="expired"), expires_at=time.time() - 1)
     revoked, v = access.issue_credential(principal(who="revoked"))
@@ -88,7 +88,7 @@ def test_auth_rights_exact_errors_and_no_body_reads(tmp_path):
             st, body, hs, n = asyncio.run(call(app, method, path, token=token, forbid_read=True))
             assert (st, body, n) == (401, {"error": "invalid_credential"}, 0)
             assert (b"www-authenticate", b"Bearer") in hs and (b"connection", b"close") in hs
-    for token, expected in ((read, {"error": "missing_rights", "missing_rights": ["repository.add"]}), (other, {"error": "service_not_granted"})):
+    for token, expected in ((read, {"error": "missing_rights", "missing_rights": ["recipes.add"]}), (other, {"error": "service_not_granted"})):
         st, body, _, n = asyncio.run(call(app, "POST", token=token, forbid_read=True))
         assert (st, body, n) == (403, expected, 0)
     for extra in ([(b"authorization", ("Bearer " + good).encode())], [(b"Authorization", b"broken")]):
@@ -191,7 +191,7 @@ def test_exact_file_refusals_no_staging(service, make_catalog, name, code, recip
 ])
 def test_recipe_refusals_cleanup(service, make_catalog, monkeypatch, raw, code):
     app, token = service
-    monkeypatch.setenv("NIRS4ALL_REPOSITORY_ALLOWLIST", "os,builtins")
+    monkeypatch.setenv("NIRS4ALL_RECIPES_ALLOWLIST", "os,builtins")
     files = source_files(make_catalog)
     files["pipeline.json"] = raw
     assert asyncio.run(call(app, "POST", token=token, raw=encoded(files)))[:2] == (422, {"error": code})
@@ -284,7 +284,7 @@ def test_corrupt_foreign_symlink_and_crash_staging_isolation(service, make_catal
 
 
 def test_fault_before_rename_cleanup_and_recovery(service, make_catalog, monkeypatch):
-    import nirs4all_repository.project_store as module
+    import nirs4all_recipes.project_store as module
     app, _ = service
     sub = parse_submission(encoded(source_files(make_catalog)))
     original = module.fsync_tree
@@ -300,7 +300,7 @@ def test_fault_before_rename_cleanup_and_recovery(service, make_catalog, monkeyp
 
 
 def test_floor_and_startup_closed(tmp_path, make_catalog, monkeypatch):
-    import nirs4all_repository.project_store as module
+    import nirs4all_recipes.project_store as module
     store = ProjectStore(tmp_path / "service")
     sub = parse_submission(encoded(source_files(make_catalog)))
     usage = module.shutil.disk_usage(store.root)
@@ -309,7 +309,7 @@ def test_floor_and_startup_closed(tmp_path, make_catalog, monkeypatch):
         store.add(principal(), sub)
     assert not (store.root / "projects").exists()
     cred = tmp_path / "credentials.json"
-    for credentials in ([], [access.issue_credential(principal(rights=("repository.admin",)))[1]], [access.issue_credential(principal(), expires_at=0)[1]]):
+    for credentials in ([], [access.issue_credential(principal(rights=("recipes.admin",)))[1]], [access.issue_credential(principal(), expires_at=0)[1]]):
         access.write_credential_store(cred, credentials)
         with pytest.raises(ValueError, match="no active"):
             create_app(store.root, cred)
@@ -361,9 +361,9 @@ def test_bomb_refused_while_health_responds(service, make_catalog):
 
 
 def test_offline_import_and_cli_closed():
-    code = "import sys,nirs4all_repository; assert 'nirs4all_access' not in sys.modules; assert 'uvicorn' not in sys.modules"
+    code = "import sys,nirs4all_recipes; assert 'nirs4all_access' not in sys.modules; assert 'uvicorn' not in sys.modules"
     subprocess.run([sys.executable, "-c", code], check=True)
-    command = [sys.executable, "-m", "nirs4all_repository.project_service"]
+    command = [sys.executable, "-m", "nirs4all_recipes.project_service"]
     assert subprocess.run(command + ["--help"], capture_output=True).returncode == 0
     for flag in ("--tls", "--proxy", "--log-level", "--ws", "--http", "--access-log"):
         assert subprocess.run(command + ["serve", flag], capture_output=True).returncode != 0
@@ -461,7 +461,7 @@ def test_filename_refusal_precedes_digest_and_descriptor(service, make_catalog):
 def test_setup_enospc_returns_507_without_payload_writes(service, make_catalog, monkeypatch, failure):
     import errno
 
-    import nirs4all_repository.project_store as module
+    import nirs4all_recipes.project_store as module
 
     app, token = service
     raw = encoded(source_files(make_catalog))

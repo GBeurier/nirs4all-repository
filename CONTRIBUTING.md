@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later -->
-# Contributing to nirs4all-repository
+# Contributing to nirs4all-recipes
 
 Thanks for helping grow the catalogue. This repo stores **pipelines**, not NIRS/ML
 logic — that lives in `nirs4all` and `dag-ml`. Contributions are either a new pipeline or
@@ -15,24 +15,24 @@ uv pip install -e ".[dev]"
 ## Add a pipeline
 
 ```bash
-n4a-repository add my_pipe --recipe path/to/recipe.json --framework nirs4all
+n4a-recipes add my_pipe --recipe path/to/recipe.json --framework nirs4all
 # edit pipelines/my_pipe/descriptor.yaml and card.md
-n4a-repository build                 # regenerate manifests + catalog/index.json
-n4a-repository validate my_pipe      # schema + structure + checksums + security
+n4a-recipes build                 # regenerate manifests + catalog/index.json
+n4a-recipes validate my_pipe      # schema + structure + checksums + security
 ```
 
 A pipeline directory holds `descriptor.yaml`, the recipe (`pipeline.json`), and
 `card.md`; the `manifest.json`, `ro-crate-metadata.json`, and `catalog/index.json` are
-**generated** — always commit them current (`n4a-repository build`), CI checks they have
+**generated** — always commit them current (`n4a-recipes build`), CI checks they have
 no drift.
 
 ## The green gate (run before every commit)
 
 ```bash
 ruff check .
-mypy src/nirs4all_repository
-n4a-repository validate --all
-n4a-repository build && git diff --exit-code
+mypy src/nirs4all_recipes
+n4a-recipes validate --all
+n4a-recipes build && git diff --exit-code
 pytest -m "not network and not evaluate"
 ```
 
@@ -43,7 +43,7 @@ pytest -m "not network and not evaluate"
 - Recipes reference only allow-listed module roots (see `SECURITY.md`); the scan rejects
   anything else.
 - An `official`/`community` pipeline must pass functional validation
-  (`n4a-repository evaluate`) before it can be `published`.
+  (`n4a-recipes evaluate`) before it can be `published`.
 
 By contributing you agree your contribution is licensed under
 `CeCILL-2.1 OR AGPL-3.0-or-later` (code) / CC-BY-4.0 (content).

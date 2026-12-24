@@ -24,7 +24,7 @@ if os.environ.get("N4R_REQUIRE_PROJECT_SERVICE") == "1":
 else:
     access = pytest.importorskip("nirs4all_access")
 
-from nirs4all_repository.project_client import ProjectClient, ProjectClientError
+from nirs4all_recipes.project_client import ProjectClient, ProjectClientError
 
 SERVER = Path(__file__).parent / "project_service_helpers/server.py"
 PYTHON = os.environ.get("N4R_SERVICE_PYTHON", sys.executable)
@@ -58,7 +58,7 @@ def start_server(tmp_path, profile, credentials, failure):
     seen = tmp_path / (profile + ".scopes")
     env = dict(os.environ, N4R_TEST_FAILURE=failure, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
     with logs[0].open("wb") as out, logs[1].open("wb") as err:
-        command = ([PYTHON, "-m", "nirs4all_repository.project_service", "serve", "--store", str(tmp_path / "store"),
+        command = ([PYTHON, "-m", "nirs4all_recipes.project_service", "serve", "--store", str(tmp_path / "store"),
                     "--credentials", str(credentials), "--port", str(port)] if profile == "CLI" else
                    [PYTHON, str(SERVER), str(credentials), str(tmp_path / "store"), str(port), profile, str(seen)])
         process = subprocess.Popen(command, stdout=out, stderr=err, env=env)
@@ -87,7 +87,7 @@ def stop_server(process):
 
 
 def credentials_file(path):
-    principal = access.ProjectPrincipal("proj-a", "writer", frozenset({"repository"}), frozenset({"repository.read", "repository.add"}))
+    principal = access.ProjectPrincipal("proj-a", "writer", frozenset({"recipes"}), frozenset({"recipes.read", "recipes.add"}))
     good, first = access.issue_credential(principal)
     victim, second = access.issue_credential(principal)
     access.write_credential_store(path, [first, second])
@@ -244,7 +244,7 @@ def test_real_http_owner_guard_no_staging_and_healthy_during_bomb(tmp_path, make
 
     import yaml
 
-    from nirs4all_repository.project_protocol import SUBMISSION_SCHEMA, digest
+    from nirs4all_recipes.project_protocol import SUBMISSION_SCHEMA, digest
 
     credentials = tmp_path / "credentials.json"
     token, _ = credentials_file(credentials)
@@ -302,7 +302,7 @@ def test_real_http_owner_guard_no_staging_and_healthy_during_bomb(tmp_path, make
 def test_cli_argument_errors_never_echo_input():
     code = "PRIVATE_ARGUMENT_SENTINEL"
     for arguments in (["serve", "--host", code], ["serve", "--port", code], ["serve", "--" + code]):
-        result = subprocess.run([PYTHON, "-m", "nirs4all_repository.project_service", *arguments], capture_output=True)
+        result = subprocess.run([PYTHON, "-m", "nirs4all_recipes.project_service", *arguments], capture_output=True)
         assert result.returncode != 0
         assert result.stderr == b"Invalid project service arguments.\n"
         assert code.encode() not in result.stdout + result.stderr
@@ -312,7 +312,7 @@ def test_cli_argument_errors_never_echo_input():
 def test_real_http_newline_slug_refused_before_writes(tmp_path, make_catalog, monkeypatch, field, value):
     import yaml
 
-    from nirs4all_repository.project_protocol import SUBMISSION_SCHEMA, digest
+    from nirs4all_recipes.project_protocol import SUBMISSION_SCHEMA, digest
 
     credentials = tmp_path / "credentials.json"
     token, _ = credentials_file(credentials)
@@ -338,8 +338,8 @@ def test_real_http_newline_slug_refused_before_writes(tmp_path, make_catalog, mo
 
 
 def test_documented_local_client_exceptions(tmp_path, make_catalog, monkeypatch):
-    from nirs4all_repository import get
-    from nirs4all_repository.project_protocol import content_identity, digest, record_identity, record_metadata
+    from nirs4all_recipes import get
+    from nirs4all_recipes.project_protocol import content_identity, digest, record_identity, record_metadata
 
     monkeypatch.setenv("NIRS4ALL_PROJECT_TOKEN", access.generate_token())
     client = ProjectClient("http://127.0.0.1:8123")
@@ -374,7 +374,7 @@ def test_documented_local_client_exceptions(tmp_path, make_catalog, monkeypatch)
 def test_real_http_descriptor_date_fullmatch(tmp_path, make_catalog, monkeypatch, field, value):
     import yaml
 
-    from nirs4all_repository.project_protocol import SUBMISSION_SCHEMA, digest
+    from nirs4all_recipes.project_protocol import SUBMISSION_SCHEMA, digest
 
     credentials = tmp_path / "credentials.json"
     token, _ = credentials_file(credentials)

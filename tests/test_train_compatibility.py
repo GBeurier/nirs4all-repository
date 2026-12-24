@@ -10,8 +10,8 @@ from types import ModuleType
 
 from packaging.requirements import Requirement
 
-from nirs4all_repository.schema import PipelineDescriptor
-from nirs4all_repository.validate import _strict_check
+from nirs4all_recipes.schema import PipelineDescriptor
+from nirs4all_recipes.validate import _strict_check
 
 
 def _nirs4all_requirement() -> Requirement:

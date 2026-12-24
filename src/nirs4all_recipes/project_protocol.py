@@ -14,8 +14,8 @@ from .recipes import load_recipe_text
 from .schema import PipelineDescriptor
 from .store import load_descriptor_bytes
 
-SUBMISSION_SCHEMA = "nirs4all-repository/project-submission/v1"
-RECORD_SCHEMA = "nirs4all-repository/project-record/v1"
+SUBMISSION_SCHEMA = "nirs4all-recipes/project-submission/v1"
+RECORD_SCHEMA = "nirs4all-recipes/project-record/v1"
 BODY_LIMIT = 1 << 20
 FILE_LIMIT = 512 << 10
 ALLOWED_FILES = frozenset({"descriptor.yaml", "pipeline.json", "card.md", "requirements.json"})

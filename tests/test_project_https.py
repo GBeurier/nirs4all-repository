@@ -15,9 +15,9 @@ import yaml
 access = pytest.importorskip("nirs4all_access")
 from test_project_service import call, principal  # noqa: E402
 
-from nirs4all_repository.project_client import ProjectClient, ProjectClientError  # noqa: E402
-from nirs4all_repository.project_service import ProjectService  # noqa: E402
-from nirs4all_repository.project_store import ProjectStore  # noqa: E402
+from nirs4all_recipes.project_client import ProjectClient, ProjectClientError  # noqa: E402
+from nirs4all_recipes.project_service import ProjectService  # noqa: E402
+from nirs4all_recipes.project_store import ProjectStore  # noqa: E402
 
 
 @pytest.fixture
@@ -28,7 +28,7 @@ def https_owner(tmp_path, monkeypatch):
                     "-keyout", str(key), "-out", str(cert)], check=True, capture_output=True)
     monkeypatch.setenv("SSL_CERT_FILE", str(cert))
     readwrite, a = access.issue_credential(principal())
-    readonly, b = access.issue_credential(principal(who="reader", rights=("repository.read",)))
+    readonly, b = access.issue_credential(principal(who="reader", rights=("recipes.read",)))
     foreign, c = access.issue_credential(principal(project="b"))
     denied, d = access.issue_credential(principal(who="denied", rights=("datasets.read",)))
     app = ProjectService(ProjectStore(tmp_path / "store"), access.ProjectTokenVerifier([a, b, c, d]))
@@ -40,13 +40,13 @@ def https_owner(tmp_path, monkeypatch):
 
         def serve(self):
             observed.append((self.path, self.headers.get("Authorization")))
-            if self.path == "/api/repository/v1/principal" and self.headers.get("X-Redirect"):
+            if self.path == "/api/recipes/v1/principal" and self.headers.get("X-Redirect"):
                 self.send_response(302)
                 self.send_header("Location", "/sink")
                 self.end_headers()
                 return
             body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
-            path = self.path.removeprefix("/api/repository")
+            path = self.path.removeprefix("/api/recipes")
             bearer = self.headers.get("Authorization", "").removeprefix("Bearer ")
             status, result, _, _ = asyncio.run(call(app, self.command, path, token=bearer, raw=body))
             raw = json.dumps(result).encode()
@@ -65,7 +65,7 @@ def https_owner(tmp_path, monkeypatch):
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
-        yield f"https://localhost:{server.server_port}/api/repository", (readwrite, readonly, foreign, denied), observed
+        yield f"https://localhost:{server.server_port}/api/recipes", (readwrite, readonly, foreign, denied), observed
     finally:
         server.shutdown()
         thread.join()
@@ -120,7 +120,7 @@ def test_credential_precedence_and_bad_url(https_owner, tmp_path, monkeypatch):
     assert ProjectClient(base, token_file=token_file).principal() == "a"
     with pytest.raises(ProjectClientError):
         ProjectClient(base, token="", token_file=token_file)
-    for bad in ("http://example.org/api/repository", "http://localhost/api/repository",
+    for bad in ("http://example.org/api/recipes", "http://localhost/api/recipes",
                 base + "?x=1", base + "#x", "https://u:p@example.org"):
         with pytest.raises(ProjectClientError):
             ProjectClient(bad, token=writer)
@@ -132,7 +132,7 @@ def test_token_file_hardlink_refuses_before_network(tmp_path):
     token_file.chmod(0o600)
     (tmp_path / "alias").hardlink_to(token_file)
     with pytest.raises(ProjectClientError, match="invalid_token_file"):
-        ProjectClient("https://example.invalid/api/repository", token_file=token_file)
+        ProjectClient("https://example.invalid/api/recipes", token_file=token_file)
 
 
 def test_https_rejects_untrusted_certificate(https_owner, monkeypatch, tmp_path):

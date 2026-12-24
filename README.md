@@ -1,15 +1,15 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/horizontal-dark.svg">
-    <img alt="nirs4all-repository" src="assets/brand/horizontal.svg" width="440">
+    <img alt="nirs4all-recipes" src="assets/brand/horizontal.svg" width="440">
   </picture>
 </p>
 
-# nirs4all-repository
+# nirs4all-recipes
 
 > **Status: 0.1.0 beta.** The storage envelope and the cross-language `index.json`
 > contract are frozen at `schema_version: 1`. Catalogue website:
-> **[repository.nirs4all.org](https://repository.nirs4all.org)**.
+> **[recipes.nirs4all.org](https://recipes.nirs4all.org)**.
 
 The public, versioned **repository of pre-configured, tested nirs4all pipelines** —
 ready-to-run recipes (preprocessing → model → evaluation) stored with provenance,
@@ -38,13 +38,13 @@ pipeline repository, papers archive, benchmarks, and release cockpit.
 ## Install & use
 
 ```bash
-pip install nirs4all-repository
+pip install nirs4all-recipes
 ```
 
 Install the optional execution/strict-validation integration with:
 
 ```bash
-pip install "nirs4all-repository[nirs4all]"
+pip install "nirs4all-recipes[nirs4all]"
 ```
 
 That extra supports the existing nirs4all 0.10–0.12 line, R1 (`0.13.0`), and the
@@ -52,7 +52,7 @@ R2/R3 `1.0.0rc*` train. Repository itself remains lightweight and can browse or 
 recipes without installing nirs4all.
 
 ```python
-import nirs4all_repository as n4r
+import nirs4all_recipes as n4r
 
 n4r.list(framework="nirs4all")        # browse the catalogue
 pipe = n4r.get("snv_savgol_pls")      # resolve by name (local → bundled → remote, sha256-verified)
@@ -63,7 +63,7 @@ For provider/core clients that want explicit preset/pipeline names,
 `get_pipeline_list()`, `get_pipeline()`, and `get_bundle()` are the stable
 provider-facing entry points for the same read-only catalogue semantics.
 
-The `n4a-repository` CLI is the maintenance interface
+The `n4a-recipes` CLI is the maintenance interface
 (`list` / `show` / `get` / `add` / `validate` / `scan` / `build` / `site` / `evaluate` /
 `publish`).
 
@@ -100,9 +100,9 @@ and [`docs/ROADMAP.md`](docs/ROADMAP.md). Security model: [`SECURITY.md`](SECURI
 
 ```bash
 ruff check .
-mypy src/nirs4all_repository
-n4a-repository validate --all
-n4a-repository build && git diff --exit-code   # generated artifacts are current
+mypy src/nirs4all_recipes
+n4a-recipes validate --all
+n4a-recipes build && git diff --exit-code   # generated artifacts are current
 pytest -m "not network and not evaluate"
 ```
 
@@ -117,8 +117,8 @@ attached. Manual dry-runs remain build-only.
 To audit an existing release without publishing or touching PyPI:
 
 ```bash
-python scripts/check_release_assets.py --repo GBeurier/nirs4all-repository
-python scripts/check_release_assets.py --repo GBeurier/nirs4all-repository --tag v0.1.8
+python scripts/check_release_assets.py --repo GBeurier/nirs4all-recipes
+python scripts/check_release_assets.py --repo GBeurier/nirs4all-recipes --tag v0.1.8
 ```
 
 The check uses `GH_TOKEN`/`GITHUB_TOKEN` or local `gh` credentials when available, to
@@ -155,8 +155,8 @@ Then update the Repository bundles from the same Studio checkout:
 python scripts/sync_studio_presets.py --studio ../nirs4all-studio
 npm ci --ignore-scripts
 npm run build:cards
-n4a-repository validate --all
-n4a-repository site --out site
+n4a-recipes validate --all
+n4a-recipes site --out site
 ```
 
 The snapshot records the source commit and each original YAML file's SHA-256.

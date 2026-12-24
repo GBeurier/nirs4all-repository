@@ -3,9 +3,9 @@
 
 from __future__ import annotations
 
-from nirs4all_repository.builder import build_catalog
-from nirs4all_repository.manifest import build_manifest, verify_bundle
-from nirs4all_repository.store import (
+from nirs4all_recipes.builder import build_catalog
+from nirs4all_recipes.manifest import build_manifest, verify_bundle
+from nirs4all_recipes.store import (
     GENERATED_FILES,
     index_path,
     load_descriptor,

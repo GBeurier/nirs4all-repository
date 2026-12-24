@@ -16,7 +16,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = ROOT / "contracts" / "public-v1-surface.n4a.json"
-SCHEMA_VERSION = "n4a.repository-public-v1-surface/v1"
+SCHEMA_VERSION = "n4a.recipes-public-v1-surface/v1"
 
 
 class SurfaceContractError(RuntimeError):
@@ -31,7 +31,7 @@ def _require(condition: bool, message: str) -> None:
 def _load_contract() -> dict[str, Any]:
     data = json.loads(CONTRACT.read_text(encoding="utf-8"))
     _require(data.get("schema_version") == SCHEMA_VERSION, "unsupported contract schema")
-    _require(data.get("surface_id") == "nirs4all.repository.catalog", "unexpected surface id")
+    _require(data.get("surface_id") == "nirs4all.recipes.catalog", "unexpected surface id")
     _require(data.get("release_train") == "native-v1-r1-r4", "unexpected release train")
     return data
 
@@ -40,9 +40,9 @@ def _load_repository_package() -> Any:
     source = str(ROOT / "src")
     if source not in sys.path:
         sys.path.insert(0, source)
-    import nirs4all_repository
+    import nirs4all_recipes
 
-    return nirs4all_repository
+    return nirs4all_recipes
 
 
 def validate_repository_surface(contract: dict[str, Any]) -> dict[str, Any]:

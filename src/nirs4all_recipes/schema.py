@@ -61,7 +61,7 @@ def check_schema_version(version: object, *, what: str = "artifact") -> None:
     if version > SCHEMA_VERSION:
         raise SchemaVersionError(
             f"{what} schema_version {version} is newer than this package supports "
-            f"(max {SCHEMA_VERSION}); upgrade nirs4all-repository"
+            f"(max {SCHEMA_VERSION}); upgrade nirs4all-recipes"
         )
 
 
@@ -108,7 +108,7 @@ class ExecutionRequirements(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    schema_id: Literal["nirs4all-repository.execution-requirements.v1"] = Field(alias="schema")
+    schema_id: Literal["nirs4all-recipes.execution-requirements.v1"] = Field(alias="schema")
     framework: Literal["nirs4all", "dag-ml"]
     recipe_format: Literal["nirs4all/pipeline-config", "dag-ml/pipeline-dsl", "dag-ml/compiled-artifact", "dag-ml/graph-spec"]
     python_module_roots: list[str]
@@ -462,7 +462,7 @@ class PipelineDescriptor(BaseModel):
         ):
             blockers.append(
                 f"trust={self.governance.trust.value} requires evaluation.status == validated "
-                "(run `n4a-repository evaluate`)"
+                "(run `n4a-recipes evaluate`)"
             )
         return blockers
 

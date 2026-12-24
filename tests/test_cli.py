@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""Tests for the n4a-repository CLI via Typer's CliRunner."""
+"""Tests for the n4a-recipes CLI via Typer's CliRunner."""
 
 from __future__ import annotations
 
 from typer.testing import CliRunner
 
-from nirs4all_repository.builder import build_catalog
-from nirs4all_repository.cli import app
+from nirs4all_recipes.builder import build_catalog
+from nirs4all_recipes.cli import app
 
 runner = CliRunner()
 

@@ -10,9 +10,9 @@
 ## Testing
 
 - [ ] `ruff check .`
-- [ ] `mypy src/nirs4all_repository`
-- [ ] `n4a-repository validate --all`
-- [ ] `n4a-repository build && git diff --exit-code` (generated artifacts current)
+- [ ] `mypy src/nirs4all_recipes`
+- [ ] `n4a-recipes validate --all`
+- [ ] `n4a-recipes build && git diff --exit-code` (generated artifacts current)
 - [ ] `pytest -m "not network and not evaluate"`
 
 ## Notes

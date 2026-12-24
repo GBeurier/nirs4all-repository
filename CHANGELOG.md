@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later -->
 # Changelog
 
-All notable changes to **nirs4all-repository** are documented here. The format follows
+All notable changes to **nirs4all-recipes** are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the public surface is stable in
 shape but may still change before `1.0`.
 

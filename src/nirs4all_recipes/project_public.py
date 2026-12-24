@@ -24,7 +24,7 @@ def project_recipe_projection(root: Path, project_id: str, record_id: str) -> tu
         raise ValueError("experimental_trust_required")
     if descriptor.publication_blockers():
         raise ValueError("publication_requirements_unsatisfied")
-    return ({"schema": "repository.project-public-recipe/v1", "id": descriptor.id, "name": descriptor.name,
+    return ({"schema": "recipes.project-public-recipe/v1", "id": descriptor.id, "name": descriptor.name,
              "version": descriptor.version, "license": descriptor.license, "framework": descriptor.framework.value,
              "recipe_format": descriptor.recipe.format.value, "trust": "experimental",
              "static_validation": record["static_validation"], "functional_validation": "not_run"}, files)

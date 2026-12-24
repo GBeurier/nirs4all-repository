@@ -31,7 +31,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -e ".[dev]"
-      - run: mypy src/nirs4all_repository
+      - run: mypy src/nirs4all_recipes
 
   catalogue:
     runs-on: ubuntu-latest
@@ -47,10 +47,10 @@ jobs:
           python -c "from dag_ml import validate_graph_json"
           python -m pytest -q tests/test_native_graph_spec.py
       - name: Every descriptor is valid (schema + structure + checksums + security)
-        run: n4a-repository validate --all
+        run: n4a-recipes validate --all
       - name: Generated catalogue is current
         run: |
-          n4a-repository build
+          n4a-recipes build
           git diff --exit-code
       - uses: actions/setup-node@v7
         with:
@@ -77,7 +77,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - run: pip install -e ".[dev]" pytest-cov
-      - run: pytest -m "not network and not evaluate" --cov=nirs4all_repository --cov-report=xml
+      - run: pytest -m "not network and not evaluate" --cov=nirs4all_recipes --cov-report=xml
       - name: Upload coverage
         if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
         uses: actions/upload-artifact@v7

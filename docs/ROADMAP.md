@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later -->
-# nirs4all-repository — Roadmap
+# nirs4all-recipes — Roadmap
 
 Versioned, milestone-driven. The 0.1.0 beta freezes the storage envelope and the
 cross-language `index.json` contract (`schema_version: 1`); later milestones add
@@ -10,7 +10,7 @@ that contract.
 
 The complete, versioned, deployed beta.
 
-- **Package** `nirs4all_repository` (pure-Python, src-layout): `PipelineDescriptor`
+- **Package** `nirs4all_recipes` (pure-Python, src-layout): `PipelineDescriptor`
   model, catalogue store, local-first + remote `get`/`fetch`/`list`/`card`,
   `to_nirs4all()` / `to_dagml()` bridges, `Settings`.
 - **Storage envelope** (`pipelines/<id>/` + RO-Crate manifest) and the canonical
@@ -23,11 +23,11 @@ The complete, versioned, deployed beta.
   and the functional `evaluate` path against a reference dataset.
 - **Security**: recipe class allow-list, pickle-opcode scan, tamper-evident checksums,
   trust tiers, publication gate.
-- **CLI** `n4a-repository` (`list`/`show`/`get`/`add`/`validate`/`scan`/`build`/`site`/
+- **CLI** `n4a-recipes` (`list`/`show`/`get`/`add`/`validate`/`scan`/`build`/`site`/
   `evaluate`/`publish`).
 - **Seed catalogue**: a small set of curated, validated *recipe* pipelines spanning
   `nirs4all` and `dag-ml`.
-- **Website** `repository.nirs4all.org` (static, GitHub Pages, brand-faithful).
+- **Website** `recipes.nirs4all.org` (static, GitHub Pages, brand-faithful).
 - **Docs** on ReadTheDocs (Sphinx) + this design set.
 - **CI green**: lint + type + validate + freshness + tests + docs + Pages deploy +
   version-guard, all passing. Tag `v0.1.0`.

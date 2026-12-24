@@ -243,7 +243,7 @@ def execution_requirements(recipe: Any, framework: Framework, fmt: RecipeFormat)
     """
     validate_recipe_structure(recipe, fmt)
     return {
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "framework": framework.value,
         "recipe_format": fmt.value,
         "python_module_roots": sorted({root for ref in recipe_class_refs(recipe, fmt) if (root := python_reference_root(ref)) is not None}),

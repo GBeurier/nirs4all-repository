@@ -8,7 +8,7 @@ on:
       - "pipelines/**"
       - "catalog/**"
       - "assets/**"
-      - "src/nirs4all_repository/site/**"
+      - "src/nirs4all_recipes/site/**"
       - "scripts/render-preset-cards.mjs"
       - "vendor/npm/**"
       - "package*.json"
@@ -41,10 +41,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check:cards
       - name: Render the static catalogue site
-        run: n4a-repository site --out site
+        run: n4a-recipes site --out site
       - name: Pages chrome
         run: |
-          echo "repository.nirs4all.org" > site/CNAME
+          echo "recipes.nirs4all.org" > site/CNAME
           touch site/.nojekyll
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

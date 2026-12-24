@@ -12,7 +12,7 @@
       "xgboost"
     ],
     "recipe_format": "nirs4all/pipeline-config",
-    "schema": "nirs4all-repository.execution-requirements.v1",
+    "schema": "nirs4all-recipes.execution-requirements.v1",
     "unknown": [
       "package_versions",
       "execution_profiles",

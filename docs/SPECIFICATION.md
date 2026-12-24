@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later -->
-# nirs4all-repository — Specification
+# nirs4all-recipes — Specification
 
 > The concrete, versioned contracts behind [`DESIGN.md`](DESIGN.md): the pipeline
 > descriptor schema, the per-pipeline manifest, the cross-language `index.json`
-> registry, the bundle layout, the Python public API, and the `n4a-repository` CLI.
+> registry, the bundle layout, the Python public API, and the `n4a-recipes` CLI.
 > Descriptors, manifests and indexes carry an integer `schema_version`. The current version is **1**, and the
 > loader enforces a dag-ml-style compatibility window from 0.1.0: `SCHEMA_VERSION = 1`,
 > `MIN_READABLE = 1`, `MIN_WRITABLE = 1`. A reader **refuses** a `schema_version` above
@@ -184,10 +184,10 @@ value when nothing else changed, so the file only changes when content does.
 ```json
 {
   "schema_version": 1,
-  "repository": "nirs4all-repository",
+  "repository": "nirs4all-recipes",
   "repository_version": "0.1.0",
   "generated_at": "2026-06-17T00:00:00Z",
-  "base_url": "https://repository.nirs4all.org",
+  "base_url": "https://recipes.nirs4all.org",
   "count": 4,
   "pipelines": {
     "snv_savgol_pls": {
@@ -202,13 +202,13 @@ value when nothing else changed, so the file only changes when content does.
       "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
       "authors": [{ "name": "Gregory Beurier" }],
       "descriptor": { "relpath": "descriptor.yaml", "sha256": "…", "size_bytes": 812,
-                      "url": "https://repository.nirs4all.org/data/pipelines/snv_savgol_pls/descriptor.yaml" },
+                      "url": "https://recipes.nirs4all.org/data/pipelines/snv_savgol_pls/descriptor.yaml" },
       "recipe": { "format": "nirs4all/pipeline-config", "relpath": "pipeline.json",
                   "sha256": "…", "size_bytes": 640,
-                  "url": "https://repository.nirs4all.org/data/pipelines/snv_savgol_pls/pipeline.json" },
+                  "url": "https://recipes.nirs4all.org/data/pipelines/snv_savgol_pls/pipeline.json" },
       "files": [ { "relpath": "card.md", "sha256": "…", "size_bytes": 1190, "backend": null,
                    "storage": "inline", "download_url": null,
-                   "url": "https://repository.nirs4all.org/data/pipelines/snv_savgol_pls/card.md" } ],
+                   "url": "https://recipes.nirs4all.org/data/pipelines/snv_savgol_pls/card.md" } ],
       "reference": { "source": "nirs4all-datasets", "name": "rice_protein" },
       "evaluation": { "metric": "rmse", "status": "validated",
                       "expected": { "val": { "value": 0.118, "tol": 0.02 } },
@@ -228,7 +228,7 @@ catalogue generation refuse non-`.json` recipe files; `build` does not convert Y
 Scaffold serializes the parsed JSON tree without sorting, preserving its shape,
 every key and recursive mapping order. Clients need only `index.json` + its URLs and a JSON parser. The
 wheel-bundled copy resolves the same `relpath`s offline under
-`nirs4all_repository/_catalog/`.
+`nirs4all_recipes/_catalog/`.
 
 ## 6. Recipe formats (`recipe.format`)
 
@@ -330,7 +330,7 @@ the same derived block, specified by
 
 ```json
 {
-  "schema": "nirs4all-repository.execution-requirements.v1",
+  "schema": "nirs4all-recipes.execution-requirements.v1",
   "framework": "nirs4all",
   "recipe_format": "nirs4all/pipeline-config",
   "python_module_roots": ["nirs4all", "sklearn"],
@@ -375,9 +375,9 @@ describe native content such as `nirs4all.native-pipeline.v1`, not this catalogu
 Future qualification must cite the actual owner, owner version, versioned profile,
 operation, artifact/content version and evidence; it needs a separate contract change.
 
-## 7. Python public API (`nirs4all_repository`)
+## 7. Python public API (`nirs4all_recipes`)
 
-`import nirs4all_repository` is cheap (no numpy/nirs4all/dag-ml import). `__all__`:
+`import nirs4all_recipes` is cheap (no numpy/nirs4all/dag-ml import). `__all__`:
 
 ```python
 def list(*, framework=None, task=None, tag=None, kind=None, trust=None,
@@ -427,11 +427,11 @@ __version__: str
 1. **local-first** — if a checkout root (cwd or `root=`) contains `pipelines/<id>/`,
    read it directly: no network.
 2. **wheel-bundled** — else if the installed package carries the catalogue under
-   `nirs4all_repository/_catalog/pipelines/<id>/`, read it directly: no network. This is
+   `nirs4all_recipes/_catalog/pipelines/<id>/`, read it directly: no network. This is
    the offline path for recipe pipelines.
 3. **remote** — else read `index.json` (bundled or fetched from `base_url`), download
    the recipe (+ artifacts iff `with_artifacts`), SHA-256-verify, and cache under
-   `~/.cache/nirs4all-repository/<id>/<recipe_sha256>/`. GraphSpec adds the
+   `~/.cache/nirs4all-recipes/<id>/<recipe_sha256>/`. GraphSpec adds the
    descriptor SHA-256 and, when declared, the requirements SHA-256 as nested
    directories. A version change can thus preserve both copies of the same graph.
    The current index must list the declared companion file exactly once, with
@@ -457,7 +457,7 @@ of `__all__` and frozen at 0.1.0, so a client can pin to the catalogue-native or
 provider-facing name. Non-Python clients use the language-agnostic `index.json` contract
 in Section 9 directly.
 
-## 8. CLI — `n4a-repository` (Typer)
+## 8. CLI — `n4a-recipes` (Typer)
 
 | command | purpose | heavy deps? |
 |---|---|---|
@@ -479,7 +479,7 @@ The CLI subcommands *are* the build/maintenance interface (there is no Makefile)
 
 A client in any language consumes the repository with three primitives:
 
-1. **GET** `https://repository.nirs4all.org/data/index.json` → parse JSON.
+1. **GET** `https://recipes.nirs4all.org/data/index.json` → parse JSON.
 2. Look up `pipelines[<id>]`; for the recipe and each artifact, **GET** its `url` /
    `download_url`.
 3. **Verify** the downloaded bytes against the published `sha256` before use; cache by
@@ -498,11 +498,11 @@ additive metadata does not establish cross-language numerical parity.
 
 ## 10. Settings & environment
 
-- `NIRS4ALL_REPOSITORY_ROOT` — path to a catalogue checkout (overrides cwd local-first).
-- `NIRS4ALL_REPOSITORY_BASE_URL` — base URL for remote resolution
-  (default `https://repository.nirs4all.org`).
-- `NIRS4ALL_REPOSITORY_CACHE` — cache dir (default `~/.cache/nirs4all-repository`).
-- `NIRS4ALL_REPOSITORY_ALLOWLIST` — comma-separated extra allowed module roots for the
+- `NIRS4ALL_RECIPES_ROOT` — path to a catalogue checkout (overrides cwd local-first).
+- `NIRS4ALL_RECIPES_BASE_URL` — base URL for remote resolution
+  (default `https://recipes.nirs4all.org`).
+- `NIRS4ALL_RECIPES_CACHE` — cache dir (default `~/.cache/nirs4all-recipes`).
+- `NIRS4ALL_RECIPES_ALLOWLIST` — comma-separated extra allowed module roots for the
   security scan. **Local developer convenience only**: the publication gate and CI
   always use the curated built-in allow-list and ignore this variable, so it can never
   widen what is published.

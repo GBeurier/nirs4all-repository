@@ -5,13 +5,13 @@ from __future__ import annotations
 
 import pytest
 
-from nirs4all_repository.recipes import (
+from nirs4all_recipes.recipes import (
     RecipeError,
     normalize_nirs4all_steps,
     recipe_fingerprints,
     validate_recipe_structure,
 )
-from nirs4all_repository.schema import RecipeFormat
+from nirs4all_recipes.schema import RecipeFormat
 
 
 def test_normalize_bare_list():

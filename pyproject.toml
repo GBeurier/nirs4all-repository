@@ -4,7 +4,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "nirs4all-repository"
+name = "nirs4all-recipes"
 description = "Public, versioned repository of pre-configured, tested NIRS pipelines: store, validate, secure and serve nirs4all + dag-ml pipelines by name, across languages."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -62,33 +62,33 @@ docs = [
 ]
 
 [project.scripts]
-n4a-repository-project = "nirs4all_repository.project_service:main"
-n4a-repository = "nirs4all_repository.cli:app"
+n4a-recipes-project = "nirs4all_recipes.project_service:main"
+n4a-recipes = "nirs4all_recipes.cli:app"
 
 [project.urls]
-Homepage = "https://repository.nirs4all.org"
-Repository = "https://github.com/GBeurier/nirs4all-repository"
-Documentation = "https://nirs4all-repository.readthedocs.io"
-Issues = "https://github.com/GBeurier/nirs4all-repository/issues"
-Changelog = "https://github.com/GBeurier/nirs4all-repository/blob/main/CHANGELOG.md"
+Homepage = "https://recipes.nirs4all.org"
+Repository = "https://github.com/GBeurier/nirs4all-recipes"
+Documentation = "https://nirs4all-recipes.readthedocs.io"
+Issues = "https://github.com/GBeurier/nirs4all-recipes/issues"
+Changelog = "https://github.com/GBeurier/nirs4all-recipes/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
-path = "src/nirs4all_repository/_version.py"
+path = "src/nirs4all_recipes/_version.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/nirs4all_repository"]
+packages = ["src/nirs4all_recipes"]
 
 # Ship the catalogue (descriptors + recipes + cards + the generated index) inside the
 # wheel so `get(name)` resolves recipe pipelines fully offline.
 [tool.hatch.build.targets.wheel.force-include]
-"catalog/index.json" = "nirs4all_repository/_catalog/catalog/index.json"
-"catalog/studio-presets.json" = "nirs4all_repository/_catalog/catalog/studio-presets.json"
-"catalog/studio-presets.cards.json" = "nirs4all_repository/_catalog/catalog/studio-presets.cards.json"
-"pipelines" = "nirs4all_repository/_catalog/pipelines"
+"catalog/index.json" = "nirs4all_recipes/_catalog/catalog/index.json"
+"catalog/studio-presets.json" = "nirs4all_recipes/_catalog/catalog/studio-presets.json"
+"catalog/studio-presets.cards.json" = "nirs4all_recipes/_catalog/catalog/studio-presets.cards.json"
+"pipelines" = "nirs4all_recipes/_catalog/pipelines"
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "src/nirs4all_repository",
+    "src/nirs4all_recipes",
     "contracts",
     "scripts/check_public_v1_surface.py",
     "pipelines",
@@ -115,7 +115,7 @@ ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401", "F403", "F405"]
-"src/nirs4all_repository/cli.py" = ["B008"]
+"src/nirs4all_recipes/cli.py" = ["B008"]
 "tests/*" = ["B", "SIM"]
 
 [tool.mypy]
@@ -138,7 +138,7 @@ markers = [
 ]
 
 [tool.coverage.run]
-source = ["nirs4all_repository"]
+source = ["nirs4all_recipes"]
 omit = ["*/tests/*"]
 
 [tool.coverage.report]

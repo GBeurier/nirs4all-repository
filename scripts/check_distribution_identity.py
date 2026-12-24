@@ -13,8 +13,8 @@ from pathlib import Path
 def identity_errors(names: Sequence[str], *, version: str, release_tag: str | None = None) -> list[str]:
     """Return errors for distribution names or a release tag that do not match *version*."""
     expected = {
-        f"nirs4all_repository-{version}-py3-none-any.whl",
-        f"nirs4all_repository-{version}.tar.gz",
+        f"nirs4all_recipes-{version}-py3-none-any.whl",
+        f"nirs4all_recipes-{version}.tar.gz",
     }
     actual = set(names)
     errors: list[str] = []

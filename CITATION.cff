@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
-title: "nirs4all-repository"
+title: "nirs4all-recipes"
 abstract: >-
   A curated, versioned repository of pre-configured, tested nirs4all pipeline recipes,
   loadable by name across the nirs4all ecosystem (Python and the portable R/MATLAB/WASM bindings).
@@ -10,8 +10,8 @@ authors:
     given-names: Gregory
     email: gregory.beurier@cirad.fr
     affiliation: CIRAD
-repository-code: "https://github.com/GBeurier/nirs4all-repository"
-url: "https://repository.nirs4all.org"
+repository-code: "https://github.com/GBeurier/nirs4all-recipes"
+url: "https://recipes.nirs4all.org"
 license:
   - CeCILL-2.1
   - AGPL-3.0-or-later

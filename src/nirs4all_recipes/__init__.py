@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""nirs4all-repository — the public, versioned repository of pre-configured NIRS pipelines.
+"""nirs4all-recipes — the public, versioned repository of pre-configured NIRS pipelines.
 
 Resolve pipelines by name (local checkout → wheel-bundled catalogue → remote), inspect
 their metadata, and bridge them to ``nirs4all`` / ``dag-ml``. Importing this package is
 cheap; ``numpy``/``nirs4all``/``dag-ml`` are imported only on the paths that need them.
 
 Example:
-    >>> import nirs4all_repository as n4r
+    >>> import nirs4all_recipes as n4r
     >>> [p["id"] for p in n4r.list(framework="nirs4all")]      # doctest: +SKIP
     >>> pipe = n4r.get("snv_savgol_pls")                        # doctest: +SKIP
     >>> config = pipe.to_nirs4all()                             # doctest: +SKIP
@@ -174,7 +174,7 @@ def get(
     remote download with SHA-256 verification into the cache.
 
     With *server_url*, the recipe comes from that private project service only, and the
-    result is a :class:`~nirs4all_repository.project_client.ProjectRecipe`.
+    result is a :class:`~nirs4all_recipes.project_client.ProjectRecipe`.
     """
     settings = get_settings()
     if server_url is not None:
@@ -183,7 +183,7 @@ def get(
         if root is not None or not verify or with_artifacts:
             raise ValueError("unsupported project options")
         cache = Path(cache_dir) if cache_dir is not None else settings.cache_dir / "private-projects"
-        return ProjectClient(server_url.rstrip("/") + "/api/repository", token=token, token_file=token_file, ca_file=ca_file).get(
+        return ProjectClient(server_url.rstrip("/") + "/api/recipes", token=token, token_file=token_file, ca_file=ca_file).get(
             name, version=version, record_id=record_id, content_sha256=content_sha256, cache_dir=cache)
     if any(value is not None for value in (token, token_file, ca_file, version, record_id, content_sha256)):
         raise ValueError("project options require server_url")
@@ -273,7 +273,7 @@ def upload(bundle_dir: str | Path, *, server_url: str, token: str | None = None,
     """Upload a private project bundle without publishing it."""
     from .project_client import ProjectClient
 
-    return ProjectClient(server_url.rstrip("/") + "/api/repository", token=token, token_file=token_file, ca_file=ca_file).add(bundle_dir)
+    return ProjectClient(server_url.rstrip("/") + "/api/recipes", token=token, token_file=token_file, ca_file=ca_file).add(bundle_dir)
 
 
 def get_public(publication_id: str, *, server_url: str, cache_dir: str | Path | None = None,

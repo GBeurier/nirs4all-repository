@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""Static catalogue-site renderer for ``repository.nirs4all.org``."""
+"""Static catalogue-site renderer for ``recipes.nirs4all.org``."""
 
 from __future__ import annotations
 

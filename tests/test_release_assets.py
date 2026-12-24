@@ -16,7 +16,7 @@ SPEC.loader.exec_module(check_release_assets)
 
 def test_asset_errors_accepts_wheel_and_sdist():
     errors = check_release_assets.asset_errors(
-        ["nirs4all_repository-0.1.6-py3-none-any.whl", "nirs4all_repository-0.1.6.tar.gz"],
+        ["nirs4all_recipes-0.1.6-py3-none-any.whl", "nirs4all_recipes-0.1.6.tar.gz"],
         min_assets=1,
         require_python_dist=True,
     )
@@ -37,7 +37,7 @@ def test_asset_names_ignores_malformed_asset_entries():
 
 def test_main_fails_when_release_has_no_assets(monkeypatch, capsys):
     def fake_fetch(repo: str, tag: str | None, token: str | None):
-        assert repo == "GBeurier/nirs4all-repository"
+        assert repo == "GBeurier/nirs4all-recipes"
         assert tag == "v0.1.6"
         assert token is None
         return {"tag_name": "v0.1.6", "assets": []}
@@ -47,7 +47,7 @@ def test_main_fails_when_release_has_no_assets(monkeypatch, capsys):
     monkeypatch.setattr(check_release_assets, "github_token", lambda: None)
     monkeypatch.setattr(check_release_assets, "fetch_release", fake_fetch)
 
-    exit_code = check_release_assets.main(["--repo", "GBeurier/nirs4all-repository", "--tag", "v0.1.6"])
+    exit_code = check_release_assets.main(["--repo", "GBeurier/nirs4all-recipes", "--tag", "v0.1.6"])
 
     captured = capsys.readouterr()
     assert exit_code == 1
@@ -59,8 +59,8 @@ def test_main_passes_with_wheel_and_sdist(monkeypatch, capsys):
         return {
             "tag_name": "v0.1.6",
             "assets": [
-                {"name": "nirs4all_repository-0.1.6-py3-none-any.whl"},
-                {"name": "nirs4all_repository-0.1.6.tar.gz"},
+                {"name": "nirs4all_recipes-0.1.6-py3-none-any.whl"},
+                {"name": "nirs4all_recipes-0.1.6.tar.gz"},
             ],
         }
 
@@ -69,7 +69,7 @@ def test_main_passes_with_wheel_and_sdist(monkeypatch, capsys):
     monkeypatch.setattr(check_release_assets, "github_token", lambda: None)
     monkeypatch.setattr(check_release_assets, "fetch_release", fake_fetch)
 
-    exit_code = check_release_assets.main(["--repo", "GBeurier/nirs4all-repository", "--tag", "v0.1.6"])
+    exit_code = check_release_assets.main(["--repo", "GBeurier/nirs4all-recipes", "--tag", "v0.1.6"])
 
     captured = capsys.readouterr()
     assert exit_code == 0

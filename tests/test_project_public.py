@@ -9,9 +9,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from nirs4all_repository.project_protocol import SUBMISSION_SCHEMA, parse_submission
-from nirs4all_repository.project_public import project_recipe_projection
-from nirs4all_repository.project_store import ProjectStore
+from nirs4all_recipes.project_protocol import SUBMISSION_SCHEMA, parse_submission
+from nirs4all_recipes.project_public import project_recipe_projection
+from nirs4all_recipes.project_store import ProjectStore
 
 
 def test_experimental_project_snapshot_uses_owner_gate_and_exact_files(tmp_path, make_catalog):

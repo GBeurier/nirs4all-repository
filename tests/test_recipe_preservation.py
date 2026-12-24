@@ -13,18 +13,18 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-import nirs4all_repository as n4r
-from nirs4all_repository.bridge import BridgeError, Pipeline
-from nirs4all_repository.builder import build_catalog
-from nirs4all_repository.canonical import canonical_json
-from nirs4all_repository.cli import app
-from nirs4all_repository.recipes import RecipeError, load_recipe_text, recipe_fingerprints, validate_recipe_structure
-from nirs4all_repository.scaffold import scaffold_pipeline
-from nirs4all_repository.schema import RecipeFormat, SchemaVersionError
-from nirs4all_repository.security import SecurityError, scan_config
-from nirs4all_repository.site.presets import load_studio_presets
-from nirs4all_repository.store import load_descriptor, load_index
-from nirs4all_repository.validate import validate_pipeline
+import nirs4all_recipes as n4r
+from nirs4all_recipes.bridge import BridgeError, Pipeline
+from nirs4all_recipes.builder import build_catalog
+from nirs4all_recipes.canonical import canonical_json
+from nirs4all_recipes.cli import app
+from nirs4all_recipes.recipes import RecipeError, load_recipe_text, recipe_fingerprints, validate_recipe_structure
+from nirs4all_recipes.scaffold import scaffold_pipeline
+from nirs4all_recipes.schema import RecipeFormat, SchemaVersionError
+from nirs4all_recipes.security import SecurityError, scan_config
+from nirs4all_recipes.site.presets import load_studio_presets
+from nirs4all_recipes.store import load_descriptor, load_index
+from nirs4all_recipes.validate import validate_pipeline
 
 FMT = RecipeFormat.nirs4all_pipeline_config
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,7 +82,7 @@ def test_complete_tree_through_scaffold_build_api_and_export(tmp_path, full_reci
             pipe.to_nirs4all()
     assert recipe == original
     # Export data through the real remote materializer with transport replaced.
-    transport = importlib.import_module("nirs4all_repository.fetch")
+    transport = importlib.import_module("nirs4all_recipes.fetch")
     entry = n4r.get_pipeline_list(root=root)[0]
     with pytest.MonkeyPatch.context() as monkeypatch:
         monkeypatch.setattr(transport, "http_get", lambda url, **_: (pipe.path / url.rsplit("/", 1)[-1]).read_bytes())
@@ -186,7 +186,7 @@ def test_local_and_remote_index_versions_refused(tmp_path, monkeypatch, version)
     path.write_text(json.dumps(data))
     with pytest.raises(SchemaVersionError):
         load_index(tmp_path)
-    transport = importlib.import_module("nirs4all_repository.fetch")
+    transport = importlib.import_module("nirs4all_recipes.fetch")
     monkeypatch.setattr(transport, "http_get", lambda *_, **__: path.read_bytes())
     with pytest.raises(SchemaVersionError):
         transport.fetch_index("https://synthetic.invalid")
@@ -320,7 +320,7 @@ def test_requirements_are_observations_not_user_execution_claims(make_catalog, f
     build_catalog(root)
     pipe = n4r.get("demo_pipe", root=root)
     assert pipe.execution_requirements() == {
-        "schema": "nirs4all-repository.execution-requirements.v1", "framework": "nirs4all", "recipe_format": FMT.value,
+        "schema": "nirs4all-recipes.execution-requirements.v1", "framework": "nirs4all", "recipe_format": FMT.value,
         "python_module_roots": ["nirs4all", "sklearn"],
         "unknown": ["package_versions", "execution_profiles", "operations", "artifact_versions", "python_dependencies"],
     }

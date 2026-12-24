@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
 # Trusted Publishing (OIDC) — no API token stored in the repo.
-#   Owner = GBeurier · Repository = nirs4all-repository
+#   Owner = GBeurier · Repository = nirs4all-recipes
 #   Workflow = publish.yml · Environment = pypi
 name: Publish to PyPI
 

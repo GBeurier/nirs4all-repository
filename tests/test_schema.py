@@ -9,15 +9,15 @@ import pytest
 from pydantic import ValidationError
 from typer.testing import CliRunner
 
-import nirs4all_repository as n4r
-from nirs4all_repository.cli import app
-from nirs4all_repository.schema import (
+import nirs4all_recipes as n4r
+from nirs4all_recipes.cli import app
+from nirs4all_recipes.schema import (
     SCHEMA_VERSION,
     PipelineDescriptor,
     SchemaVersionError,
     check_schema_version,
 )
-from nirs4all_repository.store import load_descriptor_file
+from nirs4all_recipes.store import load_descriptor_file
 
 
 def _base(**overrides) -> dict:
@@ -150,7 +150,7 @@ def test_framework_format_mismatch_refused_before_all_gates_and_strict(make_cata
     message = "framework and recipe format must belong to the same owner"
     with pytest.raises(ValidationError, match=message):
         load_descriptor_file(root / "pipelines/demo_pipe/descriptor.yaml")
-    validation = importlib.import_module("nirs4all_repository.validate")
+    validation = importlib.import_module("nirs4all_recipes.validate")
     monkeypatch.setattr(validation, "_strict_check", lambda *args: pytest.fail("mismatched descriptor reached strict parsing"))
     report = validation.validate_pipeline(root, "demo_pipe", strict=True)
     assert not report.ok

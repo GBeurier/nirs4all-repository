@@ -8,8 +8,8 @@ from importlib.metadata import PackageNotFoundError, version
 
 import pytest
 
-import nirs4all_repository as n4r
-from nirs4all_repository.recipes import python_reference_root, recipe_class_refs
+import nirs4all_recipes as n4r
+from nirs4all_recipes.recipes import python_reference_root, recipe_class_refs
 
 #: Left nirs4all 1.11 and is planned in n4m; the path changes when the class exists there.
 PLANNED_IN_N4M = {"nirs4all.operators.models.sklearn.aom_pls_classifier.AOMPLSClassifier"}

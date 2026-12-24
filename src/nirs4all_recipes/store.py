@@ -3,7 +3,7 @@
 
 A *catalogue root* is a directory containing ``pipelines/<id>/`` bundles and a
 ``catalog/index.json`` registry. The same reader serves a working checkout, the
-wheel-bundled copy under ``nirs4all_repository/_catalog/``, and a materialised cache
+wheel-bundled copy under ``nirs4all_recipes/_catalog/``, and a materialised cache
 entry.
 """
 
@@ -153,7 +153,7 @@ def detect_root(explicit: Path | None = None) -> Path | None:
 def bundled_root() -> Path | None:
     """Return the wheel-bundled catalogue root, or ``None`` if not packaged."""
     try:
-        anchor = resources.files("nirs4all_repository") / "_catalog"
+        anchor = resources.files("nirs4all_recipes") / "_catalog"
     except (ModuleNotFoundError, FileNotFoundError):
         return None
     path = Path(str(anchor))

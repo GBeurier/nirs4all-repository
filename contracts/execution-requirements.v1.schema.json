@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:nirs4all-repository:execution-requirements:v1",
+  "$id": "urn:nirs4all-recipes:execution-requirements:v1",
   "title": "Repository derived execution requirements v1",
   "description": "Static observations from the descriptor and complete recipe. No execution qualification, dependency resolution, owner versions or supported/unsupported status is asserted.",
   "type": "object",
@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schema": {
-      "const": "nirs4all-repository.execution-requirements.v1"
+      "const": "nirs4all-recipes.execution-requirements.v1"
     },
     "framework": {
       "enum": [

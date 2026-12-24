@@ -10,17 +10,17 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in `nirs4all-repository`, please **do not open
+If you discover a security vulnerability in `nirs4all-recipes`, please **do not open
 a public GitHub issue**.
 
 Instead, report it privately via one of the following channels:
 
 - **GitHub Security Advisories**: use the "Report a vulnerability" button on the
-  [Security tab](https://github.com/GBeurier/nirs4all-repository/security/advisories/new)
+  [Security tab](https://github.com/GBeurier/nirs4all-recipes/security/advisories/new)
   of this repository.
 - **Email**: contact the maintainer at
   [gregory.beurier@cirad.fr](mailto:gregory.beurier@cirad.fr) with the subject line
-  `[SECURITY] nirs4all-repository vulnerability`.
+  `[SECURITY] nirs4all-recipes vulnerability`.
 
 Please include a description of the vulnerability and its impact, steps to reproduce,
 and any suggested mitigations. We aim to acknowledge reports within **5 business days**
@@ -28,7 +28,7 @@ and to provide a fix or mitigation within **30 days** for confirmed issues.
 
 ## Threat model — what this repository defends against
 
-`nirs4all-repository` stores and serves **pipelines**: small text *recipes* and,
+`nirs4all-recipes` stores and serves **pipelines**: small text *recipes* and,
 optionally, *fitted* artifacts. Both are code-execution vectors, and the catalogue is
 public and accepts contributions. The defences, in order of strength:
 
@@ -38,7 +38,7 @@ public and accepts contributions. The defences, in order of strength:
    `dag_ml`, `aom_nirs`, …). This blocks config-borne injection such as `os.system` or
    `builtins.eval`. Of `n4m`, the scan admits only the complete path of a public class in
    `n4m.roles`, `n4m.model_selection` or `n4m.model_selection.aom_search`; the short forms
-   `n4m:pls` and `n4m.SNV` are refused. The `NIRS4ALL_REPOSITORY_ALLOWLIST` environment variable is a
+   `n4m:pls` and `n4m.SNV` are refused. The `NIRS4ALL_RECIPES_ALLOWLIST` environment variable is a
    **local developer convenience only** — CI and the publication gate always use the
    built-in curated list and ignore it, so it can never widen what is published.
 

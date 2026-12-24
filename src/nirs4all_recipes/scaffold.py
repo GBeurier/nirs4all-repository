@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""Scaffold a new pipeline bundle from a recipe file (``n4a-repository add``)."""
+"""Scaffold a new pipeline bundle from a recipe file (``n4a-recipes add``)."""
 
 from __future__ import annotations
 

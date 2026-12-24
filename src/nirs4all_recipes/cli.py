@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""The ``n4a-repository`` command-line interface.
+"""The ``n4a-recipes`` command-line interface.
 
 The CLI subcommands are the build/maintenance interface for the catalogue (there is no
 Makefile): list/show/get for consumers; add/validate/scan/build/site/evaluate/publish
@@ -28,7 +28,7 @@ def _resolved_root(root: Path | None) -> Path:
 
     detected = detect_root(root)
     if detected is None:
-        typer.secho("error: not inside a nirs4all-repository checkout (no pipelines/ + catalog/)", fg="red", err=True)
+        typer.secho("error: not inside a nirs4all-recipes checkout (no pipelines/ + catalog/)", fg="red", err=True)
         raise typer.Exit(2)
     return detected
 
@@ -48,7 +48,7 @@ def list_cmd(
     trust: str = typer.Option(None, help="Filter by trust tier."),
 ) -> None:
     """List catalogue pipelines."""
-    import nirs4all_repository as n4r
+    import nirs4all_recipes as n4r
 
     entries = n4r.list(framework=framework, task=task, tag=tag, kind=kind, trust=trust)
     if not entries:
@@ -61,7 +61,7 @@ def list_cmd(
 @app.command()
 def show(name: str) -> None:
     """Show a pipeline's full descriptor (JSON)."""
-    import nirs4all_repository as n4r
+    import nirs4all_recipes as n4r
 
     typer.echo(json.dumps(n4r.card(name), indent=2, ensure_ascii=False))
 
@@ -72,7 +72,7 @@ def get(
     with_artifacts: bool = typer.Option(False, "--with-artifacts", help="Also download fitted artifact blobs."),
 ) -> None:
     """Resolve a pipeline and print the local bundle path."""
-    import nirs4all_repository as n4r
+    import nirs4all_recipes as n4r
 
     path = n4r.fetch(name, with_artifacts=with_artifacts)
     typer.echo(str(path))
@@ -179,7 +179,7 @@ def evaluate(
     root: Path = typer.Option(None, help="Catalogue root (default: auto-detect)."),
 ) -> None:
     """Run a pipeline against its reference dataset and compare to expected metrics."""
-    import nirs4all_repository as n4r
+    import nirs4all_recipes as n4r
 
     from .evaluate import evaluate_pipeline
 
@@ -214,7 +214,7 @@ def publish(
 
 
 def main() -> None:
-    """Entry point used by the ``n4a-repository`` console script."""
+    """Entry point used by the ``n4a-recipes`` console script."""
     app()
 
 

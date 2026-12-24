@@ -1,11 +1,11 @@
 <!-- SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later -->
-# nirs4all-repository
+# nirs4all-recipes
 
 The public, versioned **repository of pre-configured, tested NIRS pipelines** for the
 nirs4all ecosystem. Store a `nirs4all` or `dag-ml` pipeline — with or without fitted
 artifacts — with provenance, validate and secure it, and serve it **by name** to every
 nirs4all library and tool, across languages, plus a catalogue website at
-[repository.nirs4all.org](https://repository.nirs4all.org).
+[recipes.nirs4all.org](https://recipes.nirs4all.org).
 
 ```{admonition} Status
 :class: note
@@ -16,11 +16,11 @@ at `schema_version: 1`.
 ## Quickstart
 
 ```bash
-pip install nirs4all-repository
+pip install nirs4all-recipes
 ```
 
 ```python
-import nirs4all_repository as n4r
+import nirs4all_recipes as n4r
 
 n4r.list(framework="nirs4all")        # browse the catalogue
 pipe = n4r.get("snv_savgol_pls")      # resolve by name (local → bundled → remote)
@@ -49,7 +49,7 @@ api
 
 ## The ecosystem
 
-`nirs4all-repository` is the **remote, name-addressable layer** the ecosystem otherwise
+`nirs4all-recipes` is the **remote, name-addressable layer** the ecosystem otherwise
 lacks: it stores the recipes that [`nirs4all`](https://github.com/GBeurier/nirs4all) runs
 and [`nirs4all-benchmarks`](https://github.com/GBeurier/nirs4all-benchmarks) scores, and
 serves them to nirs4all Studio and the portable/WASM bindings. It never re-implements NIRS,

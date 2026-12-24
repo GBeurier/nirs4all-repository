@@ -6,7 +6,7 @@ Repository owns complete recipes, presets, provenance and versioned execution re
 
 Keep recipe security scanning separate from contextual dependency observations. Static structure/security/checksum failures must prevent opt-in strict framework imports. Preserve curated module-root admission, uncertain executable-reference refusals and unqualified native-alias refusals. Complete class paths in `n4m.roles`, `n4m.model_selection` and `n4m.model_selection.aom_search` are admitted; `n4m:pls` and `n4m.SNV` stay refused. The developer allowlist environment override never widens CI/publication. Pickle scanning is heuristic, not a sandbox; fitted artifacts remain opt-in with warnings.
 
-Retain official/community/experimental trust tiers. Publication requires open license, author/provenance, static validation and security scan; official/community also require functional `n4a-repository evaluate` validation. Experimental content stays labelled unvalidated. Verify HTTPS bytes by SHA-256 before use and never replay credentials across redirects. Reference data stays at its owning origin.
+Retain official/community/experimental trust tiers. Publication requires open license, author/provenance, static validation and security scan; official/community also require functional `n4a-recipes evaluate` validation. Experimental content stays labelled unvalidated. Verify HTTPS bytes by SHA-256 before use and never replay credentials across redirects. Reference data stays at its owning origin.
 
 ## Local project content and deferred consumers
 
@@ -22,9 +22,9 @@ From the package checkout, use the [contributor setup and gate](CONTRIBUTING.md#
 
 ```bash
 ruff check .
-mypy src/nirs4all_repository
-n4a-repository validate --all
-n4a-repository build && git diff --exit-code
+mypy src/nirs4all_recipes
+n4a-recipes validate --all
+n4a-recipes build && git diff --exit-code
 pytest -m "not network and not evaluate"
 ```
 

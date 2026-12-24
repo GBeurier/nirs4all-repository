@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "nirs4all-repository/project-submission/v1",
+  "$id": "nirs4all-recipes/project-submission/v1",
   "title": "Local project recipe submission",
   "description": "Wire shape only. Ordered semantic refusals and byte limits are specified in docs/PROJECT_SERVICE.md.",
   "type": "object",
@@ -11,7 +11,7 @@
   ],
   "properties": {
     "schema": {
-      "const": "nirs4all-repository/project-submission/v1"
+      "const": "nirs4all-recipes/project-submission/v1"
     },
     "files": {
       "type": "array",

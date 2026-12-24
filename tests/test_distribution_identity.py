@@ -15,18 +15,18 @@ SPEC.loader.exec_module(check_distribution_identity)
 
 
 def test_identity_accepts_exact_release_pair() -> None:
-    names = ["nirs4all_repository-0.1.11-py3-none-any.whl", "nirs4all_repository-0.1.11.tar.gz"]
+    names = ["nirs4all_recipes-0.1.11-py3-none-any.whl", "nirs4all_recipes-0.1.11.tar.gz"]
     assert check_distribution_identity.identity_errors(names, version="0.1.11", release_tag="v0.1.11") == []
 
 
 def test_identity_rejects_tag_version_drift() -> None:
-    names = ["nirs4all_repository-0.1.11-py3-none-any.whl", "nirs4all_repository-0.1.11.tar.gz"]
+    names = ["nirs4all_recipes-0.1.11-py3-none-any.whl", "nirs4all_recipes-0.1.11.tar.gz"]
     errors = check_distribution_identity.identity_errors(names, version="0.1.11", release_tag="v0.1.12")
     assert errors == ["release tag 'v0.1.12' does not match VERSION '0.1.11'"]
 
 
 def test_identity_rejects_missing_or_wrong_distribution() -> None:
-    names = ["nirs4all_repository-0.1.10-py3-none-any.whl"]
+    names = ["nirs4all_recipes-0.1.10-py3-none-any.whl"]
     errors = check_distribution_identity.identity_errors(names, version="0.1.11")
     assert len(errors) == 1
     assert "distribution identity mismatch" in errors[0]

@@ -71,16 +71,16 @@ class ProjectService:
         resolve_match = re.fullmatch(r"/v1/resolve/([a-z0-9_]{1,128})(?:/([0-9A-Za-z][0-9A-Za-z.+_-]{0,63}))?", path)
         right = None
         if path == "/v1/records" and method in ("GET", "POST"):
-            right = "repository.read" if method == "GET" else "repository.add"
+            right = "recipes.read" if method == "GET" else "recipes.add"
         elif (record_match or resolve_match or path == "/v1/principal") and method == "GET":
-            right = "repository.read"
+            right = "recipes.read"
         headers: dict[bytes, list[bytes]] = {}
         for key, value in scope.get("headers", []):
             headers.setdefault(key.lower(), []).append(value)
         auth = headers.get(b"authorization", [])
         authorization = auth[0].decode("latin-1") if len(auth) == 1 else None
         try:
-            principal = self.verifier.verify(parse_bearer(authorization), service="repository", required_rights=[right] if right else [])
+            principal = self.verifier.verify(parse_bearer(authorization), service="recipes", required_rights=[right] if right else [])
         except AccessError as exc:
             body: dict[str, Any] = {"error": exc.code}
             if exc.code == "missing_rights":
@@ -140,9 +140,9 @@ def create_app(store: Path, credentials: Path, *, host: str = "127.0.0.1", disk_
     require_secure_transport(host, tls=False)
     records = load_credential_store(credentials)
     now = time.time()
-    if not any(not r.revoked and (r.expires_at is None or r.expires_at > now) and "repository" in r.principal.services
-               and r.principal.rights & {"repository.read", "repository.add"} for r in records):
-        raise ValueError("no active repository credential")
+    if not any(not r.revoked and (r.expires_at is None or r.expires_at > now) and "recipes" in r.principal.services
+               and r.principal.rights & {"recipes.read", "recipes.add"} for r in records):
+        raise ValueError("no active recipes credential")
     return ProjectService(ProjectStore(store, disk_floor=disk_floor), ProjectTokenVerifier(records))
 
 

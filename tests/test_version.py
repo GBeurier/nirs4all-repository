@@ -5,9 +5,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import nirs4all_repository
+import nirs4all_recipes
 
 
 def test_version_matches_version_file():
     version_file = Path(__file__).resolve().parent.parent / "VERSION"
-    assert version_file.read_text().strip() == nirs4all_repository.__version__
+    assert version_file.read_text().strip() == nirs4all_recipes.__version__

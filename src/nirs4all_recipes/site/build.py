@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""Pure-Python static-site renderer for ``repository.nirs4all.org``.
+"""Pure-Python static-site renderer for ``recipes.nirs4all.org``.
 
 Reads the committed catalogue (``catalog/index.json`` + per-bundle files) and emits a
 self-contained static site: a hero + filterable pipeline grid (``index.html``), one
@@ -91,11 +91,11 @@ def _header(prefix: str) -> str:
     return (
         '<div class="spectrum-strip"></div>'
         '<header class="site"><div class="container header-row">'
-        f'<a href="{prefix}index.html"><img class="logo" src="{prefix}assets/brand/horizontal.svg" alt="nirs4all-repository"></a>'
+        f'<a href="{prefix}index.html"><img class="logo" src="{prefix}assets/brand/horizontal.svg" alt="nirs4all-recipes"></a>'
         '<span class="pill-badge">repository</span><span class="spacer"></span>'
         '<nav><a href="https://nirs4all.org">nirs4all.org</a>'
-        '<a href="https://github.com/GBeurier/nirs4all-repository">GitHub</a>'
-        '<a href="https://nirs4all-repository.readthedocs.io">Docs</a></nav>'
+        '<a href="https://github.com/GBeurier/nirs4all-recipes">GitHub</a>'
+        '<a href="https://nirs4all-recipes.readthedocs.io">Docs</a></nav>'
         "</div></header>"
     )
 
@@ -108,9 +108,9 @@ def _footer() -> str:
         '<a href="https://formats.nirs4all.org">formats</a>'
         '<a href="https://datasets.nirs4all.org">datasets</a>'
         '<a href="https://cockpit.nirs4all.org">cockpit</a>'
-        '<a href="https://github.com/GBeurier/nirs4all-repository">GitHub</a>'
+        '<a href="https://github.com/GBeurier/nirs4all-recipes">GitHub</a>'
         "</div>"
-        f'<div class="meta">nirs4all-repository v{_esc(__version__)} · pre-configured, tested NIRS pipelines · CeCILL-2.1 OR AGPL-3.0-or-later · © 2026 CIRAD</div>'
+        f'<div class="meta">nirs4all-recipes v{_esc(__version__)} · pre-configured, tested NIRS pipelines · CeCILL-2.1 OR AGPL-3.0-or-later · © 2026 CIRAD</div>'
         f"</div></footer>{_GOATCOUNTER}</body></html>"
     )
 
@@ -219,14 +219,14 @@ def render_index(index: dict[str, Any], base_url: str, studio: dict[str, Any] | 
             additional = f'<details class="additional-recipes"><summary>Additional repository recipes ({len(legacy)})</summary><ul>{links}</ul></details>'
 
     head = _head(
-        "nirs4all-repository — pre-configured, tested NIRS pipelines",
+        "nirs4all-recipes — pre-configured, tested NIRS pipelines",
         "A public, versioned repository of pre-configured, tested NIRS pipelines for nirs4all and dag-ml — loadable by name, with provenance and validation.",
         base_url,
         "",
         schema={
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            "name": "nirs4all-repository",
+            "name": "nirs4all-recipes",
             "url": f"{base_url.rstrip('/')}/",
             "description": "A public repository of pre-configured, tested NIRS pipelines for nirs4all and dag-ml.",
             "isPartOf": {"@type": "WebSite", "name": "nirs4all", "url": "https://nirs4all.org/"},
@@ -237,15 +237,15 @@ def render_index(index: dict[str, Any], base_url: str, studio: dict[str, Any] | 
     body = (
         f"<body>{_header('')}"
         '<section class="hero"><div class="container">'
-        '<img class="hero-logo" src="assets/brand/horizontal.svg" alt="nirs4all-repository" />'
-        '<span class="eyebrow">repository.nirs4all.org</span>'
+        '<img class="hero-logo" src="assets/brand/horizontal.svg" alt="nirs4all-recipes" />'
+        '<span class="eyebrow">recipes.nirs4all.org</span>'
         "<h1>Pre-configured, <em>tested</em> NIRS pipelines</h1>"
         '<p class="lead">A public, versioned catalogue of ready-to-run nirs4all and dag-ml pipelines — '
         "preprocessing, model and evaluation packaged with provenance, validated against reference datasets, "
         "and loadable by name from Python and across the ecosystem.</p>"
         '<div class="ctas">'
         '<a class="btn btn-primary" href="#catalogue">Browse the catalogue</a>'
-        '<a class="btn btn-ghost" href="https://github.com/GBeurier/nirs4all-repository">View on GitHub</a></div>'
+        '<a class="btn btn-ghost" href="https://github.com/GBeurier/nirs4all-recipes">View on GitHub</a></div>'
         '<div class="stats">'
         f'<div class="stat"><div class="num">{n}</div><div class="lbl">{"presets" if studio else "pipelines"}</div></div>'
         f'<div class="stat"><div class="num">{sum(len(p["available_variants"]) for p in studio["presets"]) if studio else frameworks}</div><div class="lbl">{"task variants" if studio else "frameworks"}</div></div>'
@@ -268,7 +268,7 @@ def _usage_snippet(entry: dict[str, Any], base_url: str) -> str:
     pid = entry["id"]
     py = (
         '<span class="cmt"># Python</span>\n'
-        "import nirs4all_repository as n4r\n"
+        "import nirs4all_recipes as n4r\n"
         f'pipe = n4r.get("{pid}")\n'
         "config = pipe.to_nirs4all()  # ready for nirs4all.run() / predict()"
     )
@@ -284,7 +284,7 @@ def _usage_snippet(entry: dict[str, Any], base_url: str) -> str:
 def render_detail(entry: dict[str, Any], recipe_text: str, card_html: str, description: str, base_url: str) -> str:
     pid = entry["id"]
     head = _head(
-        f"{entry.get('name', pid)} — nirs4all-repository",
+        f"{entry.get('name', pid)} — nirs4all-recipes",
         entry.get("summary", ""),
         base_url,
         "../",
@@ -297,7 +297,7 @@ def render_detail(entry: dict[str, Any], recipe_text: str, card_html: str, descr
             "url": f"{base_url.rstrip('/')}/pipeline/{pid}.html",
             "description": entry.get("summary", ""),
             "programmingLanguage": entry.get("framework", ""),
-            "isPartOf": {"@type": "CollectionPage", "name": "nirs4all-repository", "url": f"{base_url.rstrip('/')}/"},
+            "isPartOf": {"@type": "CollectionPage", "name": "nirs4all-recipes", "url": f"{base_url.rstrip('/')}/"},
         },
     )
     rows = [
@@ -400,7 +400,7 @@ def build_site(root: Path, out_dir: Path, *, base_url: str = DEFAULT_BASE_URL) -
         shutil.copytree(brand_src, out_dir / "assets" / "brand")
 
     # Pages plumbing
-    (out_dir / "CNAME").write_text("repository.nirs4all.org\n", encoding="utf-8")
+    (out_dir / "CNAME").write_text("recipes.nirs4all.org\n", encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     (out_dir / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: " + base_url + "/sitemap.xml\n", encoding="utf-8"

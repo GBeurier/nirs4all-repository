@@ -13,17 +13,17 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-import nirs4all_repository as n4r
-from nirs4all_repository.bridge import BridgeError
-from nirs4all_repository.builder import build_catalog
-from nirs4all_repository.cli import app
-from nirs4all_repository.recipes import RecipeError, execution_requirements
-from nirs4all_repository.scaffold import scaffold_pipeline
-from nirs4all_repository.schema import Framework, RecipeFormat
-from nirs4all_repository.security import SecurityError, scan_config
-from nirs4all_repository.site.presets import load_studio_presets
-from nirs4all_repository.store import load_index
-from nirs4all_repository.validate import validate_pipeline
+import nirs4all_recipes as n4r
+from nirs4all_recipes.bridge import BridgeError
+from nirs4all_recipes.builder import build_catalog
+from nirs4all_recipes.cli import app
+from nirs4all_recipes.recipes import RecipeError, execution_requirements
+from nirs4all_recipes.scaffold import scaffold_pipeline
+from nirs4all_recipes.schema import Framework, RecipeFormat
+from nirs4all_recipes.security import SecurityError, scan_config
+from nirs4all_recipes.site.presets import load_studio_presets
+from nirs4all_recipes.store import load_index
+from nirs4all_recipes.validate import validate_pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
 FMT = RecipeFormat.nirs4all_pipeline_config
@@ -98,7 +98,7 @@ def test_sync_preserves_named_branch_order_recipe_bytes_and_snapshot_order(tmp_p
     module.sync(source.parents[2], root)
     expected = {key: value for key, value in yaml.safe_load(source.read_text())["variants"]["regression"].items() if key != "format"}
     pipe = n4r.get("studio_demo_regression", root=root)
-    from nirs4all_repository.store import load_descriptor_file
+    from nirs4all_recipes.store import load_descriptor_file
 
     assert load_descriptor_file(pipe.path / "descriptor.yaml") == pipe.descriptor
     assert (pipe.path / "pipeline.json").read_text() == _text(expected)
@@ -151,7 +151,7 @@ def test_contextual_nirs4all_references_through_scaffold_requirements_and_remote
     index = load_index(root)
     assert n4r.list(root=root)[0]["execution_requirements"] == observed
     assert json.loads((pipe.path / "manifest.json").read_text())["execution_requirements"] == observed
-    transport = importlib.import_module("nirs4all_repository.fetch")
+    transport = importlib.import_module("nirs4all_recipes.fetch")
 
     def fake_http(url, **kwargs):
         if url.endswith("index.json"):
@@ -356,7 +356,7 @@ def test_malformed_requirements_are_rejected_by_local_remote_and_materializer(ma
         load_index(root)
     with pytest.raises(ValueError):
         n4r.list(root=root)
-    transport = importlib.import_module("nirs4all_repository.fetch")
+    transport = importlib.import_module("nirs4all_recipes.fetch")
     monkeypatch.setattr(transport, "http_get", lambda *args, **kwargs: _text(index).encode())
     with pytest.raises(ValueError):
         transport.fetch_index("https://synthetic.invalid")
@@ -415,7 +415,7 @@ def test_missing_old_metadata_stays_unqualified_and_remote_claims_are_recomputed
     entry.pop("execution_requirements")
     (root / "catalog/index.json").write_text(_text(index))
     assert "execution_requirements" not in n4r.list(root=root)[0]
-    transport = importlib.import_module("nirs4all_repository.fetch")
+    transport = importlib.import_module("nirs4all_recipes.fetch")
     bundle = root / "pipelines/demo_pipe"
     monkeypatch.setattr(transport, "http_get", lambda url, **kwargs: (bundle / url.rsplit("/", 1)[-1]).read_bytes())
     downloaded = transport.materialize_remote(entry, tmp_path / "old_cache")

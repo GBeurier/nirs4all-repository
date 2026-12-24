@@ -19,10 +19,10 @@ from types import ModuleType
 import pytest
 import yaml
 
-import nirs4all_repository as repository
-from nirs4all_repository.bridge import Pipeline
-from nirs4all_repository.public_client import PublicPreset, PublicPresetError, fetch_public, get_public
-from nirs4all_repository.store import load_descriptor_bytes
+import nirs4all_recipes as repository
+from nirs4all_recipes.bridge import Pipeline
+from nirs4all_recipes.public_client import PublicPreset, PublicPresetError, fetch_public, get_public
+from nirs4all_recipes.store import load_descriptor_bytes
 
 PUBLICATION_ID = "a" * 32
 SERVER_URL = "https://example.invalid"
@@ -55,9 +55,9 @@ def public_bundle(make_catalog):
 def public_detail(files, *, publication_id=PUBLICATION_ID):
     descriptor = load_descriptor_bytes(files["descriptor.yaml"])
     return {
-        "publication_id": publication_id, "destination": "repository",
+        "publication_id": publication_id, "destination": "recipes",
         "projection": {
-            "schema": "repository.project-public-recipe/v1", "id": descriptor.id,
+            "schema": "recipes.project-public-recipe/v1", "id": descriptor.id,
             "name": descriptor.name, "version": descriptor.version, "license": descriptor.license,
             "framework": descriptor.framework.value, "recipe_format": descriptor.recipe.format.value,
             "trust": "experimental", "static_validation": "passed_at_ingest", "functional_validation": "not_run",
@@ -196,7 +196,7 @@ def test_cache_is_scoped_by_service_and_publication(hosted, tmp_path):
 
 
 @pytest.mark.parametrize("field,value", [
-    ("schema", "repository.project-public-recipe/v2"), ("trust", "official"),
+    ("schema", "recipes.project-public-recipe/v2"), ("trust", "official"),
     ("trust", "community"), ("static_validation", "unknown"),
     ("functional_validation", "passed"), ("id", "another_recipe"),
 ])
@@ -232,7 +232,7 @@ def test_invalid_public_detail_or_source_integrity_refuses(hosted, tmp_path, mut
 def test_curated_security_scan_cannot_be_widened_by_environment(hosted, monkeypatch, tmp_path):
     hosted.files["pipeline.json"] = b'{"pipeline":[{"class":"os.system","params":{"command":"synthetic"}}]}'
     hosted.detail = public_detail(hosted.files)
-    monkeypatch.setenv("NIRS4ALL_REPOSITORY_ALLOWLIST", "os")
+    monkeypatch.setenv("NIRS4ALL_RECIPES_ALLOWLIST", "os")
     with pytest.raises(PublicPresetError, match="public_recipe_refused"):
         get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
 

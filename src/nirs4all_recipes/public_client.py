@@ -27,7 +27,7 @@ from .settings import get_settings
 from .store import GENERATED_FILES, load_descriptor_bytes
 
 _PUBLICATION_ID = re.compile(r"[0-9a-f]{32}")
-_SCHEMA = "repository.project-public-recipe/v1"
+_SCHEMA = "recipes.project-public-recipe/v1"
 _PROJECTION_KEYS = {
     "schema", "id", "name", "version", "license", "framework", "recipe_format",
     "trust", "static_validation", "functional_validation",
@@ -46,7 +46,7 @@ def _detail(record: Any, publication_id: str) -> dict[str, Any]:
     """Validate the public owner envelope without inventing private identity."""
     try:
         if (not isinstance(record, dict) or set(record) != {"publication_id", "destination", "projection", "files"}
-                or record["publication_id"] != publication_id or record["destination"] != "repository"):
+                or record["publication_id"] != publication_id or record["destination"] != "recipes"):
             raise ValueError
         projection = record["projection"]
         if (not isinstance(projection, dict) or set(projection) != _PROJECTION_KEYS

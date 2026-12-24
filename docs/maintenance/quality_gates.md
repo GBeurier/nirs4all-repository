@@ -1,14 +1,14 @@
-# Quality gates — nirs4all-repository
+# Quality gates — nirs4all-recipes
 
 ## Local green gate (run before every push)
 
 ```bash
 pip install -e ".[dev]"                                   # install
 ruff check .                                              # lint (line-length 220, py311)
-mypy src/nirs4all_repository                              # types
-n4a-repository validate --all                             # every descriptor: schema + structure + checksums + security
-n4a-repository build && git diff --exit-code              # generated catalogue must be current (committed)
-pytest -m "not network and not evaluate" --cov=nirs4all_repository --cov-report=xml
+mypy src/nirs4all_recipes                              # types
+n4a-recipes validate --all                             # every descriptor: schema + structure + checksums + security
+n4a-recipes build && git diff --exit-code              # generated catalogue must be current (committed)
+pytest -m "not network and not evaluate" --cov=nirs4all_recipes --cov-report=xml
 ```
 
 Optional local hooks mirroring the gate (`pre-commit` fetched on demand via `uvx`):
@@ -26,7 +26,7 @@ uvx pre-commit run --all-files
 | `codeql.yml` | push/PR + schedule | CodeQL SAST |
 | `dependency-review.yml` | PR | dependency review |
 | `docs.yml` | push/PR | docs build |
-| `deploy-pages.yml` | push `main` / dispatch | GitHub Pages deploy → `repository.nirs4all.org` |
+| `deploy-pages.yml` | push `main` / dispatch | GitHub Pages deploy → `recipes.nirs4all.org` |
 | `publish.yml` | release / dispatch | PyPI Trusted Publishing (OIDC) — **not** on push |
 | `version-guard.yml` | push/PR | manifest not ahead of latest `v*` tag |
 
@@ -37,5 +37,5 @@ tagged) so `version-guard` is active (not inert).
 ## Known gaps (deepest-hardening roadmap)
 
 - **Coverage measured but not gated.** CI emits `coverage.xml`; add `--cov-fail-under=<floor>` once agreed, then ratchet.
-- **Dual version source** (`VERSION` + `src/nirs4all_repository/_version.py`) — add a CI equality assertion so a bump cannot half-land.
+- **Dual version source** (`VERSION` + `src/nirs4all_recipes/_version.py`) — add a CI equality assertion so a bump cannot half-land.
 - Pages deploys on push to a public domain; keep site content changes deliberate.

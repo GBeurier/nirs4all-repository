@@ -16,14 +16,14 @@ from pydantic import ValidationError
 if sys.platform == "win32":
     pytest.skip("Project materialization requires POSIX", allow_module_level=True)
 
-import nirs4all_repository as repository
-from nirs4all_repository.builder import build_catalog
-from nirs4all_repository.native_graph import NativeGraphRefusal, validate_graph_spec
-from nirs4all_repository.project_client import ProjectClient, ProjectClientError
-from nirs4all_repository.project_protocol import SUBMISSION_SCHEMA, Refusal, content_identity, digest, parse_submission
-from nirs4all_repository.project_store import ProjectStore
-from nirs4all_repository.schema import EXECUTION_REQUIREMENTS_UNKNOWN, Recipe
-from nirs4all_repository.store import load_index
+import nirs4all_recipes as repository
+from nirs4all_recipes.builder import build_catalog
+from nirs4all_recipes.native_graph import NativeGraphRefusal, validate_graph_spec
+from nirs4all_recipes.project_client import ProjectClient, ProjectClientError
+from nirs4all_recipes.project_protocol import SUBMISSION_SCHEMA, Refusal, content_identity, digest, parse_submission
+from nirs4all_recipes.project_store import ProjectStore
+from nirs4all_recipes.schema import EXECUTION_REQUIREMENTS_UNKNOWN, Recipe
+from nirs4all_recipes.store import load_index
 
 
 def graph():
@@ -97,7 +97,7 @@ def test_undeclared_or_missing_requirements_refuse_before_staging(make_catalog, 
 
 
 def test_missing_owner_validator_has_explicit_refusal_and_cleans_staging(make_catalog, tmp_path, monkeypatch):
-    from nirs4all_repository import native_graph
+    from nirs4all_recipes import native_graph
 
     def absent(name):
         raise ImportError("synthetic unavailable owner")
@@ -126,7 +126,7 @@ def test_invalid_graph_is_refused_by_dag_owner(make_catalog, tmp_path):
 
 
 def test_security_failure_precedes_owner_import(make_catalog, tmp_path, monkeypatch):
-    from nirs4all_repository import native_graph
+    from nirs4all_recipes import native_graph
 
     def forbidden(name):
         pytest.fail("security-refused recipes must not import the owner")
@@ -159,7 +159,7 @@ def test_dedicated_client_sends_requirement_source_bytes(make_catalog, monkeypat
 def test_remote_requirements_follow_their_own_digest(make_catalog, tmp_path, monkeypatch):
     """Same graph, new environment lock. Old clients must retain their pinned bytes."""
     pytest.importorskip("dag_ml")
-    transport = importlib.import_module("nirs4all_repository.fetch")
+    transport = importlib.import_module("nirs4all_recipes.fetch")
     bundle, files = files_for(make_catalog)
     root = bundle.parents[1]
     build_catalog(root)
@@ -192,7 +192,7 @@ def test_remote_requirements_follow_their_own_digest(make_catalog, tmp_path, mon
 @pytest.mark.parametrize("damage", ["missing", "duplicate", "no_digest", "artifact"])
 def test_remote_graph_refuses_incomplete_index_even_with_warm_cache(make_catalog, tmp_path, monkeypatch, damage):
     pytest.importorskip("dag_ml")
-    transport = importlib.import_module("nirs4all_repository.fetch")
+    transport = importlib.import_module("nirs4all_recipes.fetch")
     bundle, files = files_for(make_catalog)
     build_catalog(bundle.parents[1])
     entry = load_index(bundle.parents[1])["pipelines"]["demo_pipe"]
@@ -227,7 +227,7 @@ def test_packaged_graph_survives_both_transports(make_catalog, tmp_path, monkeyp
     requirements = b'{ "distribution": "n4a-example-sgd", "version": "1.0.0", "codec": "example.sgd.predict.json.v1" }\n'
     (bundle / "requirements.json").write_bytes(requirements)
     build_catalog(root)
-    transport = importlib.import_module("nirs4all_repository.fetch")
+    transport = importlib.import_module("nirs4all_recipes.fetch")
 
     def get_bytes(url, **kwargs):
         return ((root / "catalog" if url.endswith("/index.json") else bundle) / url.rsplit("/", 1)[-1]).read_bytes()
@@ -302,9 +302,9 @@ def test_graph_unicode_escapes_have_a_stable_owner_refusal():
 
 def test_published_graph_preserves_nested_recipe_and_requirements(make_catalog, tmp_path, monkeypatch):
     pytest.importorskip("dag_ml")
-    from nirs4all_repository.site.build import build_site
+    from nirs4all_recipes.site.build import build_site
 
-    transport = importlib.import_module("nirs4all_repository.fetch")
+    transport = importlib.import_module("nirs4all_recipes.fetch")
     bundle, files = files_for(make_catalog)
     (bundle / "graphs").mkdir()
     (bundle / "graphs/notes.txt").write_text("local notes", encoding="utf-8")

@@ -1,5 +1,5 @@
 {
-  "base_url": "https://repository.nirs4all.org",
+  "base_url": "https://recipes.nirs4all.org",
   "count": 26,
   "generated_at": "2026-12-24",
   "pipelines": {
@@ -16,7 +16,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "d418e269294531f3de462b917c6a5649ef0c8bada43ecb194251422dc4e4d623",
         "size_bytes": 1291,
-        "url": "https://repository.nirs4all.org/data/pipelines/core_portable_snv_savgol_pls/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/core_portable_snv_savgol_pls/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -26,7 +26,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -43,7 +43,7 @@
           "sha256": "d003455cd4d39ddf2290964b4e91bbb3c64d7c159fc3edeb06eb2211d0577226",
           "size_bytes": 605,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/core_portable_snv_savgol_pls/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/core_portable_snv_savgol_pls/card.md"
         }
       ],
       "fingerprints": {},
@@ -57,7 +57,7 @@
         "relpath": "pipeline.json",
         "sha256": "e2f9875050c03862274197eaa4335891b12afc0e10e8323f96b66f7a2a1ec2d2",
         "size_bytes": 717,
-        "url": "https://repository.nirs4all.org/data/pipelines/core_portable_snv_savgol_pls/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/core_portable_snv_savgol_pls/pipeline.json"
       },
       "reference": {
         "name": "regression_demo",
@@ -88,7 +88,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "d1e8f6258df5dbdb690370c9232f9fae42696d7c2ea11e648bf93f459875a113",
         "size_bytes": 1262,
-        "url": "https://repository.nirs4all.org/data/pipelines/dagml_snv_pls/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/dagml_snv_pls/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -98,7 +98,7 @@
           "sklearn"
         ],
         "recipe_format": "dag-ml/pipeline-dsl",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -115,7 +115,7 @@
           "sha256": "b708ffd03c6b2b959ac2b7710723d0bde34e5a60d38b2f605d9a84ee8e13b4ff",
           "size_bytes": 905,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/dagml_snv_pls/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/dagml_snv_pls/card.md"
         }
       ],
       "fingerprints": {},
@@ -129,7 +129,7 @@
         "relpath": "pipeline.json",
         "sha256": "d6e3f82d4654c106bea8a89990b3dbae1661c48f0f7ba535f67f89121c953e8b",
         "size_bytes": 515,
-        "url": "https://repository.nirs4all.org/data/pipelines/dagml_snv_pls/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/dagml_snv_pls/pipeline.json"
       },
       "reference": {
         "name": "regression_demo",
@@ -160,7 +160,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "85aa5f47e724a97c542afc109d0bb0d78610fe23657b35a6fbda2bd3a18c2c8c",
         "size_bytes": 1281,
-        "url": "https://repository.nirs4all.org/data/pipelines/detrend_ridge/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/detrend_ridge/descriptor.yaml"
       },
       "evaluation": {
         "expected": {
@@ -184,7 +184,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -201,7 +201,7 @@
           "sha256": "b207bf196d2b31ff3522ce5d8439feb14cc3ec4ffbd4b638e5ae76fd306e4666",
           "size_bytes": 635,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/detrend_ridge/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/detrend_ridge/card.md"
         }
       ],
       "fingerprints": {},
@@ -215,7 +215,7 @@
         "relpath": "pipeline.json",
         "sha256": "22858b5f4d084a702ded8b1f4a165ef2289ba7a59866f268a5a6a83c99f770ce",
         "size_bytes": 468,
-        "url": "https://repository.nirs4all.org/data/pipelines/detrend_ridge/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/detrend_ridge/pipeline.json"
       },
       "reference": {
         "name": "regression_demo",
@@ -245,7 +245,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "fecd2f48b895cd35d4e9f3d06658e5f8b8e3372a21c8c66369b4f53afc1bfe80",
         "size_bytes": 1322,
-        "url": "https://repository.nirs4all.org/data/pipelines/msc_pls/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/msc_pls/descriptor.yaml"
       },
       "evaluation": {
         "expected": {
@@ -269,7 +269,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -286,7 +286,7 @@
           "sha256": "af36e9a99f4929d788f50dddec6d659dc013ccf9ecb37da717b7ab62a4b2ab16",
           "size_bytes": 691,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/msc_pls/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/msc_pls/card.md"
         }
       ],
       "fingerprints": {},
@@ -300,7 +300,7 @@
         "relpath": "pipeline.json",
         "sha256": "da690ecfe3be947d538985868202428da71eca4d38b7b8fc0fecbe19571d46d5",
         "size_bytes": 438,
-        "url": "https://repository.nirs4all.org/data/pipelines/msc_pls/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/msc_pls/pipeline.json"
       },
       "reference": {
         "name": "regression_demo",
@@ -330,7 +330,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "c0422d7df003caf5063116c9c0e83e2cf7c1a0c9d744a3e181392316ec664942",
         "size_bytes": 1334,
-        "url": "https://repository.nirs4all.org/data/pipelines/savgol_rf/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/savgol_rf/descriptor.yaml"
       },
       "evaluation": {
         "expected": {
@@ -354,7 +354,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -371,7 +371,7 @@
           "sha256": "ec7bf2a424f4e459f355e8f0d5b5912ece8003aaf24792c91e28087d42787384",
           "size_bytes": 724,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/savgol_rf/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/savgol_rf/card.md"
         }
       ],
       "fingerprints": {},
@@ -385,7 +385,7 @@
         "relpath": "pipeline.json",
         "sha256": "d0ba63412b1fc588e8f18beda2c796acbdd4839527cc9eadde5ba7502ec6cb13",
         "size_bytes": 525,
-        "url": "https://repository.nirs4all.org/data/pipelines/savgol_rf/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/savgol_rf/pipeline.json"
       },
       "reference": {
         "name": "regression_demo",
@@ -415,7 +415,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "5c18429cbc3f0086c7322b6bcac871f9b706e3b9a88c2d29132dc0eebbced7dc",
         "size_bytes": 1378,
-        "url": "https://repository.nirs4all.org/data/pipelines/snv_savgol_pls/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/snv_savgol_pls/descriptor.yaml"
       },
       "evaluation": {
         "expected": {
@@ -439,7 +439,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -456,7 +456,7 @@
           "sha256": "029e94fd417085060e3b3cad0be7a0a0be4610b18b5f3a3b98bbc68f5c6af6eb",
           "size_bytes": 926,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/snv_savgol_pls/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/snv_savgol_pls/card.md"
         }
       ],
       "fingerprints": {},
@@ -470,7 +470,7 @@
         "relpath": "pipeline.json",
         "sha256": "447ee8e036d53ebeddf6a9bc5b7ef32fc4ea17aa7d9a36208be1dcdf8c6945ac",
         "size_bytes": 582,
-        "url": "https://repository.nirs4all.org/data/pipelines/snv_savgol_pls/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/snv_savgol_pls/pipeline.json"
       },
       "reference": {
         "name": "regression_demo",
@@ -500,7 +500,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "1928b7b51717b8d0c77df52da796e45f4346401d71745afaa51c2f5727434cf9",
         "size_bytes": 775,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_pls_classification/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_pls_classification/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -511,7 +511,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -528,7 +528,7 @@
           "sha256": "7af0448e7cb29e6a0fce377af7e67151520b51a6ff2abe39a995aa4109f2e062",
           "size_bytes": 301,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_pls_classification/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_pls_classification/card.md"
         }
       ],
       "fingerprints": {},
@@ -542,7 +542,7 @@
         "relpath": "pipeline.json",
         "sha256": "1a93e8b2a46cc66e03e191cf874efe7ed7a8b3ec05d9df4e505dd8b90d7ccd9a",
         "size_bytes": 4575,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_pls_classification/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_pls_classification/pipeline.json"
       },
       "reference": null,
       "summary": "Benchmark-style cartesian preprocessing with fixed PLS, tuned PLS, tuned Ridge, and AOM-PLS.",
@@ -567,7 +567,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "bdd4441303b34af30aa3b0adf2bf9f0cac3ea1c81d0becc06c2471c06390e65b",
         "size_bytes": 759,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_pls_regression/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_pls_regression/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -577,7 +577,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -594,7 +594,7 @@
           "sha256": "94dd18498bf48d633ec8ba6ebeda2371f2024148c7e3696d7ef8f3f1aedd36ae",
           "size_bytes": 297,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_pls_regression/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_pls_regression/card.md"
         }
       ],
       "fingerprints": {},
@@ -608,7 +608,7 @@
         "relpath": "pipeline.json",
         "sha256": "3b2bfe98d4f81f1e367a2f37f2fd0b095394d3a949262674c5c19799afb81e9a",
         "size_bytes": 4841,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_pls_regression/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_pls_regression/pipeline.json"
       },
       "reference": null,
       "summary": "Benchmark-style cartesian preprocessing with fixed PLS, tuned PLS, tuned Ridge, and AOM-PLS.",
@@ -633,7 +633,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "9b51731a0a11c92f3693fe4d19860b4ce1d97192400bf49d63e029eaad391147",
         "size_bytes": 776,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_trees_classification/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_trees_classification/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -645,7 +645,7 @@
           "xgboost"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -662,7 +662,7 @@
           "sha256": "87372b395dfce5436567c37a73a2f823dbcb972e512d66f58287a0234563cc81",
           "size_bytes": 296,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_trees_classification/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_trees_classification/card.md"
         }
       ],
       "fingerprints": {},
@@ -676,7 +676,7 @@
         "relpath": "pipeline.json",
         "sha256": "13683ab8eb7d77a9e4779f3366900514bd5b32506c0b77365825b0ed33e20884",
         "size_bytes": 5147,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_trees_classification/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_trees_classification/pipeline.json"
       },
       "reference": null,
       "summary": "Cartesian preprocessing with LightGBM, RandomForest, and XGBoost tree/boosting grids.",
@@ -701,7 +701,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "6e4b911da2191383f179f8b71e0c23eacc73021a2df77e57c8d5abad231b7630",
         "size_bytes": 760,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_trees_regression/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_trees_regression/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -713,7 +713,7 @@
           "xgboost"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -730,7 +730,7 @@
           "sha256": "c0c3a303058da45654ce829d05e956b9198f0ab93bb5493b2befd63e4d7a6f77",
           "size_bytes": 292,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_trees_regression/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_trees_regression/card.md"
         }
       ],
       "fingerprints": {},
@@ -744,7 +744,7 @@
         "relpath": "pipeline.json",
         "sha256": "7244c7165c64a76e7c252dd0f4a66bd5d8ef8b466f3d9138c1932342555c334f",
         "size_bytes": 5134,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_complex_trees_regression/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_complex_trees_regression/pipeline.json"
       },
       "reference": null,
       "summary": "Cartesian preprocessing with LightGBM, RandomForest, and XGBoost tree/boosting grids.",
@@ -769,7 +769,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "d2c470238a986a326dc825ede69dc9863bdb3087649f46c54b671c2cd3ad0a88",
         "size_bytes": 833,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_classification/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_classification/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -783,7 +783,7 @@
           "xgboost"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -800,7 +800,7 @@
           "sha256": "87e337d0e14b944da8fea3a5396d341288ce3f6413573b0341633f0494c807dc",
           "size_bytes": 314,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_classification/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_classification/card.md"
         }
       ],
       "fingerprints": {},
@@ -814,7 +814,7 @@
         "relpath": "pipeline.json",
         "sha256": "12309e9b277285c11a2d1c2b29727bb22b3c4097b555d0c934940e85a2480d65",
         "size_bytes": 7476,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_classification/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_classification/pipeline.json"
       },
       "reference": null,
       "summary": "Large cartesian preprocessing with tuned gradient-boosted trees, tuned NICON, and TabPFN.",
@@ -839,7 +839,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "2e251e675d8ab4cd66007ff2128208118929a218833d5ca931b1d7ac0127349c",
         "size_bytes": 817,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_regression/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_regression/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -853,7 +853,7 @@
           "xgboost"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -870,7 +870,7 @@
           "sha256": "f12d7bc14c2cb74d2808d3a24b2651710b4ed0674c953b71204f23ff79841c76",
           "size_bytes": 310,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_regression/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_regression/card.md"
         }
       ],
       "fingerprints": {},
@@ -884,7 +884,7 @@
         "relpath": "pipeline.json",
         "sha256": "c7960f75c8955c69d9c655759b67f925ae807ff4682b8fb51cc4ff10b1aa341c",
         "size_bytes": 7377,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_regression/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_regression/pipeline.json"
       },
       "reference": null,
       "summary": "Large cartesian preprocessing with tuned gradient-boosted trees, tuned NICON, and TabPFN.",
@@ -909,7 +909,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "b2d90902feffb39016d2ddf771df54561226f58f0d9e417732a607443ec5759f",
         "size_bytes": 780,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_fast_result_classification/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_fast_result_classification/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -921,7 +921,7 @@
           "tabpfn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -938,7 +938,7 @@
           "sha256": "e4e290fd79a64dd4192c0c69fa65ef4aae13bd03f8890885f365874c379ffbef",
           "size_bytes": 306,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_fast_result_classification/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_fast_result_classification/card.md"
         }
       ],
       "fingerprints": {},
@@ -952,7 +952,7 @@
         "relpath": "pipeline.json",
         "sha256": "23e61c7223fc89b37f769c407416800c769f3d45c6bcb37b84f3b116ffddc84c",
         "size_bytes": 895,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_fast_result_classification/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_fast_result_classification/pipeline.json"
       },
       "reference": null,
       "summary": "Quick SPXY-oriented preset with simple preprocessing, AOM-PLS, and TabPFN for fast first results.",
@@ -977,7 +977,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "2519eea8a7249cbbbd264cd6eb0d7c77d549416bd87d6313953abe923f246941",
         "size_bytes": 764,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_fast_result_regression/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_fast_result_regression/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -987,7 +987,7 @@
           "tabpfn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1004,7 +1004,7 @@
           "sha256": "196567a03e484d57c8568c071d4944720c51fe184962302b6b625aaba56d6780",
           "size_bytes": 302,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_fast_result_regression/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_fast_result_regression/card.md"
         }
       ],
       "fingerprints": {},
@@ -1018,7 +1018,7 @@
         "relpath": "pipeline.json",
         "sha256": "1a1422d72c27051462a04287f2aeb0cc8d2ba73c1ef2360aadde266e4df841f1",
         "size_bytes": 848,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_fast_result_regression/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_fast_result_regression/pipeline.json"
       },
       "reference": null,
       "summary": "Quick SPXY-oriented preset with simple preprocessing, AOM-PLS, and TabPFN for fast first results.",
@@ -1043,7 +1043,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "5b27f164578642c937f3b0f906730192e102a9f2591839658c4d557998e02612",
         "size_bytes": 821,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_nonlinear_exploration_classification/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_nonlinear_exploration_classification/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1057,7 +1057,7 @@
           "xgboost"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1074,7 +1074,7 @@
           "sha256": "019d283a23d7c7553ea75dfbf6bc773eb33db8f597df1e199ca28ae3bbd437b4",
           "size_bytes": 317,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_nonlinear_exploration_classification/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_nonlinear_exploration_classification/card.md"
         }
       ],
       "fingerprints": {},
@@ -1088,7 +1088,7 @@
         "relpath": "pipeline.json",
         "sha256": "313fa45fa260913e687f12196aa4a197417c3589719e015c1964fbaf992c0a7a",
         "size_bytes": 5158,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_nonlinear_exploration_classification/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_nonlinear_exploration_classification/pipeline.json"
       },
       "reference": null,
       "summary": "Cartesian preprocessing with LightGBM, XGBoost, NICON, and TabPFN for broad non-linear screening.",
@@ -1113,7 +1113,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "cdc38c3e2aeeca30113dbe3ad939606e7b84ac1e2f005f637a3f6803e9963914",
         "size_bytes": 805,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_nonlinear_exploration_regression/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_nonlinear_exploration_regression/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1127,7 +1127,7 @@
           "xgboost"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1144,7 +1144,7 @@
           "sha256": "bb3e9ea2d6e132d5a7e496ad87ff7fec716715dd5cbd1efab639ac8603c78975",
           "size_bytes": 313,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_nonlinear_exploration_regression/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_nonlinear_exploration_regression/card.md"
         }
       ],
       "fingerprints": {},
@@ -1158,7 +1158,7 @@
         "relpath": "pipeline.json",
         "sha256": "40253b044652a7181b7326ddae6f589b6a8cc9f9ff62381e22d72c9537685513",
         "size_bytes": 5059,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_nonlinear_exploration_regression/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_nonlinear_exploration_regression/pipeline.json"
       },
       "reference": null,
       "summary": "Cartesian preprocessing with LightGBM, XGBoost, NICON, and TabPFN for broad non-linear screening.",
@@ -1183,7 +1183,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "b1f12ea537da7fcef1b882d04845ce80f583b649ea6efc8449f737975f269697",
         "size_bytes": 763,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_pls_classification/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_pls_classification/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1193,7 +1193,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1210,7 +1210,7 @@
           "sha256": "f63a904fc1989f1d40b72b7961faf955576fed6549a523ef0d9bac27deee7750",
           "size_bytes": 292,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_pls_classification/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_pls_classification/card.md"
         }
       ],
       "fingerprints": {},
@@ -1224,7 +1224,7 @@
         "relpath": "pipeline.json",
         "sha256": "cc07eb0aa88f7d0b3669d7eaadfa461f19237289bb83f557a76435237f727590",
         "size_bytes": 733,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_pls_classification/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_pls_classification/pipeline.json"
       },
       "reference": null,
       "summary": "Three classic preprocessing choices, KFold, and a single n_components sweep for PLS.",
@@ -1249,7 +1249,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "79840195f7f954fdb785616abb3d5645db5cf7732f21832664986db3a303b196",
         "size_bytes": 747,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_pls_regression/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_pls_regression/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1259,7 +1259,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1276,7 +1276,7 @@
           "sha256": "c0949d958fa91a9c7570cd48f8295328948f0fce783c2958fd4e23733cb9ab88",
           "size_bytes": 288,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_pls_regression/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_pls_regression/card.md"
         }
       ],
       "fingerprints": {},
@@ -1290,7 +1290,7 @@
         "relpath": "pipeline.json",
         "sha256": "f34addad9906988ab7b6ed882ef1caece22cd8e78a24993673bf00882d7faf77",
         "size_bytes": 666,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_pls_regression/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_pls_regression/pipeline.json"
       },
       "reference": null,
       "summary": "Three classic preprocessing choices, KFold, and a single n_components sweep for PLS.",
@@ -1315,7 +1315,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "1551cc0297f59caec33c0bf9eaf5b926232fb72c61296747de2dd4b6c5d42a37",
         "size_bytes": 817,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_trees_boosting_classification/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_trees_boosting_classification/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1326,7 +1326,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1343,7 +1343,7 @@
           "sha256": "4f67096022cca9c49a5a5e2dca2e6f0219fe81e4dc4eb8df642ee1ee2b26bae4",
           "size_bytes": 313,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_trees_boosting_classification/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_trees_boosting_classification/card.md"
         }
       ],
       "fingerprints": {},
@@ -1357,7 +1357,7 @@
         "relpath": "pipeline.json",
         "sha256": "1def9a1b65064bf538ecbc0b5e98c3243a7ee361f49c00c7a18579144809e61c",
         "size_bytes": 1660,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_trees_boosting_classification/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_trees_boosting_classification/pipeline.json"
       },
       "reference": null,
       "summary": "Same lightweight preprocessing pattern as Simple PLS, with LightGBM and RandomForest sweeps.",
@@ -1382,7 +1382,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "86fb182fa6a64aabd9854bd28d03fa405bbed6e97ead588d1cb1bb84d22e9412",
         "size_bytes": 801,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_trees_boosting_regression/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_trees_boosting_regression/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1393,7 +1393,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1410,7 +1410,7 @@
           "sha256": "9990056de53f0554e11bc9efbb23b56f59825bade17f8927d20fd6ec8236ac7b",
           "size_bytes": 309,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_trees_boosting_regression/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_trees_boosting_regression/card.md"
         }
       ],
       "fingerprints": {},
@@ -1424,7 +1424,7 @@
         "relpath": "pipeline.json",
         "sha256": "6a0ea359a2fea1ba66a6a98ced383466d04fa85ab00ac5c4ca00375bb6bd79b7",
         "size_bytes": 1648,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_simple_trees_boosting_regression/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_simple_trees_boosting_regression/pipeline.json"
       },
       "reference": null,
       "summary": "Same lightweight preprocessing pattern as Simple PLS, with LightGBM and RandomForest sweeps.",
@@ -1449,7 +1449,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "d37c60dc340b14bbc1aae0dfef63371ce76312b1e6b55c7db03cfcfa469f85b1",
         "size_bytes": 774,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_pls_classification/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_pls_classification/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1460,7 +1460,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1477,7 +1477,7 @@
           "sha256": "beee88f639ace6715596e1e7cc77b71cb25f260c989f4849ac250dcf96306009",
           "size_bytes": 306,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_pls_classification/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_pls_classification/card.md"
         }
       ],
       "fingerprints": {},
@@ -1491,7 +1491,7 @@
         "relpath": "pipeline.json",
         "sha256": "ace3b34f65ea9ba6c35089d5900888b15367ad3653b23d74fb826b9c53735862",
         "size_bytes": 5299,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_pls_classification/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_pls_classification/pipeline.json"
       },
       "reference": null,
       "summary": "Large cartesian chemometric exploration with PLS, OPLS, IKPLS-style linear models, and tuned Ridge.",
@@ -1516,7 +1516,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "78e157c1733eaa72e315761be291993303928c21d419cb562e0d94f8af6a8ade",
         "size_bytes": 758,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_pls_regression/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_pls_regression/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1526,7 +1526,7 @@
           "sklearn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1543,7 +1543,7 @@
           "sha256": "a1a70c330d807c8bdbd8c52f324f1bb89c126551ab77d914b728806ca752830b",
           "size_bytes": 302,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_pls_regression/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_pls_regression/card.md"
         }
       ],
       "fingerprints": {},
@@ -1557,7 +1557,7 @@
         "relpath": "pipeline.json",
         "sha256": "ad3a3e14fd686a310a23d44f4af1bbf8c8ac6fb029fe90b409d6a56af558aef7",
         "size_bytes": 5462,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_pls_regression/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_pls_regression/pipeline.json"
       },
       "reference": null,
       "summary": "Large cartesian chemometric exploration with PLS, OPLS, IKPLS-style linear models, and tuned Ridge.",
@@ -1582,7 +1582,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "cb02757829cc9c51044a0280e423d3f9cf8cde209f5f0f3b362b845b0709acc0",
         "size_bytes": 775,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_slow_classification/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_slow_classification/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1595,7 +1595,7 @@
           "tabpfn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1612,7 +1612,7 @@
           "sha256": "824e3599470d000168c82aa3cafb65d28ad0c54668625be53a7ca7b15fbff4b5",
           "size_bytes": 305,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_slow_classification/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_slow_classification/card.md"
         }
       ],
       "fingerprints": {},
@@ -1626,7 +1626,7 @@
         "relpath": "pipeline.json",
         "sha256": "d61939194b879304facc63c53783863c6ed2b0054c021013a4fd359e60572a62",
         "size_bytes": 5515,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_slow_classification/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_slow_classification/pipeline.json"
       },
       "reference": null,
       "summary": "Heavy Cartesian preset mixing tuned PLS, tuned Ridge, tuned AOM-PLS, tuned LightGBM, and TabPFN.",
@@ -1651,7 +1651,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "7c35d12963fd5e6ea8c9020af2d5ff3b651ec3963e793eb52300caaefa3f41ef",
         "size_bytes": 759,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_slow_regression/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_slow_regression/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1663,7 +1663,7 @@
           "tabpfn"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1680,7 +1680,7 @@
           "sha256": "f8b2abc29b91728a63002b9c21ca7fff41b4118f66113b96050dcc48cf3a2fb9",
           "size_bytes": 301,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_slow_regression/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_slow_regression/card.md"
         }
       ],
       "fingerprints": {},
@@ -1694,7 +1694,7 @@
         "relpath": "pipeline.json",
         "sha256": "53e4bb05187dc989ceb29cc62933403c86a14cb9e6f31de195d3fd08763091a3",
         "size_bytes": 5710,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_slow_regression/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_slow_regression/pipeline.json"
       },
       "reference": null,
       "summary": "Heavy Cartesian preset mixing tuned PLS, tuned Ridge, tuned AOM-PLS, tuned LightGBM, and TabPFN.",
@@ -1719,7 +1719,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "3f9040470c077e175e41075549be84fd09973a7dd2f1a3dc1d3d7b0c01708dd1",
         "size_bytes": 788,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_trees_classification/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_trees_classification/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1731,7 +1731,7 @@
           "xgboost"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1748,7 +1748,7 @@
           "sha256": "84b4d77e97f7023f31e593da20ab798b63d61978d5f3ee93da93331be52f9e40",
           "size_bytes": 314,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_trees_classification/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_trees_classification/card.md"
         }
       ],
       "fingerprints": {},
@@ -1762,7 +1762,7 @@
         "relpath": "pipeline.json",
         "sha256": "32f497896c83c19390dcefdfd8e4e2208ce1f43cd2d49b8172df47b094888f28",
         "size_bytes": 7644,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_trees_classification/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_trees_classification/pipeline.json"
       },
       "reference": null,
       "summary": "Bigger preprocessing search with tuned LightGBM, RandomForest, XGBoost, ExtraTrees, and GradientBoosting.",
@@ -1787,7 +1787,7 @@
         "relpath": "descriptor.yaml",
         "sha256": "60bfa9de6a0f097dd296d15c58bd4dc95a4684d5df2a058624bba60e8e5ab2f0",
         "size_bytes": 772,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_trees_regression/descriptor.yaml"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_trees_regression/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
@@ -1799,7 +1799,7 @@
           "xgboost"
         ],
         "recipe_format": "nirs4all/pipeline-config",
-        "schema": "nirs4all-repository.execution-requirements.v1",
+        "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
           "package_versions",
           "execution_profiles",
@@ -1816,7 +1816,7 @@
           "sha256": "f4cdbe99d91931e21718d2ec2e360813dd785aaada55af3cad05f43263affdd3",
           "size_bytes": 310,
           "storage": "inline",
-          "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_trees_regression/card.md"
+          "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_trees_regression/card.md"
         }
       ],
       "fingerprints": {},
@@ -1830,7 +1830,7 @@
         "relpath": "pipeline.json",
         "sha256": "140c740413c02beffce340b636d09491e8f5d222ceefc2b5d5bb0178bf2133a4",
         "size_bytes": 7558,
-        "url": "https://repository.nirs4all.org/data/pipelines/studio_ultra_trees_regression/pipeline.json"
+        "url": "https://recipes.nirs4all.org/data/pipelines/studio_ultra_trees_regression/pipeline.json"
       },
       "reference": null,
       "summary": "Bigger preprocessing search with tuned LightGBM, RandomForest, XGBoost, ExtraTrees, and GradientBoosting.",
@@ -1844,7 +1844,7 @@
       "version": "1.1.0"
     }
   },
-  "repository": "nirs4all-repository",
+  "repository": "nirs4all-recipes",
   "repository_version": "0.2.0",
   "schema_version": 1
 }

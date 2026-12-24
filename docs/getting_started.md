@@ -4,7 +4,7 @@
 ## Install
 
 ```bash
-pip install nirs4all-repository
+pip install nirs4all-recipes
 ```
 
 The package is pure-Python and lightweight; `numpy` / `nirs4all` / `dag-ml` are imported
@@ -14,7 +14,7 @@ The data bridges do not import frameworks or qualify runtime support.
 For strict recipe validation and functional evaluation, install the integration extra:
 
 ```bash
-pip install "nirs4all-repository[nirs4all]"
+pip install "nirs4all-recipes[nirs4all]"
 ```
 
 Its dependency window includes nirs4all 0.10–0.12, R1 (`0.13.0`), and the R2/R3
@@ -26,7 +26,7 @@ record parsing compatibility for their original recipe set only.
 ## Browse and resolve pipelines
 
 ```python
-import nirs4all_repository as n4r
+import nirs4all_recipes as n4r
 
 # Browse the catalogue (filters: framework, task, tag, kind, trust)
 for entry in n4r.list(framework="nirs4all", task="regression"):
@@ -57,23 +57,23 @@ values; it does not convert YAML or normalize list/alias shapes.
 
 ## The command line
 
-The `n4a-repository` CLI is the maintenance interface:
+The `n4a-recipes` CLI is the maintenance interface:
 
 ```bash
-n4a-repository list                       # browse
-n4a-repository show snv_savgol_pls        # full descriptor
-n4a-repository get snv_savgol_pls         # fetch to cache, print path
-n4a-repository add my_pipe --recipe recipe.json --framework nirs4all
-n4a-repository validate --all             # schema + structure + checksums + security
-n4a-repository scan my_pipe               # security scan only
-n4a-repository build                      # regenerate manifests + catalog/index.json
-n4a-repository site --out site            # render the catalogue website
-n4a-repository evaluate my_pipe           # run against the reference dataset
-n4a-repository publish my_pipe            # check the publication gate
+n4a-recipes list                       # browse
+n4a-recipes show snv_savgol_pls        # full descriptor
+n4a-recipes get snv_savgol_pls         # fetch to cache, print path
+n4a-recipes add my_pipe --recipe recipe.json --framework nirs4all
+n4a-recipes validate --all             # schema + structure + checksums + security
+n4a-recipes scan my_pipe               # security scan only
+n4a-recipes build                      # regenerate manifests + catalog/index.json
+n4a-recipes site --out site            # render the catalogue website
+n4a-recipes evaluate my_pipe           # run against the reference dataset
+n4a-recipes publish my_pipe            # check the publication gate
 ```
 
 ## Cross-language consumption
 
 The catalogue is a static contract: any language fetches
-`https://repository.nirs4all.org/data/index.json`, looks up a pipeline, downloads its
+`https://recipes.nirs4all.org/data/index.json`, looks up a pipeline, downloads its
 recipe `url`, and verifies the published `sha256`. See {doc}`SPECIFICATION` §9.

@@ -9,7 +9,7 @@ See ``SECURITY.md`` for the threat model. Two defences live here:
   in a fitted blob. This is a heuristic safety net, **not** a sandbox.
 
 The curated allow-list is authoritative for the publication gate and CI. The
-``NIRS4ALL_REPOSITORY_ALLOWLIST`` environment override is a local convenience only and
+``NIRS4ALL_RECIPES_ALLOWLIST`` environment override is a local convenience only and
 must be passed in explicitly; it never widens what is published.
 """
 
