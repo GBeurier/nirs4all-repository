@@ -316,9 +316,11 @@ recipes must never reach `PipelineConfigs` through `validate --strict`. A clean
 static scan still permits imports from allowlisted roots during an opt-in strict
 check and is not a sandbox. DAG-ML display exemptions do not qualify cross-routing
 a DAG-ML recipe through the nirs4all parser.
-Both `n4m:` role references and `n4m.` aliases are explicitly refused by the static
-publication scan as unqualified owner namespaces; Repository does not expand them
-or reinterpret them as Python packages.
+The scan admits the complete import path of a public class in `n4m.roles`,
+`n4m.model_selection` or `n4m.model_selection.aom_search`, such as `n4m.roles.SNV`,
+and counts `n4m` as its Python module root. Every other `n4m` reference is refused as
+an unqualified owner namespace: `n4m:` role references such as `n4m:pls`, and aliases
+such as `n4m.SNV`. Repository does not expand them.
 
 ### Derived execution requirements
 

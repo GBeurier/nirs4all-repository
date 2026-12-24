@@ -36,7 +36,9 @@ public and accepts contributions. The defences, in order of strength:
    (`"class": "sklearn..."`). The security scan rejects any class whose top-level module
    is outside a **curated** allow-list (`sklearn`, `scipy`, `numpy`, `nirs4all`,
    `dag_ml`, `aom_nirs`, …). This blocks config-borne injection such as `os.system` or
-   `builtins.eval`. The `NIRS4ALL_REPOSITORY_ALLOWLIST` environment variable is a
+   `builtins.eval`. Of `n4m`, the scan admits only the complete path of a public class in
+   `n4m.roles`, `n4m.model_selection` or `n4m.model_selection.aom_search`; the short forms
+   `n4m:pls` and `n4m.SNV` are refused. The `NIRS4ALL_REPOSITORY_ALLOWLIST` environment variable is a
    **local developer convenience only** — CI and the publication gate always use the
    built-in curated list and ignore it, so it can never widen what is published.
 

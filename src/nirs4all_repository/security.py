@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from .recipes import is_n4m_class
 from .schema import ArtifactBackend, ArtifactStorage, PipelineDescriptor, RecipeFormat
 
 #: Curated top-level modules whose classes a recipe may reference.
@@ -194,11 +195,11 @@ def scan_config(
     allowed = CURATED_MODULE_ROOTS | set(extra_allowlist)
     findings: list[str] = []
     for ref in _security_refs(recipe, fmt):
-        if ref.startswith(("n4m:", "n4m.")):
+        if ref.startswith(("n4m:", "n4m.")) and not is_n4m_class(ref):
             findings.append(f"reference {ref!r} uses an unqualified owner namespace; static scan cannot resolve n4m roles")
             continue
         root = _module_root(ref)
-        if root not in allowed:
+        if root not in allowed and not is_n4m_class(ref):
             findings.append(f"reference {ref!r} uses non-allowlisted module root {root!r}")
     return ScanResult(ok=not findings, findings=findings)
 

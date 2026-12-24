@@ -234,6 +234,18 @@ def test_native_namespace_remains_unqualified_and_is_not_a_python_dependency(mak
         build_catalog(root)
 
 
+@pytest.mark.parametrize("reference", ["n4m.roles.SNV", "n4m.model_selection.SPXYFold", "n4m.model_selection.aom_search.AOMPLSRegressor"])
+def test_complete_n4m_class_paths_are_admitted(reference):
+    recipe = {"pipeline": [{"class": reference}]}
+    assert scan_config(recipe, FMT).ok
+    assert execution_requirements(recipe, Framework.nirs4all, FMT)["python_module_roots"] == ["n4m"]
+
+
+@pytest.mark.parametrize("reference", ["n4m.roles", "n4m.roles._private", "n4m._impl.native_sweeps.AOMPLSRegressor", "n4m.roles.SNV.fit"])
+def test_other_n4m_paths_are_refused(reference):
+    assert not scan_config({"pipeline": [{"class": reference}]}, FMT).ok
+
+
 @pytest.mark.parametrize("field", ["class", "function", "instance", "enum"])
 @pytest.mark.parametrize("location", ["provenance", "params", "name", "target"])
 def test_explicit_references_cannot_hide_in_data_or_metadata(make_catalog, field, location):

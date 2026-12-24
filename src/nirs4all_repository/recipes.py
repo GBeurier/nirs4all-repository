@@ -219,9 +219,17 @@ def recipe_class_refs(recipe: Any, fmt: RecipeFormat) -> list[str]:
     return found
 
 
+def is_n4m_class(reference: str) -> bool:
+    """Tell whether a reference is the full import path of a class in a public n4m module."""
+    module, _, name = reference.rpartition(".")
+    return module in {"n4m.roles", "n4m.model_selection", "n4m.model_selection.aom_search"} and name.isidentifier() and not name.startswith("_")
+
+
 def python_reference_root(reference: str) -> str | None:
     """Return the root of an import-shaped reference, without resolving namespaces."""
     parts = reference.split(".")
+    if is_n4m_class(reference):
+        return "n4m"
     if reference.startswith(("n4m:", "n4m.")) or len(parts) < 2 or not all(part.isidentifier() for part in parts):
         return None
     return parts[0]
