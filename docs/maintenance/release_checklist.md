@@ -9,10 +9,8 @@ Pushing to `main` never publishes, but **does deploy GitHub Pages** to `recipes.
 - [ ] `CHANGELOG.md` has a dated entry for the target version.
 - [ ] `VERSION` and `src/nirs4all_recipes/_version.py` agree (single source of truth).
 - [ ] Generated catalogue is current: `n4a-recipes build && git diff --exit-code` clean.
-- [ ] The test gate accepts nirs4all R1 (`0.13.0`) and the selected R2/R3
-  (`1.0.0rc*`) versions through the `nirs4all` extra.
-- [ ] `scripts/check_public_v1_surface.py` passes against the exact R1/R2/R3
-  source heads pinned by `contracts/public-v1-surface.n4a.json`.
+- [ ] `scripts/check_public_v1_surface.py` passes in an environment with the
+  `nirs4all` extra (nirs4all `>=1.11,<1.12`): every nirs4all recipe loads.
 - [ ] For a repin-only successor, keep the superseded release accessible and record
   the exact predecessor plus repin reason in `CHANGELOG.md`.
 - [ ] `version-guard` green; the release **tag `vX.Y.Z` points at the exact release commit** (already-final manifest/changelog/catalogue).

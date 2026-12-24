@@ -84,14 +84,13 @@ types, order and complete variant mappings.
 .. autofunction:: nirs4all_recipes.site.build_site
 ```
 
-## V1 release-train surface contract
+## Public surface contract
 
 `contracts/public-v1-surface.n4a.json` freezes the Recipes exports, provider
-entry points, bundled nirs4all recipe set, and the exact R1/R2/R3 Python source
-identities. `scripts/check_public_v1_surface.py` validates those three source
-checkouts in isolated interpreter processes and emits one JSON receipt suitable
-for the product release lock. `--surface-only` is available for a local package
-check, but does not prove release-train compatibility.
+entry points, required nirs4all recipes and the range of the `nirs4all` extra.
+`scripts/check_public_v1_surface.py` validates them, loads every nirs4all recipe
+through the public `PipelineConfigs` of the installed nirs4all, and emits one JSON
+receipt. `--surface-only` checks the package without nirs4all.
 
 ## Optional local project client
 

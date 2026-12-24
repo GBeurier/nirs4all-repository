@@ -17,11 +17,9 @@ For strict recipe validation and functional evaluation, install the integration 
 pip install "nirs4all-recipes[nirs4all]"
 ```
 
-Its dependency window includes nirs4all 0.10–0.12, R1 (`0.13.0`), and the R2/R3
-`1.0.0rc*` candidates. The pre-release-aware upper bound is intentional; a plain
-`<2` specifier would make Python package resolvers reject the release candidates.
-This package constraint is not per-recipe execution evidence. Frozen train probes
-record parsing compatibility for their original recipe set only.
+It asks for nirs4all `>=1.11,<1.12`, the version for which the recipes are written.
+All nirs4all recipes load through its public `PipelineConfigs`; this is not
+per-recipe execution evidence.
 
 ## Browse and resolve pipelines
 

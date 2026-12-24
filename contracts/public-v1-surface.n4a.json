@@ -1,7 +1,6 @@
 {
   "schema_version": "n4a.recipes-public-v1-surface/v1",
   "surface_id": "nirs4all.recipes.catalog",
-  "release_train": "native-v1-r1-r4",
   "distribution": {
     "name": "nirs4all-recipes",
     "version": "0.3.0",
@@ -43,7 +42,7 @@
     "get_bundle"
   ],
   "nirs4all_integration": {
-    "extra_requirement": "nirs4all>=0.10,<2.0.0.dev0",
+    "extra_requirement": "nirs4all>=1.11,<1.12",
     "validation_export": "nirs4all.PipelineConfigs",
     "recipe_ids": [
       "core_portable_snv_savgol_pls",
@@ -51,35 +50,12 @@
       "msc_pls",
       "savgol_rf",
       "snv_savgol_pls"
-    ],
-    "milestones": {
-      "r1": {
-        "version": "0.13.0",
-        "repository": "GBeurier/nirs4all",
-        "ref": "refs/tags/0.13.0^{}",
-        "head": "61a66d1bd0157dd9422facc4b32fca33989d4035",
-        "tree": "e0583f7287c13ace028b38708268305626a47372"
-      },
-      "r2": {
-        "version": "1.0.0rc1",
-        "repository": "GBeurier/nirs4all",
-        "ref": "refs/heads/release/r2-1.0.0-rc.1-candidate",
-        "head": "d351785dbc17290cdc85a797ead299ffce58f257",
-        "tree": "364c9e63a0ef667c62e8d7223af632c5783b880a"
-      },
-      "r3": {
-        "version": "1.0.0rc2",
-        "repository": "GBeurier/nirs4all",
-        "ref": "refs/heads/release/r3-1.0.0-rc.2-candidate",
-        "head": "3567bd4abcaa64443a1946748a579f0803e91889",
-        "tree": "a06c4015a26124df1e529f82108ee7bd115236cb"
-      }
-    }
+    ]
   },
   "guarantees": [
     "exact_public_exports",
     "exact_callable_signatures",
     "provider_entry_points_resolve_bundled_recipes",
-    "all_nirs4all_recipes_load_through_public_pipelineconfigs_on_r1_r2_r3"
+    "all_nirs4all_recipes_load_through_public_pipelineconfigs"
   ]
 }

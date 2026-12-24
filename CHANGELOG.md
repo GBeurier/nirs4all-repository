@@ -29,6 +29,9 @@ with the old names are refused.
 | Project submission | `nirs4all-repository/project-submission/v1` | `nirs4all-recipes/project-submission/v1` |
 | Project record | `nirs4all-repository/project-record/v1` | `nirs4all-recipes/project-record/v1` |
 | Public recipe | `repository.project-public-recipe/v1` | `recipes.project-public-recipe/v1` |
+| Catalogue index | `schema_version` 1 with `repository`, `repository_version` | `schema_version` 2 with `catalog`, `catalog_version` |
+| Studio presets | `repository_variants` | `catalog_variants` |
+| Catalogue functions | `build_catalog`, `build_index` with `repository_version` | the same with `catalog_version` |
 | Surface contract | `n4a.repository-public-v1-surface/v1`, `nirs4all.repository.catalog` | `n4a.recipes-public-v1-surface/v1`, `nirs4all.recipes.catalog` |
 | Website | `https://repository.nirs4all.org` | `https://recipes.nirs4all.org` |
 | Documentation | `https://nirs4all-repository.readthedocs.io` | `https://nirs4all-recipes.readthedocs.io` |
@@ -51,6 +54,9 @@ identity of a record contains the schema ID, so an old record reads as `corrupt_
   default values are written where those of `n4m` differ. The O-PLS models are now an
   `OSC` filter followed by a PLS, which is what the old classes computed. Their version
   is 1.1.0.
+- The `nirs4all` extra asks for nirs4all `>=1.11,<1.12`. The support of the versions 0.10 to
+  1.0.0rc2 ends, with the pinned source trees in `contracts/public-v1-surface.n4a.json`.
+  `scripts/check_public_v1_surface.py` loads every nirs4all recipe with the installed nirs4all.
 - The security scan admits the complete path of a public class in `n4m.roles`,
   `n4m.model_selection` and `n4m.model_selection.aom_search`. It still refuses `n4m:pls`
   and `n4m.SNV`.

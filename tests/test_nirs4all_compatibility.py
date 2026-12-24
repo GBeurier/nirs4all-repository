@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""Release-train compatibility gates for the optional nirs4all integration."""
+"""Compatibility gates of the optional nirs4all integration."""
 
 from __future__ import annotations
 
@@ -22,15 +22,12 @@ def _nirs4all_requirement() -> Requirement:
     return Requirement(requirements[0])
 
 
-def test_nirs4all_extra_covers_legacy_r1_r2_and_r3() -> None:
+def test_nirs4all_extra_accepts_the_series_1_11() -> None:
     requirement = _nirs4all_requirement()
 
-    # Retain the historical supported line while admitting the exact native train.
-    for version in ("0.10.0", "0.12.10", "0.13.0", "1.0.0rc1", "1.0.0rc2"):
-        assert requirement.specifier.contains(version), version
-
-    assert not requirement.specifier.contains("2.0.0.dev0")
-    assert not requirement.specifier.contains("2.0.0")
+    assert requirement.specifier.contains("1.11.0")
+    for version in ("1.10.0", "1.12.0"):
+        assert not requirement.specifier.contains(version), version
 
 
 def test_strict_validation_uses_public_nirs4all_export(monkeypatch) -> None:
@@ -48,9 +45,9 @@ def test_strict_validation_uses_public_nirs4all_export(monkeypatch) -> None:
     descriptor = PipelineDescriptor.model_validate(
         {
             "schema_version": 1,
-            "id": "train_compat",
-            "name": "Train compatibility",
-            "summary": "Release-train validation fixture.",
+            "id": "nirs4all_compat",
+            "name": "nirs4all compatibility",
+            "summary": "Strict validation fixture.",
             "framework": "nirs4all",
             "kind": "recipe",
             "task": "regression",

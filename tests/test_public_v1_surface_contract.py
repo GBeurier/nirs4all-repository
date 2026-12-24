@@ -1,18 +1,18 @@
 # SPDX-License-Identifier: CeCILL-2.1 OR AGPL-3.0-or-later
-"""Executable contract for the Recipes surface required by the V1 train."""
+"""Executable contract of the public Recipes surface."""
 
 from __future__ import annotations
 
 import importlib.util
-import json
+import sys
 from functools import wraps
 from pathlib import Path
 from types import ModuleType
 
 import pytest
+from packaging.requirements import Requirement
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTRACT = ROOT / "contracts" / "public-v1-surface.n4a.json"
 
 
 def _load_checker() -> ModuleType:
@@ -44,7 +44,7 @@ def test_public_v1_surface_contract_matches_recipes() -> None:
     assert len(report["additional_recipe_ids"]) == 20
 
 
-def test_frozen_train_recipes_remain_required(monkeypatch) -> None:
+def test_contract_recipes_remain_required(monkeypatch) -> None:
     checker = _load_checker()
     package = checker._load_recipes_package()
     original_list = package.list
@@ -58,14 +58,20 @@ def test_frozen_train_recipes_remain_required(monkeypatch) -> None:
         checker.validate_recipes_surface(checker._load_contract())
 
 
-def test_public_v1_surface_contract_pins_exact_python_train() -> None:
-    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
-    milestones = contract["nirs4all_integration"]["milestones"]
+def test_every_recipe_loads_with_the_public_nirs4all() -> None:
+    nirs4all = pytest.importorskip("nirs4all")
+    checker = _load_checker()
+    contract = checker._load_contract()
+    if not Requirement(contract["nirs4all_integration"]["extra_requirement"]).specifier.contains(nirs4all.__version__):
+        pytest.skip("needs the nirs4all series of the extra")
 
-    assert {key: value["version"] for key, value in milestones.items()} == {
-        "r1": "0.13.0",
-        "r2": "1.0.0rc1",
-        "r3": "1.0.0rc2",
-    }
-    assert all(len(value["head"]) == 40 for value in milestones.values())
-    assert all(len(value["tree"]) == 40 for value in milestones.values())
+    assert len(checker.load_recipes(contract)["recipes_loaded"]) == 25
+
+
+def test_recipes_refuse_a_nirs4all_outside_the_extra(monkeypatch) -> None:
+    old = ModuleType("nirs4all")
+    old.__version__ = "1.10.0"  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "nirs4all", old)
+    checker = _load_checker()
+    with pytest.raises(checker.SurfaceContractError, match="1.10.0 is outside"):
+        checker.load_recipes(checker._load_contract())

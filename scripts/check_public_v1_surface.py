@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the Recipes V1 surface and probe exact nirs4all train sources."""
+"""Validate the Recipes V1 surface and load every recipe with the installed nirs4all."""
 
 from __future__ import annotations
 
@@ -7,12 +7,12 @@ import argparse
 import hashlib
 import inspect
 import json
-import os
-import subprocess
 import sys
 import tomllib
 from pathlib import Path
 from typing import Any
+
+from packaging.requirements import Requirement
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = ROOT / "contracts" / "public-v1-surface.n4a.json"
@@ -32,7 +32,6 @@ def _load_contract() -> dict[str, Any]:
     data = json.loads(CONTRACT.read_text(encoding="utf-8"))
     _require(data.get("schema_version") == SCHEMA_VERSION, f"unsupported contract schema, expected {SCHEMA_VERSION}")
     _require(data.get("surface_id") == "nirs4all.recipes.catalog", "unexpected surface id")
-    _require(data.get("release_train") == "native-v1-r1-r4", "unexpected release train")
     return data
 
 
@@ -62,8 +61,7 @@ def validate_recipes_surface(contract: dict[str, Any]) -> dict[str, Any]:
     _require(requirement == [contract["nirs4all_integration"]["extra_requirement"]], "nirs4all extra differs from contract")
 
     recipe_ids = [entry["id"] for entry in package.list(root=ROOT, framework="nirs4all")]
-    # The frozen train contract pins its original compatibility probes. New catalogue
-    # entries are additive and must not rewrite that historical evidence.
+    # These recipes must stay in the catalogue; new entries are additive.
     baseline_ids = contract["nirs4all_integration"]["recipe_ids"]
     _require(set(baseline_ids).issubset(recipe_ids), "nirs4all recipe set is missing contract recipes")
     for pipeline_id in recipe_ids:
@@ -80,85 +78,29 @@ def validate_recipes_surface(contract: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _git(source: Path, *args: str) -> str:
-    result = subprocess.run(
-        ["git", "-C", str(source), *args],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    return result.stdout.strip()
-
-
-def probe_source(contract: dict[str, Any], milestone: str, source: Path) -> dict[str, Any]:
-    """Probe all recipes against one exact nirs4all source checkout."""
-    expected = contract["nirs4all_integration"]["milestones"].get(milestone)
-    _require(expected is not None, f"unknown milestone: {milestone}")
-    source = source.resolve()
-    _require(source.is_dir(), f"source checkout does not exist: {source}")
-    _require(_git(source, "rev-parse", "HEAD") == expected["head"], f"{milestone}: source HEAD differs from contract")
-    _require(_git(source, "rev-parse", "HEAD^{tree}") == expected["tree"], f"{milestone}: source tree differs from contract")
-
-    sys.path.insert(0, str(source))
+def load_recipes(contract: dict[str, Any]) -> dict[str, Any]:
+    """Load every nirs4all recipe through the public ``PipelineConfigs`` of the installed nirs4all."""
     import nirs4all
 
-    package_path = Path(nirs4all.__file__).resolve()
-    _require(package_path.is_relative_to(source), f"{milestone}: nirs4all did not import from the requested source")
-    _require(nirs4all.__version__ == expected["version"], f"{milestone}: imported version differs from contract")
-    _require(hasattr(nirs4all, "PipelineConfigs"), f"{milestone}: public PipelineConfigs export is missing")
+    requirement = Requirement(contract["nirs4all_integration"]["extra_requirement"])
+    _require(requirement.specifier.contains(nirs4all.__version__), f"nirs4all {nirs4all.__version__} is outside {requirement.specifier}")
+    _require(hasattr(nirs4all, "PipelineConfigs"), "public PipelineConfigs export is missing")
 
-    recipes = _load_recipes_package()
+    package = _load_recipes_package()
     loaded: list[str] = []
-    for pipeline_id in contract["nirs4all_integration"]["recipe_ids"]:
-        recipe = recipes.get_pipeline(pipeline_id, root=ROOT).to_nirs4all()
-        nirs4all.PipelineConfigs(recipe)
-        loaded.append(pipeline_id)
-
-    return {
-        "milestone": milestone,
-        "version": nirs4all.__version__,
-        "head": expected["head"],
-        "tree": expected["tree"],
-        "source": str(source),
-        "recipes_loaded": loaded,
-        "status": "passed",
-    }
-
-
-def _parse_source(value: str) -> tuple[str, Path]:
-    milestone, separator, path = value.partition("=")
-    if not separator or not milestone or not path:
-        raise argparse.ArgumentTypeError("source must be MILESTONE=PATH")
-    return milestone, Path(path)
-
-
-def _run_isolated_probe(milestone: str, source: Path) -> dict[str, Any]:
-    command = [sys.executable, str(Path(__file__).resolve()), "--probe", milestone, str(source)]
-    env = os.environ.copy()
-    env["PYTHONPATH"] = os.pathsep.join((str(source.resolve()), str(ROOT / "src")))
-    result = subprocess.run(command, check=False, capture_output=True, text=True, env=env)
-    if result.returncode:
-        detail = result.stderr.strip() or result.stdout.strip() or f"exit {result.returncode}"
-        raise SurfaceContractError(f"{milestone} probe failed: {detail}")
-    return json.loads(result.stdout)
+    for entry in package.list(root=ROOT, framework="nirs4all"):
+        nirs4all.PipelineConfigs(package.get_pipeline(entry["id"], root=ROOT).to_nirs4all())
+        loaded.append(entry["id"])
+    return {"version": nirs4all.__version__, "recipes_loaded": loaded}
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--source",
-        action="append",
-        type=_parse_source,
-        default=[],
-        metavar="MILESTONE=PATH",
-        help="Probe an exact nirs4all source checkout; repeat for R1, R2, and R3.",
-    )
-    parser.add_argument(
         "--surface-only",
         action="store_true",
-        help="Validate the Recipes package surface without claiming train compatibility.",
+        help="Validate the Recipes package surface without nirs4all.",
     )
-    parser.add_argument("--probe", nargs=2, metavar=("MILESTONE", "PATH"), help=argparse.SUPPRESS)
     return parser.parse_args(argv)
 
 
@@ -166,31 +108,17 @@ def main(argv: list[str]) -> int:
     args = parse_args(argv)
     try:
         contract = _load_contract()
-        if args.probe:
-            print(json.dumps(probe_source(contract, args.probe[0], Path(args.probe[1])), sort_keys=True))
-            return 0
-
-        surface = validate_recipes_surface(contract)
-        requested = [milestone for milestone, _ in args.source]
-        _require(len(requested) == len(set(requested)), "each milestone may be probed only once")
-        expected = list(contract["nirs4all_integration"]["milestones"])
-        if args.surface_only:
-            _require(not requested, "--surface-only cannot be combined with --source")
-        else:
-            _require(requested == expected, f"full train probe order must be {expected}")
-        probes = [_run_isolated_probe(milestone, source) for milestone, source in args.source]
         report = {
             "schema_version": SCHEMA_VERSION,
             "surface_id": contract["surface_id"],
-            "release_train": contract["release_train"],
             "contract_sha256": hashlib.sha256(CONTRACT.read_bytes()).hexdigest(),
-            "surface": surface,
-            "milestones": probes,
+            "surface": validate_recipes_surface(contract),
+            "nirs4all": None if args.surface_only else load_recipes(contract),
             "status": "passed",
         }
         print(json.dumps(report, indent=2, sort_keys=True))
         return 0
-    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError, SurfaceContractError) as exc:
+    except (ImportError, OSError, KeyError, TypeError, ValueError, SurfaceContractError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 

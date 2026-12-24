@@ -47,8 +47,7 @@ Install the optional execution/strict-validation integration with:
 pip install "nirs4all-recipes[nirs4all]"
 ```
 
-That extra supports the existing nirs4all 0.10–0.12 line, R1 (`0.13.0`), and the
-R2/R3 `1.0.0rc*` train. Recipes itself remains lightweight and can browse or fetch
+That extra installs nirs4all 1.11, the version that runs the recipes. Recipes itself remains lightweight and can browse or fetch
 recipes without installing nirs4all.
 
 ```python
