@@ -24,7 +24,7 @@ def test_every_studio_variant_matches_the_source_snapshot():
     assert [p["complexity"] for p in studio["presets"]] == sorted(p["complexity"] for p in studio["presets"])
     for preset in studio["presets"]:
         assert preset["available_variants"] == ["regression", "classification"]
-        for pid in preset["repository_variants"].values():
+        for pid in preset["catalog_variants"].values():
             report = validate_pipeline(ROOT, pid)
             assert report.ok, report
 
@@ -37,7 +37,7 @@ def test_static_gallery_uses_shared_cards_and_keeps_variant_links(tmp_path):
     studio = json.loads((ROOT / "catalog" / "studio-presets.json").read_text(encoding="utf-8"))
     for preset in studio["presets"]:
         assert preset["name"] in page
-        for task, pid in preset["repository_variants"].items():
+        for task, pid in preset["catalog_variants"].items():
             assert f'href="pipeline/{pid}.html"' in page
             assert (output / "pipeline" / f"{pid}.html").is_file()
             recipe = output / "data" / "pipelines" / pid / "pipeline.json"

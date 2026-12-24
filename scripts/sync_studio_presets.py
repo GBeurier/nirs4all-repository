@@ -121,10 +121,10 @@ def sync(studio: Path, root: Path) -> None:
         default = data["default_variant"]
         default_recipe = {key: value for key, value in data["variants"][default].items() if key != "format"}
         data.update(available_variants=list(data["variants"]), steps_count=len(normalize_nirs4all_steps(default_recipe)))
-        data["repository_variants"] = {}
+        data["catalog_variants"] = {}
         for task, variant in data["variants"].items():
             pid = f"studio_{data['id']}_{task}"
-            data["repository_variants"][task] = pid
+            data["catalog_variants"][task] = pid
             target = root / "pipelines" / pid
             target.mkdir(parents=True, exist_ok=True)
             recipe = {key: value for key, value in variant.items() if key != "format"}

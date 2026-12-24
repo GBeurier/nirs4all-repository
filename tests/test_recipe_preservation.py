@@ -178,7 +178,7 @@ def test_strict_file_refusal_in_validate_scaffold_and_build(make_catalog, tmp_pa
         build_catalog(root)
 
 
-@pytest.mark.parametrize("version", [None, 0, 99, "1", True])
+@pytest.mark.parametrize("version", [None, 1, 99, "2", True])
 def test_local_and_remote_index_versions_refused(tmp_path, monkeypatch, version):
     path = tmp_path / "catalog/index.json"
     path.parent.mkdir()
@@ -190,7 +190,7 @@ def test_local_and_remote_index_versions_refused(tmp_path, monkeypatch, version)
     monkeypatch.setattr(transport, "http_get", lambda *_, **__: path.read_bytes())
     with pytest.raises(SchemaVersionError):
         transport.fetch_index("https://synthetic.invalid")
-    data["schema_version"] = 1
+    data["schema_version"] = 2
     path.write_text(json.dumps(data))
     assert load_index(tmp_path) == data
     assert transport.fetch_index("https://synthetic.invalid") == data
@@ -282,7 +282,7 @@ def test_actual_catalog_complete_trees_and_requirements(repo_root, monkeypatch):
     assert len(entries) == 26
     snapshot = json.loads((repo_root / "catalog/studio-presets.json").read_text(encoding="utf-8"))
     imported = {pid: {key: value for key, value in preset["variants"][task].items() if key != "format"}
-                for preset in snapshot["presets"] for task, pid in preset["repository_variants"].items()}
+                for preset in snapshot["presets"] for task, pid in preset["catalog_variants"].items()}
     assert len(imported) == 20
     contract = json.loads((repo_root / "contracts/execution-requirements.v1.schema.json").read_text(encoding="utf-8"))
     for entry in entries:

@@ -121,7 +121,7 @@ def test_p09_current_twenty_snapshot_variants_reproduce_stored_bytes_without_sor
     snapshot = json.loads((repo_root / "catalog/studio-presets.json").read_text())
     count = 0
     for preset in snapshot["presets"]:
-        for task, pid in preset["repository_variants"].items():
+        for task, pid in preset["catalog_variants"].items():
             expected = {key: value for key, value in preset["variants"][task].items() if key != "format"}
             assert (repo_root / "pipelines" / pid / "pipeline.json").read_bytes() == _text(expected).encode()
             assert _text(n4r.get(pid, root=repo_root).recipe()) == _text(expected)
@@ -313,7 +313,7 @@ def test_site_parity_refuses_type_order_and_variant_coverage_changes(tmp_path, m
         snapshot = json.loads(path.read_text())
         preset = snapshot["presets"][0]
         if mutation == "missing_mapping":
-            preset.pop("repository_variants")
+            preset.pop("catalog_variants")
         else:
             preset["variants"]["classification"] = copy.deepcopy(preset["variants"]["regression"])
         path.write_text(_text(snapshot))

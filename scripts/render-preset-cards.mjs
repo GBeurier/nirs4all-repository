@@ -33,7 +33,7 @@ export function renderPresetCards(sourceBytes) {
       previewIcons: { branch: h(GitBranch), model: h(Cpu), step: h(Boxes), generator: h(Sparkles, { color: '#f59e0b' }) },
       renderVariant: (task) => h('a', {
         className: `n4-preset-action n4-preset-action-${task}`,
-        href: `pipeline/${preset.repository_variants[task]}.html`,
+        href: `pipeline/${preset.catalog_variants[task]}.html`,
         'aria-label': `${preset.name} — ${task}`,
       }, task[0].toUpperCase() + task.slice(1)),
     }))]

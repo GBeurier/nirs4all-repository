@@ -1,5 +1,7 @@
 {
   "base_url": "https://recipes.nirs4all.org",
+  "catalog": "nirs4all-recipes",
+  "catalog_version": "0.3.0",
   "count": 26,
   "generated_at": "2026-12-24",
   "pipelines": {
@@ -1844,7 +1846,5 @@
       "version": "1.1.0"
     }
   },
-  "repository": "nirs4all-recipes",
-  "repository_version": "0.3.0",
-  "schema_version": 1
+  "schema_version": 2
 }

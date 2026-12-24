@@ -60,7 +60,7 @@ The complete, versioned, deployed beta.
 
 ## 1.0.0 — Stable contract
 
-- Freeze the public Python API and the `index.json`/descriptor `schema_version: 1`
+- Freeze the public Python API and the index (`schema_version: 2`) and descriptor (`schema_version: 1`)
   surface as a stable contract. (The min-readable/min-writable migration gate already
   ships in 0.1.0; 1.0.0 is where the *Python API* itself becomes a stability promise.)
 - Full RTD reference, tutorials, and a contribution guide.

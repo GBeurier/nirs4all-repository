@@ -25,7 +25,7 @@ def load_studio_presets(root: Path, index: dict[str, Any]) -> dict[str, Any] | N
         if preset["id"] not in rendered["cards"]:
             raise ValueError(f"Missing Studio preset card: {preset['id']}")
         variants = preset["variants"]
-        mapping = preset.get("repository_variants")
+        mapping = preset.get("catalog_variants")
         if not isinstance(mapping, dict) or not variants or set(mapping) != set(variants):
             raise ValueError(f"Studio preset variant mapping is incomplete: {preset['id']}")
         for task, pid in mapping.items():

@@ -15,7 +15,7 @@ from typing import Any
 from ._version import __version__
 from .canonical import sha256_file
 from .recipes import execution_requirements, load_recipe_file
-from .schema import SCHEMA_VERSION, PipelineDescriptor, utc_date
+from .schema import INDEX_SCHEMA_VERSION, PipelineDescriptor, utc_date
 from .settings import DEFAULT_BASE_URL
 from .store import (
     CARD_FILENAME,
@@ -104,15 +104,15 @@ def _entry(root: Path, pipeline_id: str, base_url: str) -> dict[str, Any]:
     }
 
 
-def build_index(root: Path, *, base_url: str = DEFAULT_BASE_URL, repository_version: str | None = None) -> dict[str, Any]:
+def build_index(root: Path, *, base_url: str = DEFAULT_BASE_URL, catalog_version: str | None = None) -> dict[str, Any]:
     """Build the deterministic ``index.json`` content for the catalogue at *root*."""
     ids = list_pipeline_ids(root)
     pipelines = {pid: _entry(root, pid, base_url) for pid in ids}
     index: dict[str, Any] = {
-        "schema_version": SCHEMA_VERSION,
-        "repository": "nirs4all-recipes",
-        "repository_version": repository_version or __version__,
-        "generated_at": _preserved_generated_at(root, pipelines, base_url, repository_version or __version__),
+        "schema_version": INDEX_SCHEMA_VERSION,
+        "catalog": "nirs4all-recipes",
+        "catalog_version": catalog_version or __version__,
+        "generated_at": _preserved_generated_at(root, pipelines, base_url, catalog_version or __version__),
         "base_url": base_url,
         "count": len(pipelines),
         "pipelines": pipelines,
@@ -120,7 +120,7 @@ def build_index(root: Path, *, base_url: str = DEFAULT_BASE_URL, repository_vers
     return index
 
 
-def _preserved_generated_at(root: Path, pipelines: dict[str, Any], base_url: str, repository_version: str) -> str:
+def _preserved_generated_at(root: Path, pipelines: dict[str, Any], base_url: str, catalog_version: str) -> str:
     """Return the prior ``generated_at`` when content is unchanged, else today's date."""
     path = index_path(root)
     if path.is_file():
@@ -134,8 +134,8 @@ def _preserved_generated_at(root: Path, pipelines: dict[str, Any], base_url: str
             same = (
                 previous.get("pipelines") == pipelines
                 and previous.get("base_url") == base_url
-                and previous.get("repository_version") == repository_version
-                and previous.get("schema_version") == SCHEMA_VERSION
+                and previous.get("catalog_version") == catalog_version
+                and previous.get("schema_version") == INDEX_SCHEMA_VERSION
             )
             stamp = previous.get("generated_at")
             if same and isinstance(stamp, str):

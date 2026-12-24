@@ -4,7 +4,8 @@
 > The concrete, versioned contracts behind [`DESIGN.md`](DESIGN.md): the pipeline
 > descriptor schema, the per-pipeline manifest, the cross-language `index.json`
 > registry, the bundle layout, the Python public API, and the `n4a-recipes` CLI.
-> Descriptors, manifests and indexes carry an integer `schema_version`. The current version is **1**, and the
+> Descriptors, manifests and indexes carry an integer `schema_version`. The current version is **1** for
+> descriptors and manifests and **2** for the index, the only index version that is read. For the others the
 > loader enforces a dag-ml-style compatibility window from 0.1.0: `SCHEMA_VERSION = 1`,
 > `MIN_READABLE = 1`, `MIN_WRITABLE = 1`. A reader **refuses** a `schema_version` above
 > `SCHEMA_VERSION` (an unknown future format) or below `MIN_READABLE`; a writer only ever
@@ -183,9 +184,9 @@ value when nothing else changed, so the file only changes when content does.
 
 ```json
 {
-  "schema_version": 1,
-  "repository": "nirs4all-recipes",
-  "repository_version": "0.1.0",
+  "schema_version": 2,
+  "catalog": "nirs4all-recipes",
+  "catalog_version": "0.3.0",
   "generated_at": "2026-06-17T00:00:00Z",
   "base_url": "https://recipes.nirs4all.org",
   "count": 4,

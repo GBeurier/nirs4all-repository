@@ -106,7 +106,7 @@
         "classification"
       ],
       "steps_count": 3,
-      "repository_variants": {
+      "catalog_variants": {
         "regression": "studio_simple_pls_regression",
         "classification": "studio_simple_pls_classification"
       }
@@ -216,7 +216,7 @@
         "classification"
       ],
       "steps_count": 4,
-      "repository_variants": {
+      "catalog_variants": {
         "regression": "studio_fast_result_regression",
         "classification": "studio_fast_result_classification"
       }
@@ -404,7 +404,7 @@
         "classification"
       ],
       "steps_count": 4,
-      "repository_variants": {
+      "catalog_variants": {
         "regression": "studio_simple_trees_boosting_regression",
         "classification": "studio_simple_trees_boosting_classification"
       }
@@ -842,7 +842,7 @@
         "classification"
       ],
       "steps_count": 7,
-      "repository_variants": {
+      "catalog_variants": {
         "regression": "studio_complex_pls_regression",
         "classification": "studio_complex_pls_classification"
       }
@@ -1328,7 +1328,7 @@
         "classification"
       ],
       "steps_count": 5,
-      "repository_variants": {
+      "catalog_variants": {
         "regression": "studio_complex_trees_regression",
         "classification": "studio_complex_trees_classification"
       }
@@ -1802,7 +1802,7 @@
         "classification"
       ],
       "steps_count": 7,
-      "repository_variants": {
+      "catalog_variants": {
         "regression": "studio_nonlinear_exploration_regression",
         "classification": "studio_nonlinear_exploration_classification"
       }
@@ -2294,7 +2294,7 @@
         "classification"
       ],
       "steps_count": 8,
-      "repository_variants": {
+      "catalog_variants": {
         "regression": "studio_ultra_pls_regression",
         "classification": "studio_ultra_pls_classification"
       }
@@ -3016,7 +3016,7 @@
         "classification"
       ],
       "steps_count": 7,
-      "repository_variants": {
+      "catalog_variants": {
         "regression": "studio_ultra_trees_regression",
         "classification": "studio_ultra_trees_classification"
       }
@@ -3710,7 +3710,7 @@
         "classification"
       ],
       "steps_count": 7,
-      "repository_variants": {
+      "catalog_variants": {
         "regression": "studio_deep_nonlinear_exploration_regression",
         "classification": "studio_deep_nonlinear_exploration_classification"
       }
@@ -4243,7 +4243,7 @@
         "classification"
       ],
       "steps_count": 8,
-      "repository_variants": {
+      "catalog_variants": {
         "regression": "studio_ultra_slow_regression",
         "classification": "studio_ultra_slow_classification"
       }

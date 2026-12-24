@@ -25,7 +25,7 @@ from .store import (
 )
 
 
-def build_catalog(root: Path, *, base_url: str = DEFAULT_BASE_URL, repository_version: str | None = None) -> list[str]:
+def build_catalog(root: Path, *, base_url: str = DEFAULT_BASE_URL, catalog_version: str | None = None) -> list[str]:
     """Regenerate all per-bundle manifests and the catalogue index under *root*.
 
     Returns the sorted list of pipeline ids that were (re)built.
@@ -44,6 +44,6 @@ def build_catalog(root: Path, *, base_url: str = DEFAULT_BASE_URL, repository_ve
                 load_recipe_file(path / descriptor.recipe.requirements_path)
             validate_graph_spec(recipe)
         write_manifests(path, descriptor)
-    index = build_index(root, base_url=base_url, repository_version=repository_version)
+    index = build_index(root, base_url=base_url, catalog_version=catalog_version)
     write_canonical_json(index_path(root), index)
     return ids

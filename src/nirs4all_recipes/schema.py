@@ -20,12 +20,15 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from .canonical import is_safe_relpath, is_sha256, is_slug
 
-#: Current descriptor/index schema version emitted by writers.
+#: Current descriptor/manifest schema version emitted by writers.
 SCHEMA_VERSION = 1
 #: Oldest schema version a reader will accept.
 MIN_READABLE = 1
 #: Oldest schema version a writer will (re-)emit.
 MIN_WRITABLE = 1
+#: The one version of ``catalog/index.json`` that is written and read. Version 2 names the
+#: catalogue with ``catalog`` and ``catalog_version``.
+INDEX_SCHEMA_VERSION = 2
 
 #: SPDX license tokens considered "open" for the publication gate.
 _OPEN_LICENSE_TOKENS = (
@@ -50,18 +53,20 @@ class SchemaVersionError(ValueError):
     """Raised when an artifact's ``schema_version`` is outside the supported window."""
 
 
-def check_schema_version(version: object, *, what: str = "artifact") -> None:
+def check_schema_version(
+    version: object, *, what: str = "artifact", minimum: int = MIN_READABLE, maximum: int = SCHEMA_VERSION
+) -> None:
     """Raise :class:`SchemaVersionError` if *version* cannot be read by this package."""
     if type(version) is not int:
         raise SchemaVersionError(f"{what} schema_version must be an integer, got {version!r}")
-    if version < MIN_READABLE:
+    if version < minimum:
         raise SchemaVersionError(
-            f"{what} schema_version {version} is below the minimum readable version {MIN_READABLE}"
+            f"{what} schema_version {version} is below the minimum readable version {minimum}"
         )
-    if version > SCHEMA_VERSION:
+    if version > maximum:
         raise SchemaVersionError(
             f"{what} schema_version {version} is newer than this package supports "
-            f"(max {SCHEMA_VERSION}); upgrade nirs4all-recipes"
+            f"(max {maximum}); upgrade nirs4all-recipes"
         )
 
 
@@ -140,7 +145,7 @@ def validate_execution_requirements(block: Any, *, framework: str | None = None,
 
 def validate_index_contract(index: dict[str, Any]) -> None:
     """Check the index version and any present requirements; absence is unqualified."""
-    check_schema_version(index.get("schema_version"), what="index")
+    check_schema_version(index.get("schema_version"), what="index", minimum=INDEX_SCHEMA_VERSION, maximum=INDEX_SCHEMA_VERSION)
     pipelines = index.get("pipelines", {})
     if not isinstance(pipelines, dict):
         raise ValueError("index pipelines must be an object")
