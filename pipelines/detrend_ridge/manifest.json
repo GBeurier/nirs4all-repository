@@ -4,7 +4,7 @@
   "execution_requirements": {
     "framework": "nirs4all",
     "python_module_roots": [
-      "nirs4all",
+      "n4m",
       "sklearn"
     ],
     "recipe_format": "nirs4all/pipeline-config",
@@ -20,27 +20,27 @@
   "files": [
     {
       "relpath": "card.md",
-      "sha256": "9930b4ac55475a200f1f78eb09cf17713f8d402c6f80a81e7cfe35c9f12aafc9",
-      "size_bytes": 553
+      "sha256": "b207bf196d2b31ff3522ce5d8439feb14cc3ec4ffbd4b638e5ae76fd306e4666",
+      "size_bytes": 635
     },
     {
       "relpath": "descriptor.yaml",
-      "sha256": "1662717084272360df09421ef741e9c5d73f53583d7e0de8745c3f3ef8016d4e",
-      "size_bytes": 1189
+      "sha256": "85aa5f47e724a97c542afc109d0bb0d78610fe23657b35a6fbda2bd3a18c2c8c",
+      "size_bytes": 1281
     },
     {
       "relpath": "pipeline.json",
-      "sha256": "3d5a0da67c101c156567ba40f8a142d6fc0578d830b8e671a8f13c3c05e4d922",
-      "size_bytes": 526
+      "sha256": "22858b5f4d084a702ded8b1f4a165ef2289ba7a59866f268a5a6a83c99f770ce",
+      "size_bytes": 468
     }
   ],
   "fingerprints": {
-    "config_sha256": "5ebb5d0d49bb0d9b"
+    "config_sha256": "7195fa8d83e1ff90"
   },
   "framework": "nirs4all",
   "generated_by": "nirs4all 0.10.2",
   "id": "detrend_ridge",
   "kind": "recipe",
-  "pipeline_version": "1.0.0",
+  "pipeline_version": "1.1.0",
   "schema_version": 1
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import Studio's authored presets without changing their canonical recipes."""
+"""Import Studio's authored presets, written with the n4m classes that nirs4all 1.11 runs."""
 
 from __future__ import annotations
 
@@ -35,6 +35,68 @@ def _unique_mapping(loader: _UniqueKeyLoader, node: yaml.MappingNode, deep: bool
 _UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _unique_mapping)
 
 
+#: Series of nirs4all that runs the written recipes: its nodes are the classes of n4m.
+NIRS4ALL_SERIES = ">=1.11,<1.12"
+
+_OLD = "nirs4all.operators."
+#: Classes that left nirs4all, as Studio still writes them: the n4m class of the same
+#: computation, and the old default values where those of n4m differ.
+N4M_CLASSES: dict[str, tuple[str, dict]] = {
+    f"{_OLD}transforms.scalers.StandardNormalVariate": ("n4m.roles.SNV", {}),
+    f"{_OLD}transforms.nirs.MultiplicativeScatterCorrection": ("n4m.roles.MSC", {}),
+    f"{_OLD}transforms.nirs.ExtendedMultiplicativeScatterCorrection": ("n4m.roles.EMSC", {}),
+    f"{_OLD}transforms.nirs.SavitzkyGolay": ("n4m.roles.SavitzkyGolay", {"window_length": 11, "polyorder": 3, "mode": "interp"}),
+    f"{_OLD}transforms.nirs.ASLSBaseline": ("n4m.roles.AsLS", {}),
+    f"{_OLD}transforms.signal.Detrend": ("n4m.roles.Detrend", {}),
+    f"{_OLD}transforms.signal.Gaussian": ("n4m.roles.Gaussian", {"order": 2}),
+    f"{_OLD}transforms.wavelet_denoise.WaveletDenoise": ("n4m.roles.WaveletDenoise", {"level": 5}),
+    f"{_OLD}transforms.orthogonalization.OSC": ("n4m.roles.OSC", {}),
+    f"{_OLD}transforms.feature_selection.FlexiblePCA": ("n4m.roles.FlexiblePCA", {"n_components": 0.95}),
+    f"{_OLD}splitters.splitters.SPXYFold": ("n4m.roles.SPXYFold", {}),
+    f"{_OLD}models.sklearn.plsda.PLSDA": ("n4m.roles.PLSDA", {"n_components": 5}),
+    f"{_OLD}models.sklearn.ikpls.IKPLS": ("n4m.roles.PLSRegression", {"n_components": 10}),
+    f"{_OLD}models.sklearn.aom_pls.AOMPLSRegressor": ("n4m.model_selection.aom_search.AOMPLSRegressor", {}),
+}
+#: Old parameters without a counterpart: they chose a backend, or a random state that the class never used.
+_DROPPED = {f"{_OLD}splitters.splitters.SPXYFold": {"random_state"}, f"{_OLD}models.sklearn.ikpls.IKPLS": {"backend"}}
+#: The old O-PLS models were an orthogonal filter, then a PLS that scales the filtered spectra again.
+#: ``n4m.roles.OPLS`` and ``OPLSDA`` do not scale again, so the recipe writes the two steps.
+_FILTERED_PLS = {f"{_OLD}models.sklearn.opls.OPLS": "n4m.roles.PLSRegression", f"{_OLD}models.sklearn.oplsda.OPLSDA": "n4m.roles.PLSDA"}
+
+
+def _with_n4m_classes(node: object) -> object:
+    if isinstance(node, list):
+        return [_with_n4m_classes(item) for item in node]
+    if isinstance(node, str) and node in N4M_CLASSES:
+        name, defaults = N4M_CLASSES[node]
+        return {"class": name, "params": dict(defaults)} if defaults else name
+    if not isinstance(node, dict):
+        return node
+    old = node.get("class")
+    if old not in N4M_CLASSES:
+        return {key: _with_n4m_classes(value) for key, value in node.items()}
+    name, defaults = N4M_CLASSES[old]
+    given = {key: value for key, value in node.get("params", {}).items() if key not in _DROPPED.get(old, ())}
+    params = {**defaults, **given}
+    return {"class": name, **({"params": params} if params else {})}
+
+
+def rewrite_for_n4m(recipe: dict) -> dict:
+    """Write a Studio recipe with the n4m classes that nirs4all 1.11 runs."""
+    root = "pipeline" if "pipeline" in recipe else "steps"
+    steps, filtered = [], []
+    for step in recipe[root]:
+        model = step.get("model") if isinstance(step, dict) else None
+        if isinstance(model, dict) and model.get("class") in _FILTERED_PLS:
+            params = model["params"]
+            # The filter acts on the steps that follow it, so this model comes last.
+            filtered += [{"class": "n4m.roles.OSC", "params": {"n_components": params["n_components"]}},
+                         {**step, "model": {"class": _FILTERED_PLS[model["class"]], "params": {"n_components": params["pls_components"]}}}]
+        else:
+            steps.append(_with_n4m_classes(step))
+    return {**recipe, root: steps + filtered}
+
+
 def sync(studio: Path, root: Path) -> None:
     """Write a provenance snapshot and one repository bundle per task variant."""
     presets = []
@@ -45,6 +107,7 @@ def sync(studio: Path, root: Path) -> None:
         # YAML is source transport only. Refuse values JSON would coerce, and check
         # every variant before writing any bundle or changing the snapshot.
         validate_json_value(data)
+        data["variants"] = {task: rewrite_for_n4m(variant) for task, variant in data["variants"].items()}
         for variant in data["variants"].values():
             recipe = {key: value for key, value in variant.items() if key != "format"}
             validate_recipe_structure(recipe, RecipeFormat.nirs4all_pipeline_config)
@@ -70,17 +133,18 @@ def sync(studio: Path, root: Path) -> None:
                 "schema_version": 1, "id": pid,
                 "name": f"{data['name']} ({task.title()})", "summary": data["description"],
                 "framework": "nirs4all", "kind": "recipe", "task": task,
-                "tags": ["studio_preset", data["id"], task], "version": "1.0.0",
-                "license": "CeCILL-2.1 OR AGPL-3.0-or-later", "created_at": "2026-10-30",
+                "tags": ["studio_preset", data["id"], task], "version": "1.1.0",
+                "license": "CeCILL-2.1 OR AGPL-3.0-or-later", "created_at": "2026-10-30", "updated_at": "2026-12-24",
                 "authors": [{"name": "Gregory Beurier", "affiliation": "CIRAD"}],
                 "recipe": {"format": "nirs4all/pipeline-config", "path": "pipeline.json"},
-                "provenance": {"generated_by": "nirs4all-studio preset import", "source": f"nirs4all-studio/api/presets/{source.name}"},
+                "provenance": {"generated_by": "nirs4all-studio preset import", "source": f"nirs4all-studio/api/presets/{source.name}", "notes": f"Written with the classes of n4m for nirs4all {NIRS4ALL_SERIES}"},
                 "governance": {"status": "draft", "visibility": "public", "trust": "community"},
             }
             (target / "descriptor.yaml").write_text(yaml.safe_dump(descriptor, sort_keys=False, allow_unicode=True), encoding="utf-8", newline="\n")
             (target / "card.md").write_text(
                 f"# {data['name']}\n\n{data['description']}\n\n"
-                f"Imported unchanged from the Studio **{task}** preset. Complexity: {data['complexity']}/10.\n\n"
+                f"Imported from the Studio **{task}** preset and written with the classes of `n4m`, for nirs4all `{NIRS4ALL_SERIES}`. "
+                f"Complexity: {data['complexity']}/10.\n\n"
                 "This recipe has not been evaluated by the repository.\n", encoding="utf-8", newline="\n",
             )
         presets.append(data)

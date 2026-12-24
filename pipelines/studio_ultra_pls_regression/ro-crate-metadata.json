@@ -37,34 +37,34 @@
       ],
       "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
       "name": "Ultra PLS (Regression)",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "@id": "card.md",
       "@type": "File",
-      "contentSize": 245,
-      "dagml:sha256": "ff915fa00152e3db36ee4d5afc0d1d664d8867dec3696024e739fadf96784e9c",
+      "contentSize": 302,
+      "dagml:sha256": "a1a70c330d807c8bdbd8c52f324f1bb89c126551ab77d914b728806ca752830b",
       "encodingFormat": "text/markdown",
       "name": "card.md",
-      "sha256": "ff915fa00152e3db36ee4d5afc0d1d664d8867dec3696024e739fadf96784e9c"
+      "sha256": "a1a70c330d807c8bdbd8c52f324f1bb89c126551ab77d914b728806ca752830b"
     },
     {
       "@id": "descriptor.yaml",
       "@type": "File",
-      "contentSize": 666,
-      "dagml:sha256": "3edc24c37c8424748f6869d26e82fee966a04abc9e29f831a8f1aa4f645004d6",
+      "contentSize": 758,
+      "dagml:sha256": "78e157c1733eaa72e315761be291993303928c21d419cb562e0d94f8af6a8ade",
       "encodingFormat": "application/yaml",
       "name": "descriptor.yaml",
-      "sha256": "3edc24c37c8424748f6869d26e82fee966a04abc9e29f831a8f1aa4f645004d6"
+      "sha256": "78e157c1733eaa72e315761be291993303928c21d419cb562e0d94f8af6a8ade"
     },
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 5705,
-      "dagml:sha256": "fc3f670ad2ddc872d1164aca420926bf3ad2f92fc4267b40eeb7a183f6ece6a8",
+      "contentSize": 5462,
+      "dagml:sha256": "ad3a3e14fd686a310a23d44f4af1bbf8c8ac6fb029fe90b409d6a56af558aef7",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "fc3f670ad2ddc872d1164aca420926bf3ad2f92fc4267b40eeb7a183f6ece6a8"
+      "sha256": "ad3a3e14fd686a310a23d44f4af1bbf8c8ac6fb029fe90b409d6a56af558aef7"
     }
   ]
 }

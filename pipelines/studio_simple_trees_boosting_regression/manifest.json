@@ -5,7 +5,7 @@
     "framework": "nirs4all",
     "python_module_roots": [
       "lightgbm",
-      "nirs4all",
+      "n4m",
       "sklearn"
     ],
     "recipe_format": "nirs4all/pipeline-config",
@@ -21,27 +21,27 @@
   "files": [
     {
       "relpath": "card.md",
-      "sha256": "cc29306177cedd6d0f7439afa17a2525607565e7106ccf722779fcaadfd3b59e",
-      "size_bytes": 252
+      "sha256": "9990056de53f0554e11bc9efbb23b56f59825bade17f8927d20fd6ec8236ac7b",
+      "size_bytes": 309
     },
     {
       "relpath": "descriptor.yaml",
-      "sha256": "969582e1e9389d73be9f56614bf4f71314b1d44a237e54fe0c9d15a819fb7024",
-      "size_bytes": 709
+      "sha256": "86fb182fa6a64aabd9854bd28d03fa405bbed6e97ead588d1cb1bb84d22e9412",
+      "size_bytes": 801
     },
     {
       "relpath": "pipeline.json",
-      "sha256": "1cb9efc9a86c8b647518de78e48b93818d054ccda24a213cd37d117cccd15628",
-      "size_bytes": 1742
+      "sha256": "6a0ea359a2fea1ba66a6a98ced383466d04fa85ab00ac5c4ca00375bb6bd79b7",
+      "size_bytes": 1648
     }
   ],
   "fingerprints": {
-    "config_sha256": "2422f9bb81a06989"
+    "config_sha256": "6dd1c214c9434cde"
   },
   "framework": "nirs4all",
   "generated_by": "nirs4all-studio preset import",
   "id": "studio_simple_trees_boosting_regression",
   "kind": "recipe",
-  "pipeline_version": "1.0.0",
+  "pipeline_version": "1.1.0",
   "schema_version": 1
 }

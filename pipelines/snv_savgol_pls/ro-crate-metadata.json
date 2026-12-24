@@ -37,34 +37,34 @@
       ],
       "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
       "name": "SNV · Savitzky–Golay · PLS",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "@id": "card.md",
       "@type": "File",
-      "contentSize": 844,
-      "dagml:sha256": "c56742793f16bbb6d8aab780ce37f769d18b61f0a689cd3bb21df313916f5c50",
+      "contentSize": 926,
+      "dagml:sha256": "029e94fd417085060e3b3cad0be7a0a0be4610b18b5f3a3b98bbc68f5c6af6eb",
       "encodingFormat": "text/markdown",
       "name": "card.md",
-      "sha256": "c56742793f16bbb6d8aab780ce37f769d18b61f0a689cd3bb21df313916f5c50"
+      "sha256": "029e94fd417085060e3b3cad0be7a0a0be4610b18b5f3a3b98bbc68f5c6af6eb"
     },
     {
       "@id": "descriptor.yaml",
       "@type": "File",
-      "contentSize": 1286,
-      "dagml:sha256": "85e30bc36b3584ffc3e01973bd378b9c48890be5ebea5a34d7d340237caefb9d",
+      "contentSize": 1378,
+      "dagml:sha256": "5c18429cbc3f0086c7322b6bcac871f9b706e3b9a88c2d29132dc0eebbced7dc",
       "encodingFormat": "application/yaml",
       "name": "descriptor.yaml",
-      "sha256": "85e30bc36b3584ffc3e01973bd378b9c48890be5ebea5a34d7d340237caefb9d"
+      "sha256": "5c18429cbc3f0086c7322b6bcac871f9b706e3b9a88c2d29132dc0eebbced7dc"
     },
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 622,
-      "dagml:sha256": "c96fcb5e548d7840d266624b6ba6557693a41fb3d890939b4d1c8fb7ed4d76b2",
+      "contentSize": 582,
+      "dagml:sha256": "447ee8e036d53ebeddf6a9bc5b7ef32fc4ea17aa7d9a36208be1dcdf8c6945ac",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "c96fcb5e548d7840d266624b6ba6557693a41fb3d890939b4d1c8fb7ed4d76b2"
+      "sha256": "447ee8e036d53ebeddf6a9bc5b7ef32fc4ea17aa7d9a36208be1dcdf8c6945ac"
     }
   ]
 }

@@ -14,3 +14,7 @@ The **classic** near-infrared regression pipeline.
 The default first choice for powdered or granular samples where scatter dominates. MSC
 and SNV are close cousins — try both; MSC is preferred when a stable reference spectrum
 is meaningful for your sample set.
+
+## Requirements
+
+Written with the classes of `n4m`, for nirs4all `>=1.11,<1.12`.

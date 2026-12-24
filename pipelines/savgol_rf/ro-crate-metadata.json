@@ -37,34 +37,34 @@
       ],
       "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
       "name": "Savitzky–Golay (2nd deriv) · Random Forest",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "@id": "card.md",
       "@type": "File",
-      "contentSize": 642,
-      "dagml:sha256": "357a3ebfc788fec905cb6855f7121474d084842dece6ed8180e7fb821b4326a1",
+      "contentSize": 724,
+      "dagml:sha256": "ec7bf2a424f4e459f355e8f0d5b5912ece8003aaf24792c91e28087d42787384",
       "encodingFormat": "text/markdown",
       "name": "card.md",
-      "sha256": "357a3ebfc788fec905cb6855f7121474d084842dece6ed8180e7fb821b4326a1"
+      "sha256": "ec7bf2a424f4e459f355e8f0d5b5912ece8003aaf24792c91e28087d42787384"
     },
     {
       "@id": "descriptor.yaml",
       "@type": "File",
-      "contentSize": 1242,
-      "dagml:sha256": "e2d783ade31f7016d8b0553937ec8d4e610799b7d798cd7072624a69ca071866",
+      "contentSize": 1334,
+      "dagml:sha256": "c0422d7df003caf5063116c9c0e83e2cf7c1a0c9d744a3e181392316ec664942",
       "encodingFormat": "application/yaml",
       "name": "descriptor.yaml",
-      "sha256": "e2d783ade31f7016d8b0553937ec8d4e610799b7d798cd7072624a69ca071866"
+      "sha256": "c0422d7df003caf5063116c9c0e83e2cf7c1a0c9d744a3e181392316ec664942"
     },
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 565,
-      "dagml:sha256": "04ab81b431054b7a152f1e5d4b2f7ab093777d749d5b742a7391ff069eb2e670",
+      "contentSize": 525,
+      "dagml:sha256": "d0ba63412b1fc588e8f18beda2c796acbdd4839527cc9eadde5ba7502ec6cb13",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "04ab81b431054b7a152f1e5d4b2f7ab093777d749d5b742a7391ff069eb2e670"
+      "sha256": "d0ba63412b1fc588e8f18beda2c796acbdd4839527cc9eadde5ba7502ec6cb13"
     }
   ]
 }

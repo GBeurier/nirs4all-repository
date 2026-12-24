@@ -37,34 +37,34 @@
       ],
       "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
       "name": "Simple Trees / Boosting (Regression)",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "@id": "card.md",
       "@type": "File",
-      "contentSize": 252,
-      "dagml:sha256": "cc29306177cedd6d0f7439afa17a2525607565e7106ccf722779fcaadfd3b59e",
+      "contentSize": 309,
+      "dagml:sha256": "9990056de53f0554e11bc9efbb23b56f59825bade17f8927d20fd6ec8236ac7b",
       "encodingFormat": "text/markdown",
       "name": "card.md",
-      "sha256": "cc29306177cedd6d0f7439afa17a2525607565e7106ccf722779fcaadfd3b59e"
+      "sha256": "9990056de53f0554e11bc9efbb23b56f59825bade17f8927d20fd6ec8236ac7b"
     },
     {
       "@id": "descriptor.yaml",
       "@type": "File",
-      "contentSize": 709,
-      "dagml:sha256": "969582e1e9389d73be9f56614bf4f71314b1d44a237e54fe0c9d15a819fb7024",
+      "contentSize": 801,
+      "dagml:sha256": "86fb182fa6a64aabd9854bd28d03fa405bbed6e97ead588d1cb1bb84d22e9412",
       "encodingFormat": "application/yaml",
       "name": "descriptor.yaml",
-      "sha256": "969582e1e9389d73be9f56614bf4f71314b1d44a237e54fe0c9d15a819fb7024"
+      "sha256": "86fb182fa6a64aabd9854bd28d03fa405bbed6e97ead588d1cb1bb84d22e9412"
     },
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 1742,
-      "dagml:sha256": "1cb9efc9a86c8b647518de78e48b93818d054ccda24a213cd37d117cccd15628",
+      "contentSize": 1648,
+      "dagml:sha256": "6a0ea359a2fea1ba66a6a98ced383466d04fa85ab00ac5c4ca00375bb6bd79b7",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "1cb9efc9a86c8b647518de78e48b93818d054ccda24a213cd37d117cccd15628"
+      "sha256": "6a0ea359a2fea1ba66a6a98ced383466d04fa85ab00ac5c4ca00375bb6bd79b7"
     }
   ]
 }

@@ -37,34 +37,34 @@
       ],
       "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
       "name": "Simple PLS (Classification)",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "@id": "card.md",
       "@type": "File",
-      "contentSize": 235,
-      "dagml:sha256": "f79ec271f641848bb3ed49666a0a3bdd2a7d6c45468ef943440e46e475996119",
+      "contentSize": 292,
+      "dagml:sha256": "f63a904fc1989f1d40b72b7961faf955576fed6549a523ef0d9bac27deee7750",
       "encodingFormat": "text/markdown",
       "name": "card.md",
-      "sha256": "f79ec271f641848bb3ed49666a0a3bdd2a7d6c45468ef943440e46e475996119"
+      "sha256": "f63a904fc1989f1d40b72b7961faf955576fed6549a523ef0d9bac27deee7750"
     },
     {
       "@id": "descriptor.yaml",
       "@type": "File",
-      "contentSize": 671,
-      "dagml:sha256": "b7815e0c7ed8b796d3750d444e4bd0d67706e831b851b45f024962f10e431094",
+      "contentSize": 763,
+      "dagml:sha256": "b1f12ea537da7fcef1b882d04845ce80f583b649ea6efc8449f737975f269697",
       "encodingFormat": "application/yaml",
       "name": "descriptor.yaml",
-      "sha256": "b7815e0c7ed8b796d3750d444e4bd0d67706e831b851b45f024962f10e431094"
+      "sha256": "b1f12ea537da7fcef1b882d04845ce80f583b649ea6efc8449f737975f269697"
     },
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 771,
-      "dagml:sha256": "2a841f9640ce01e0b28469254223cd0a14f8f208b3cc2fcfb74a335c27094aca",
+      "contentSize": 733,
+      "dagml:sha256": "cc07eb0aa88f7d0b3669d7eaadfa461f19237289bb83f557a76435237f727590",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "2a841f9640ce01e0b28469254223cd0a14f8f208b3cc2fcfb74a335c27094aca"
+      "sha256": "cc07eb0aa88f7d0b3669d7eaadfa461f19237289bb83f557a76435237f727590"
     }
   ]
 }

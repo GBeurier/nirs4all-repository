@@ -19,3 +19,7 @@ template.
 
 Provenance, content-addressing, and the cross-language contract are identical to the
 nirs4all recipes — only the recipe grammar differs.
+
+## Requirements
+
+Written with the classes of `n4m`, for nirs4all `>=1.11,<1.12`.

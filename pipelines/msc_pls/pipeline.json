@@ -1,7 +1,7 @@
 {
   "name": "MSC + PLS",
   "pipeline": [
-    {"class": "nirs4all.operators.transforms.MultiplicativeScatterCorrection"},
+    {"class": "n4m.roles.MSC"},
     {"class": "sklearn.preprocessing.StandardScaler"},
     {"y_processing": {"class": "sklearn.preprocessing.StandardScaler"}},
     {"class": "sklearn.model_selection.KFold", "params": {"n_splits": 5, "shuffle": true, "random_state": 7}},

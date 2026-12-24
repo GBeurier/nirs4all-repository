@@ -17,6 +17,13 @@ shape but may still change before `1.0`.
 
 ### Changed
 
+- Write the 26 recipes with the classes of `n4m`, for nirs4all `>=1.11,<1.12`. The old
+  default values are written where those of `n4m` differ. The O-PLS models are now an
+  `OSC` filter followed by a PLS, which is what the old classes computed. Their version
+  is 1.1.0.
+- The security scan admits the complete path of a public class in `n4m.roles`,
+  `n4m.model_selection` and `n4m.model_selection.aom_search`. It still refuses `n4m:pls`
+  and `n4m.SNV`.
 - `ProjectClient` takes an explicit token first, then a token file, then
   `NIRS4ALL_PROJECT_TOKEN`. The environment variable came first before.
 - A token file must belong to the current user and have no other hard link.

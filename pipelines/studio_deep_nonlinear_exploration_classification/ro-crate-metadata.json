@@ -37,34 +37,34 @@
       ],
       "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
       "name": "Deep Non-Linear Exploration (Classification)",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "@id": "card.md",
       "@type": "File",
-      "contentSize": 257,
-      "dagml:sha256": "5edab6b9906b6743cc78268ea6501a9ab8242f6eefa3db50f416343bbe9b5dc3",
+      "contentSize": 314,
+      "dagml:sha256": "87e337d0e14b944da8fea3a5396d341288ce3f6413573b0341633f0494c807dc",
       "encodingFormat": "text/markdown",
       "name": "card.md",
-      "sha256": "5edab6b9906b6743cc78268ea6501a9ab8242f6eefa3db50f416343bbe9b5dc3"
+      "sha256": "87e337d0e14b944da8fea3a5396d341288ce3f6413573b0341633f0494c807dc"
     },
     {
       "@id": "descriptor.yaml",
       "@type": "File",
-      "contentSize": 741,
-      "dagml:sha256": "fa903c7d267279a0484a6422517e531b9e81cf46a0cd0b9a747d949198102db2",
+      "contentSize": 833,
+      "dagml:sha256": "d2c470238a986a326dc825ede69dc9863bdb3087649f46c54b671c2cd3ad0a88",
       "encodingFormat": "application/yaml",
       "name": "descriptor.yaml",
-      "sha256": "fa903c7d267279a0484a6422517e531b9e81cf46a0cd0b9a747d949198102db2"
+      "sha256": "d2c470238a986a326dc825ede69dc9863bdb3087649f46c54b671c2cd3ad0a88"
     },
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 7683,
-      "dagml:sha256": "814428a52685152ab8531f6d5cf18d4979b553de3f88de82ef890206ffe9c2ac",
+      "contentSize": 7476,
+      "dagml:sha256": "12309e9b277285c11a2d1c2b29727bb22b3c4097b555d0c934940e85a2480d65",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "814428a52685152ab8531f6d5cf18d4979b553de3f88de82ef890206ffe9c2ac"
+      "sha256": "12309e9b277285c11a2d1c2b29727bb22b3c4097b555d0c934940e85a2480d65"
     }
   ]
 }

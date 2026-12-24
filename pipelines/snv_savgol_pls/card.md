@@ -19,3 +19,7 @@ Reach for this first when modelling a continuous constituent (protein, moisture,
 
 Tune `n_components` to your dataset; 8–15 is typical. Swap the first-derivative SG for a
 second-derivative filter when broad overlapping bands dominate.
+
+## Requirements
+
+Written with the classes of `n4m`, for nirs4all `>=1.11,<1.12`.

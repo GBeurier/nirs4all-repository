@@ -1,8 +1,8 @@
 {
   "name": "SNV + Savitzky-Golay + PLS",
   "pipeline": [
-    {"class": "nirs4all.operators.transforms.StandardNormalVariate"},
-    {"class": "nirs4all.operators.transforms.SavitzkyGolay", "params": {"window_length": 11, "polyorder": 2, "deriv": 1}},
+    {"class": "n4m.roles.SNV"},
+    {"class": "n4m.roles.SavitzkyGolay", "params": {"window_length": 11, "polyorder": 2, "deriv": 1, "mode": "interp"}},
     {"class": "sklearn.preprocessing.MinMaxScaler"},
     {"y_processing": {"class": "sklearn.preprocessing.MinMaxScaler"}},
     {"class": "sklearn.model_selection.ShuffleSplit", "params": {"n_splits": 5, "test_size": 0.25, "random_state": 42}},

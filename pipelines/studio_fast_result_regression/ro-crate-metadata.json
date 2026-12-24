@@ -37,34 +37,34 @@
       ],
       "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
       "name": "Fast Result (Regression)",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "@id": "card.md",
       "@type": "File",
-      "contentSize": 245,
-      "dagml:sha256": "97b3037cc7b188a26233abb1f3b4e59aaca3a7567eb112086145c1cc31323538",
+      "contentSize": 302,
+      "dagml:sha256": "196567a03e484d57c8568c071d4944720c51fe184962302b6b625aaba56d6780",
       "encodingFormat": "text/markdown",
       "name": "card.md",
-      "sha256": "97b3037cc7b188a26233abb1f3b4e59aaca3a7567eb112086145c1cc31323538"
+      "sha256": "196567a03e484d57c8568c071d4944720c51fe184962302b6b625aaba56d6780"
     },
     {
       "@id": "descriptor.yaml",
       "@type": "File",
-      "contentSize": 672,
-      "dagml:sha256": "a1c1ae0f6d9d3b44bff8988a281b9841f6e8ec4afc7c3fd0ad8e34f5385a8283",
+      "contentSize": 764,
+      "dagml:sha256": "2519eea8a7249cbbbd264cd6eb0d7c77d549416bd87d6313953abe923f246941",
       "encodingFormat": "application/yaml",
       "name": "descriptor.yaml",
-      "sha256": "a1c1ae0f6d9d3b44bff8988a281b9841f6e8ec4afc7c3fd0ad8e34f5385a8283"
+      "sha256": "2519eea8a7249cbbbd264cd6eb0d7c77d549416bd87d6313953abe923f246941"
     },
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 1010,
-      "dagml:sha256": "b04600b338f1dcb750be3258703065e8433b54ed252bbcdff4613f9d127ccd39",
+      "contentSize": 848,
+      "dagml:sha256": "1a1422d72c27051462a04287f2aeb0cc8d2ba73c1ef2360aadde266e4df841f1",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "b04600b338f1dcb750be3258703065e8433b54ed252bbcdff4613f9d127ccd39"
+      "sha256": "1a1422d72c27051462a04287f2aeb0cc8d2ba73c1ef2360aadde266e4df841f1"
     }
   ]
 }

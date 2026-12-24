@@ -4,7 +4,7 @@
   "execution_requirements": {
     "framework": "nirs4all",
     "python_module_roots": [
-      "nirs4all",
+      "n4m",
       "sklearn"
     ],
     "recipe_format": "nirs4all/pipeline-config",
@@ -20,27 +20,27 @@
   "files": [
     {
       "relpath": "card.md",
-      "sha256": "1c92d4bc7036bdeeaed82f92c75771f229f3fae6754eda7a840fa26bb9970bca",
-      "size_bytes": 609
+      "sha256": "af36e9a99f4929d788f50dddec6d659dc013ccf9ecb37da717b7ab62a4b2ab16",
+      "size_bytes": 691
     },
     {
       "relpath": "descriptor.yaml",
-      "sha256": "801cce5fccad005003546a81b4193ca892100ed397963d969082bc09440203d2",
-      "size_bytes": 1230
+      "sha256": "fecd2f48b895cd35d4e9f3d06658e5f8b8e3372a21c8c66369b4f53afc1bfe80",
+      "size_bytes": 1322
     },
     {
       "relpath": "pipeline.json",
-      "sha256": "c12703db5269522f3a71d8c0103f28ea6a2c4b679293184aa7f9df7385f22e08",
-      "size_bytes": 486
+      "sha256": "da690ecfe3be947d538985868202428da71eca4d38b7b8fc0fecbe19571d46d5",
+      "size_bytes": 438
     }
   ],
   "fingerprints": {
-    "config_sha256": "bb86b82489f67d73"
+    "config_sha256": "43a093b43e84f0b4"
   },
   "framework": "nirs4all",
   "generated_by": "nirs4all 0.10.2",
   "id": "msc_pls",
   "kind": "recipe",
-  "pipeline_version": "1.0.0",
+  "pipeline_version": "1.1.0",
   "schema_version": 1
 }

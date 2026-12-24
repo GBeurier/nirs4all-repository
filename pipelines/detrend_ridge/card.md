@@ -14,3 +14,7 @@ A **fast linear** regression baseline.
 
 A quick sanity check and a surprisingly strong baseline on near-linear targets. Trains
 in a blink; tune `alpha` by cross-validation for the best bias/variance trade-off.
+
+## Requirements
+
+Written with the classes of `n4m`, for nirs4all `>=1.11,<1.12`.

@@ -37,34 +37,34 @@
       ],
       "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
       "name": "Detrend · SNV · Ridge",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "@id": "card.md",
       "@type": "File",
-      "contentSize": 553,
-      "dagml:sha256": "9930b4ac55475a200f1f78eb09cf17713f8d402c6f80a81e7cfe35c9f12aafc9",
+      "contentSize": 635,
+      "dagml:sha256": "b207bf196d2b31ff3522ce5d8439feb14cc3ec4ffbd4b638e5ae76fd306e4666",
       "encodingFormat": "text/markdown",
       "name": "card.md",
-      "sha256": "9930b4ac55475a200f1f78eb09cf17713f8d402c6f80a81e7cfe35c9f12aafc9"
+      "sha256": "b207bf196d2b31ff3522ce5d8439feb14cc3ec4ffbd4b638e5ae76fd306e4666"
     },
     {
       "@id": "descriptor.yaml",
       "@type": "File",
-      "contentSize": 1189,
-      "dagml:sha256": "1662717084272360df09421ef741e9c5d73f53583d7e0de8745c3f3ef8016d4e",
+      "contentSize": 1281,
+      "dagml:sha256": "85aa5f47e724a97c542afc109d0bb0d78610fe23657b35a6fbda2bd3a18c2c8c",
       "encodingFormat": "application/yaml",
       "name": "descriptor.yaml",
-      "sha256": "1662717084272360df09421ef741e9c5d73f53583d7e0de8745c3f3ef8016d4e"
+      "sha256": "85aa5f47e724a97c542afc109d0bb0d78610fe23657b35a6fbda2bd3a18c2c8c"
     },
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 526,
-      "dagml:sha256": "3d5a0da67c101c156567ba40f8a142d6fc0578d830b8e671a8f13c3c05e4d922",
+      "contentSize": 468,
+      "dagml:sha256": "22858b5f4d084a702ded8b1f4a165ef2289ba7a59866f268a5a6a83c99f770ce",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "3d5a0da67c101c156567ba40f8a142d6fc0578d830b8e671a8f13c3c05e4d922"
+      "sha256": "22858b5f4d084a702ded8b1f4a165ef2289ba7a59866f268a5a6a83c99f770ce"
     }
   ]
 }

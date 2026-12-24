@@ -4,20 +4,21 @@
   "random_state": 42,
   "pipeline": [
     {
-      "class": "nirs4all.operators.splitters.KennardStoneSplitter",
+      "class": "n4m.roles.KennardStone",
       "params": {
         "test_size": 0.25
       }
     },
     {
-      "class": "nirs4all.operators.transforms.StandardNormalVariate"
+      "class": "n4m.roles.SNV"
     },
     {
-      "class": "nirs4all.operators.transforms.SavitzkyGolay",
+      "class": "n4m.roles.SavitzkyGolay",
       "params": {
         "window_length": 11,
         "polyorder": 3,
-        "deriv": 0
+        "deriv": 0,
+        "mode": "interp"
       }
     },
     {

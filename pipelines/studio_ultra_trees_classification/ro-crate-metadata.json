@@ -37,34 +37,34 @@
       ],
       "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
       "name": "Ultra Trees (Classification)",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "@id": "card.md",
       "@type": "File",
-      "contentSize": 257,
-      "dagml:sha256": "9112c9609a7c5ff41138f38a1bece285719da5bdc77e02700b1a1a9f543539d7",
+      "contentSize": 314,
+      "dagml:sha256": "84b4d77e97f7023f31e593da20ab798b63d61978d5f3ee93da93331be52f9e40",
       "encodingFormat": "text/markdown",
       "name": "card.md",
-      "sha256": "9112c9609a7c5ff41138f38a1bece285719da5bdc77e02700b1a1a9f543539d7"
+      "sha256": "84b4d77e97f7023f31e593da20ab798b63d61978d5f3ee93da93331be52f9e40"
     },
     {
       "@id": "descriptor.yaml",
       "@type": "File",
-      "contentSize": 696,
-      "dagml:sha256": "912aef5561e7ea75941a1fd06a9185b55c65be1325ba1d85eb7223c97384ed44",
+      "contentSize": 788,
+      "dagml:sha256": "3f9040470c077e175e41075549be84fd09973a7dd2f1a3dc1d3d7b0c01708dd1",
       "encodingFormat": "application/yaml",
       "name": "descriptor.yaml",
-      "sha256": "912aef5561e7ea75941a1fd06a9185b55c65be1325ba1d85eb7223c97384ed44"
+      "sha256": "3f9040470c077e175e41075549be84fd09973a7dd2f1a3dc1d3d7b0c01708dd1"
     },
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 7851,
-      "dagml:sha256": "82007a65a18bc45ec05abf2c0ec724269578c52d189b0d987c69660235f352da",
+      "contentSize": 7644,
+      "dagml:sha256": "32f497896c83c19390dcefdfd8e4e2208ce1f43cd2d49b8172df47b094888f28",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "82007a65a18bc45ec05abf2c0ec724269578c52d189b0d987c69660235f352da"
+      "sha256": "32f497896c83c19390dcefdfd8e4e2208ce1f43cd2d49b8172df47b094888f28"
     }
   ]
 }

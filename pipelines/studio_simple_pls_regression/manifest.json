@@ -4,7 +4,7 @@
   "execution_requirements": {
     "framework": "nirs4all",
     "python_module_roots": [
-      "nirs4all",
+      "n4m",
       "sklearn"
     ],
     "recipe_format": "nirs4all/pipeline-config",
@@ -20,27 +20,27 @@
   "files": [
     {
       "relpath": "card.md",
-      "sha256": "46197b8a755185a357b12b02b5bacb51cb57c72d3594f6f245857b323200b22e",
-      "size_bytes": 231
+      "sha256": "c0949d958fa91a9c7570cd48f8295328948f0fce783c2958fd4e23733cb9ab88",
+      "size_bytes": 288
     },
     {
       "relpath": "descriptor.yaml",
-      "sha256": "8ac3deee9a974be9963c179d85591252ddbf811ad399a619e3503fd9c45464bb",
-      "size_bytes": 655
+      "sha256": "79840195f7f954fdb785616abb3d5645db5cf7732f21832664986db3a303b196",
+      "size_bytes": 747
     },
     {
       "relpath": "pipeline.json",
-      "sha256": "69d63d0baccabce3f8f8d5f64dba2ecffd1dc1b0aa9a95a2c760afe95e94a3df",
-      "size_bytes": 760
+      "sha256": "f34addad9906988ab7b6ed882ef1caece22cd8e78a24993673bf00882d7faf77",
+      "size_bytes": 666
     }
   ],
   "fingerprints": {
-    "config_sha256": "f7a20f57b701c24e"
+    "config_sha256": "2821ddfb24507952"
   },
   "framework": "nirs4all",
   "generated_by": "nirs4all-studio preset import",
   "id": "studio_simple_pls_regression",
   "kind": "recipe",
-  "pipeline_version": "1.0.0",
+  "pipeline_version": "1.1.0",
   "schema_version": 1
 }

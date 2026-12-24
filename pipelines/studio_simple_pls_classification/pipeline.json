@@ -2,13 +2,14 @@
   "pipeline": [
     {
       "_or_": [
-        "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-        "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+        "n4m.roles.SNV",
+        "n4m.roles.MSC",
         {
-          "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+          "class": "n4m.roles.SavitzkyGolay",
           "params": {
             "window_length": 15,
             "polyorder": 2,
+            "mode": "interp",
             "deriv": 1
           }
         }
@@ -22,7 +23,12 @@
       }
     },
     {
-      "model": "nirs4all.operators.models.sklearn.plsda.PLSDA",
+      "model": {
+        "class": "n4m.roles.PLSDA",
+        "params": {
+          "n_components": 5
+        }
+      },
       "name": "PLSDA-Sweep",
       "_range_": [
         2,

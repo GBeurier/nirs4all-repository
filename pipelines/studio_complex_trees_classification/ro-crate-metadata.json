@@ -37,34 +37,34 @@
       ],
       "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
       "name": "Complex Trees (Classification)",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "@id": "card.md",
       "@type": "File",
-      "contentSize": 239,
-      "dagml:sha256": "d5f51974e0d95cee6ffee9800bf34868e3fd1a2fd98844533ed7f27cc2786ca1",
+      "contentSize": 296,
+      "dagml:sha256": "87372b395dfce5436567c37a73a2f823dbcb972e512d66f58287a0234563cc81",
       "encodingFormat": "text/markdown",
       "name": "card.md",
-      "sha256": "d5f51974e0d95cee6ffee9800bf34868e3fd1a2fd98844533ed7f27cc2786ca1"
+      "sha256": "87372b395dfce5436567c37a73a2f823dbcb972e512d66f58287a0234563cc81"
     },
     {
       "@id": "descriptor.yaml",
       "@type": "File",
-      "contentSize": 684,
-      "dagml:sha256": "f7041566890b2a360140b9a58d300b96cc98f362d5c66db8711b7a335c46f812",
+      "contentSize": 776,
+      "dagml:sha256": "9b51731a0a11c92f3693fe4d19860b4ce1d97192400bf49d63e029eaad391147",
       "encodingFormat": "application/yaml",
       "name": "descriptor.yaml",
-      "sha256": "f7041566890b2a360140b9a58d300b96cc98f362d5c66db8711b7a335c46f812"
+      "sha256": "9b51731a0a11c92f3693fe4d19860b4ce1d97192400bf49d63e029eaad391147"
     },
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 5398,
-      "dagml:sha256": "5857fdedf63cfcb06da2acf2d9bb71f00f233e479f34f4cc9559182e4cd66791",
+      "contentSize": 5147,
+      "dagml:sha256": "13683ab8eb7d77a9e4779f3366900514bd5b32506c0b77365825b0ed33e20884",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "5857fdedf63cfcb06da2acf2d9bb71f00f233e479f34f4cc9559182e4cd66791"
+      "sha256": "13683ab8eb7d77a9e4779f3366900514bd5b32506c0b77365825b0ed33e20884"
     }
   ]
 }

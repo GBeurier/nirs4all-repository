@@ -26,13 +26,14 @@
           "pipeline": [
             {
               "_or_": [
-                "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                "n4m.roles.SNV",
+                "n4m.roles.MSC",
                 {
-                  "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                  "class": "n4m.roles.SavitzkyGolay",
                   "params": {
                     "window_length": 15,
                     "polyorder": 2,
+                    "mode": "interp",
                     "deriv": 1
                   }
                 }
@@ -62,13 +63,14 @@
           "pipeline": [
             {
               "_or_": [
-                "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                "n4m.roles.SNV",
+                "n4m.roles.MSC",
                 {
-                  "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                  "class": "n4m.roles.SavitzkyGolay",
                   "params": {
                     "window_length": 15,
                     "polyorder": 2,
+                    "mode": "interp",
                     "deriv": 1
                   }
                 }
@@ -82,7 +84,12 @@
               }
             },
             {
-              "model": "nirs4all.operators.models.sklearn.plsda.PLSDA",
+              "model": {
+                "class": "n4m.roles.PLSDA",
+                "params": {
+                  "n_components": 5
+                }
+              },
               "name": "PLSDA-Sweep",
               "_range_": [
                 2,
@@ -116,28 +123,28 @@
           "pipeline": [
             {
               "_or_": [
-                "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                "n4m.roles.SNV",
+                "n4m.roles.MSC",
                 {
-                  "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                  "class": "n4m.roles.SavitzkyGolay",
                   "params": {
                     "window_length": 15,
                     "polyorder": 2,
+                    "mode": "interp",
                     "deriv": 1
                   }
                 }
               ]
             },
             {
-              "class": "nirs4all.operators.splitters.splitters.SPXYFold",
+              "class": "n4m.roles.SPXYFold",
               "params": {
-                "n_splits": 3,
-                "random_state": 42
+                "n_splits": 3
               }
             },
             {
               "model": {
-                "class": "nirs4all.operators.models.sklearn.aom_pls.AOMPLSRegressor",
+                "class": "n4m.model_selection.aom_search.AOMPLSRegressor",
                 "params": {
                   "max_components": 12,
                   "center_x": true,
@@ -162,13 +169,14 @@
           "pipeline": [
             {
               "_or_": [
-                "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                "n4m.roles.SNV",
+                "n4m.roles.MSC",
                 {
-                  "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                  "class": "n4m.roles.SavitzkyGolay",
                   "params": {
                     "window_length": 15,
                     "polyorder": 2,
+                    "mode": "interp",
                     "deriv": 1
                   }
                 }
@@ -225,13 +233,14 @@
           "pipeline": [
             {
               "_or_": [
-                "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                "n4m.roles.SNV",
+                "n4m.roles.MSC",
                 {
-                  "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                  "class": "n4m.roles.SavitzkyGolay",
                   "params": {
                     "window_length": 15,
                     "polyorder": 2,
+                    "mode": "interp",
                     "deriv": 1
                   }
                 }
@@ -309,13 +318,14 @@
           "pipeline": [
             {
               "_or_": [
-                "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                "n4m.roles.SNV",
+                "n4m.roles.MSC",
                 {
-                  "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                  "class": "n4m.roles.SavitzkyGolay",
                   "params": {
                     "window_length": 15,
                     "polyorder": 2,
+                    "mode": "interp",
                     "deriv": 1
                   }
                 }
@@ -414,80 +424,91 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
@@ -498,22 +519,22 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.AsLS",
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
@@ -600,7 +621,7 @@
             },
             {
               "model": {
-                "class": "nirs4all.operators.models.sklearn.aom_pls.AOMPLSRegressor",
+                "class": "n4m.model_selection.aom_search.AOMPLSRegressor",
                 "params": {
                   "max_components": 12,
                   "center_x": true,
@@ -619,80 +640,91 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
@@ -703,22 +735,22 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.AsLS",
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
@@ -744,7 +776,7 @@
             },
             {
               "model": {
-                "class": "nirs4all.operators.models.sklearn.plsda.PLSDA",
+                "class": "n4m.roles.PLSDA",
                 "params": {
                   "n_components": 12
                 }
@@ -752,7 +784,12 @@
               "name": "PLSDA-12"
             },
             {
-              "model": "nirs4all.operators.models.sklearn.plsda.PLSDA",
+              "model": {
+                "class": "n4m.roles.PLSDA",
+                "params": {
+                  "n_components": 5
+                }
+              },
               "name": "PLSDA-Finetuned",
               "finetune_params": {
                 "n_trials": 25,
@@ -825,80 +862,91 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
@@ -909,22 +957,22 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.AsLS",
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
@@ -1048,80 +1096,91 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
@@ -1132,22 +1191,22 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.AsLS",
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
@@ -1289,80 +1348,91 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
@@ -1373,22 +1443,22 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.AsLS",
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
@@ -1399,10 +1469,9 @@
               "count": 40
             },
             {
-              "class": "nirs4all.operators.splitters.splitters.SPXYFold",
+              "class": "n4m.roles.SPXYFold",
               "params": {
-                "n_splits": 3,
-                "random_state": 42
+                "n_splits": 3
               }
             },
             "sklearn.preprocessing._data.StandardScaler",
@@ -1506,80 +1575,91 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
@@ -1590,22 +1670,22 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.AsLS",
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
@@ -1742,131 +1822,150 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise",
+                      "class": "n4m.roles.WaveletDenoise",
                       "params": {
                         "level": 3
                       }
                     },
-                    "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise"
+                    {
+                      "class": "n4m.roles.WaveletDenoise",
+                      "params": {
+                        "level": 5
+                      }
+                    }
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                    "n4m.roles.AsLS",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                      "class": "n4m.roles.AsLS",
                       "params": {
                         "lam": 100000.0
                       }
                     },
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.feature_selection.FlexiblePCA",
+                      "class": "n4m.roles.FlexiblePCA",
                       "params": {
                         "n_components": 0.25
                       }
@@ -1902,21 +2001,9 @@
             },
             {
               "model": {
-                "class": "nirs4all.operators.models.sklearn.opls.OPLS",
+                "class": "n4m.roles.PLSRegression",
                 "params": {
-                  "n_components": 2,
-                  "pls_components": 15,
-                  "backend": "numpy"
-                }
-              },
-              "name": "OPLS"
-            },
-            {
-              "model": {
-                "class": "nirs4all.operators.models.sklearn.ikpls.IKPLS",
-                "params": {
-                  "n_components": 15,
-                  "backend": "numpy"
+                  "n_components": 15
                 }
               },
               "name": "IKPLS"
@@ -1951,6 +2038,21 @@
                   ]
                 }
               }
+            },
+            {
+              "class": "n4m.roles.OSC",
+              "params": {
+                "n_components": 2
+              }
+            },
+            {
+              "model": {
+                "class": "n4m.roles.PLSRegression",
+                "params": {
+                  "n_components": 15
+                }
+              },
+              "name": "OPLS"
             }
           ]
         },
@@ -1962,131 +2064,150 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise",
+                      "class": "n4m.roles.WaveletDenoise",
                       "params": {
                         "level": 3
                       }
                     },
-                    "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise"
+                    {
+                      "class": "n4m.roles.WaveletDenoise",
+                      "params": {
+                        "level": 5
+                      }
+                    }
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                    "n4m.roles.AsLS",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                      "class": "n4m.roles.AsLS",
                       "params": {
                         "lam": 100000.0
                       }
                     },
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.feature_selection.FlexiblePCA",
+                      "class": "n4m.roles.FlexiblePCA",
                       "params": {
                         "n_components": 0.25
                       }
@@ -2112,22 +2233,12 @@
             },
             {
               "model": {
-                "class": "nirs4all.operators.models.sklearn.plsda.PLSDA",
+                "class": "n4m.roles.PLSDA",
                 "params": {
                   "n_components": 15
                 }
               },
               "name": "PLSDA-15"
-            },
-            {
-              "model": {
-                "class": "nirs4all.operators.models.sklearn.oplsda.OPLSDA",
-                "params": {
-                  "n_components": 1,
-                  "pls_components": 15
-                }
-              },
-              "name": "OPLSDA"
             },
             {
               "model": {
@@ -2159,6 +2270,21 @@
                   ]
                 }
               }
+            },
+            {
+              "class": "n4m.roles.OSC",
+              "params": {
+                "n_components": 1
+              }
+            },
+            {
+              "model": {
+                "class": "n4m.roles.PLSDA",
+                "params": {
+                  "n_components": 15
+                }
+              },
+              "name": "OPLSDA"
             }
           ]
         }
@@ -2167,7 +2293,7 @@
         "regression",
         "classification"
       ],
-      "steps_count": 7,
+      "steps_count": 8,
       "repository_variants": {
         "regression": "studio_ultra_pls_regression",
         "classification": "studio_ultra_pls_classification"
@@ -2188,131 +2314,150 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise",
+                      "class": "n4m.roles.WaveletDenoise",
                       "params": {
                         "level": 3
                       }
                     },
-                    "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise"
+                    {
+                      "class": "n4m.roles.WaveletDenoise",
+                      "params": {
+                        "level": 5
+                      }
+                    }
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                    "n4m.roles.AsLS",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                      "class": "n4m.roles.AsLS",
                       "params": {
                         "lam": 100000.0
                       }
                     },
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.feature_selection.FlexiblePCA",
+                      "class": "n4m.roles.FlexiblePCA",
                       "params": {
                         "n_components": 0.25
                       }
@@ -2323,10 +2468,9 @@
               "count": 80
             },
             {
-              "class": "nirs4all.operators.splitters.splitters.SPXYFold",
+              "class": "n4m.roles.SPXYFold",
               "params": {
-                "n_splits": 3,
-                "random_state": 42
+                "n_splits": 3
               }
             },
             {
@@ -2521,131 +2665,150 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise",
+                      "class": "n4m.roles.WaveletDenoise",
                       "params": {
                         "level": 3
                       }
                     },
-                    "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise"
+                    {
+                      "class": "n4m.roles.WaveletDenoise",
+                      "params": {
+                        "level": 5
+                      }
+                    }
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                    "n4m.roles.AsLS",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                      "class": "n4m.roles.AsLS",
                       "params": {
                         "lam": 100000.0
                       }
                     },
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.feature_selection.FlexiblePCA",
+                      "class": "n4m.roles.FlexiblePCA",
                       "params": {
                         "n_components": 0.25
                       }
@@ -2873,131 +3036,150 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise",
+                      "class": "n4m.roles.WaveletDenoise",
                       "params": {
                         "level": 3
                       }
                     },
-                    "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise"
+                    {
+                      "class": "n4m.roles.WaveletDenoise",
+                      "params": {
+                        "level": 5
+                      }
+                    }
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                    "n4m.roles.AsLS",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                      "class": "n4m.roles.AsLS",
                       "params": {
                         "lam": 100000.0
                       }
                     },
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.feature_selection.FlexiblePCA",
+                      "class": "n4m.roles.FlexiblePCA",
                       "params": {
                         "n_components": 0.25
                       }
@@ -3008,10 +3190,9 @@
               "count": 80
             },
             {
-              "class": "nirs4all.operators.splitters.splitters.SPXYFold",
+              "class": "n4m.roles.SPXYFold",
               "params": {
-                "n_splits": 3,
-                "random_state": 42
+                "n_splits": 3
               }
             },
             "sklearn.preprocessing._data.StandardScaler",
@@ -3192,131 +3373,150 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise",
+                      "class": "n4m.roles.WaveletDenoise",
                       "params": {
                         "level": 3
                       }
                     },
-                    "nirs4all.operators.transforms.wavelet_denoise.WaveletDenoise"
+                    {
+                      "class": "n4m.roles.WaveletDenoise",
+                      "params": {
+                        "level": 5
+                      }
+                    }
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                    "n4m.roles.AsLS",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ASLSBaseline",
+                      "class": "n4m.roles.AsLS",
                       "params": {
                         "lam": 100000.0
                       }
                     },
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.feature_selection.FlexiblePCA",
+                      "class": "n4m.roles.FlexiblePCA",
                       "params": {
                         "n_components": 0.25
                       }
@@ -3530,80 +3730,91 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
@@ -3614,22 +3825,22 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.AsLS",
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
@@ -3640,10 +3851,9 @@
               "count": 90
             },
             {
-              "class": "nirs4all.operators.splitters.splitters.SPXYFold",
+              "class": "n4m.roles.SPXYFold",
               "params": {
-                "n_splits": 3,
-                "random_state": 42
+                "n_splits": 3
               }
             },
             {
@@ -3746,7 +3956,7 @@
             },
             {
               "model": {
-                "class": "nirs4all.operators.models.sklearn.aom_pls.AOMPLSRegressor",
+                "class": "n4m.model_selection.aom_search.AOMPLSRegressor",
                 "params": {
                   "center_x": true,
                   "scale_x": false
@@ -3784,80 +3994,91 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-                    "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+                    "n4m.roles.SNV",
+                    "n4m.roles.MSC",
                     {
-                      "class": "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection",
+                      "class": "n4m.roles.EMSC",
                       "params": {
                         "degree": 1
                       }
                     },
-                    "nirs4all.operators.transforms.nirs.ExtendedMultiplicativeScatterCorrection"
+                    "n4m.roles.EMSC"
                   ]
                 },
                 {
                   "_or_": [
                     null,
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
+                        "window_length": 11,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
                         "polyorder": 2,
+                        "mode": "interp",
                         "deriv": 1
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 15,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 21,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+                      "class": "n4m.roles.SavitzkyGolay",
                       "params": {
                         "window_length": 31,
+                        "polyorder": 3,
+                        "mode": "interp",
                         "deriv": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.signal.Gaussian",
+                      "class": "n4m.roles.Gaussian",
                       "params": {
                         "order": 0,
                         "sigma": 2
@@ -3868,22 +4089,22 @@
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.nirs.ASLSBaseline",
-                    "nirs4all.operators.transforms.signal.Detrend"
+                    "n4m.roles.AsLS",
+                    "n4m.roles.Detrend"
                   ]
                 },
                 {
                   "_or_": [
                     null,
-                    "nirs4all.operators.transforms.orthogonalization.OSC",
+                    "n4m.roles.OSC",
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 2
                       }
                     },
                     {
-                      "class": "nirs4all.operators.transforms.orthogonalization.OSC",
+                      "class": "n4m.roles.OSC",
                       "params": {
                         "n_components": 3
                       }
@@ -3908,7 +4129,12 @@
               }
             },
             {
-              "model": "nirs4all.operators.models.sklearn.plsda.PLSDA",
+              "model": {
+                "class": "n4m.roles.PLSDA",
+                "params": {
+                  "n_components": 5
+                }
+              },
               "name": "PLSDA-Finetuned",
               "finetune_params": {
                 "n_trials": 35,

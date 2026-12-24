@@ -2,28 +2,28 @@
   "pipeline": [
     {
       "_or_": [
-        "nirs4all.operators.transforms.scalers.StandardNormalVariate",
-        "nirs4all.operators.transforms.nirs.MultiplicativeScatterCorrection",
+        "n4m.roles.SNV",
+        "n4m.roles.MSC",
         {
-          "class": "nirs4all.operators.transforms.nirs.SavitzkyGolay",
+          "class": "n4m.roles.SavitzkyGolay",
           "params": {
             "window_length": 15,
             "polyorder": 2,
+            "mode": "interp",
             "deriv": 1
           }
         }
       ]
     },
     {
-      "class": "nirs4all.operators.splitters.splitters.SPXYFold",
+      "class": "n4m.roles.SPXYFold",
       "params": {
-        "n_splits": 3,
-        "random_state": 42
+        "n_splits": 3
       }
     },
     {
       "model": {
-        "class": "nirs4all.operators.models.sklearn.aom_pls.AOMPLSRegressor",
+        "class": "n4m.model_selection.aom_search.AOMPLSRegressor",
         "params": {
           "max_components": 12,
           "center_x": true,

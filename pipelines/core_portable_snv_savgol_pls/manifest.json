@@ -4,7 +4,7 @@
   "execution_requirements": {
     "framework": "nirs4all",
     "python_module_roots": [
-      "nirs4all",
+      "n4m",
       "sklearn"
     ],
     "recipe_format": "nirs4all/pipeline-config",
@@ -20,27 +20,27 @@
   "files": [
     {
       "relpath": "card.md",
-      "sha256": "c37c8097123c60eb9b6c8bc0e9a08b528959b82da6de3205a527a2a9547b37d0",
-      "size_bytes": 549
+      "sha256": "d003455cd4d39ddf2290964b4e91bbb3c64d7c159fc3edeb06eb2211d0577226",
+      "size_bytes": 605
     },
     {
       "relpath": "descriptor.yaml",
-      "sha256": "05b6d57ddaed65d43517af2b2f579c45fe6aa5cdc075a3054b8233fdba76cf85",
-      "size_bytes": 1199
+      "sha256": "d418e269294531f3de462b917c6a5649ef0c8bada43ecb194251422dc4e4d623",
+      "size_bytes": 1291
     },
     {
       "relpath": "pipeline.json",
-      "sha256": "7af7647283326ba237a2893c2862e4803c30c730b533041b3dcf0caaa6aafe9b",
-      "size_bytes": 776
+      "sha256": "e2f9875050c03862274197eaa4335891b12afc0e10e8323f96b66f7a2a1ec2d2",
+      "size_bytes": 717
     }
   ],
   "fingerprints": {
-    "config_sha256": "26475e07a4262821"
+    "config_sha256": "faf9236f8d232dae"
   },
   "framework": "nirs4all",
   "generated_by": "nirs4all-core portable parity fixtures",
   "id": "core_portable_snv_savgol_pls",
   "kind": "recipe",
-  "pipeline_version": "1.0.0",
+  "pipeline_version": "1.1.0",
   "schema_version": 1
 }

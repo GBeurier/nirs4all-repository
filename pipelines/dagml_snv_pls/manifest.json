@@ -4,7 +4,7 @@
   "execution_requirements": {
     "framework": "dag-ml",
     "python_module_roots": [
-      "nirs4all",
+      "n4m",
       "sklearn"
     ],
     "recipe_format": "dag-ml/pipeline-dsl",
@@ -20,18 +20,18 @@
   "files": [
     {
       "relpath": "card.md",
-      "sha256": "28e7841932a65786dd9bfa6582e10b905b053283feb26db21bc507e485f4067c",
-      "size_bytes": 823
+      "sha256": "b708ffd03c6b2b959ac2b7710723d0bde34e5a60d38b2f605d9a84ee8e13b4ff",
+      "size_bytes": 905
     },
     {
       "relpath": "descriptor.yaml",
-      "sha256": "ed73b709774990dd65abc5360da076dd39f51c4f75d34afb7879cb68b15e7d5f",
-      "size_bytes": 1170
+      "sha256": "d1e8f6258df5dbdb690370c9232f9fae42696d7c2ea11e648bf93f459875a113",
+      "size_bytes": 1262
     },
     {
       "relpath": "pipeline.json",
-      "sha256": "7bc7cfb1f846b1068975d5f6658a9e46b981f41cce6e6504a65e601cf3d53ac5",
-      "size_bytes": 555
+      "sha256": "d6e3f82d4654c106bea8a89990b3dbae1661c48f0f7ba535f67f89121c953e8b",
+      "size_bytes": 515
     }
   ],
   "fingerprints": {},
@@ -39,6 +39,6 @@
   "generated_by": "dag-ml (nirs4all-compatible DSL)",
   "id": "dagml_snv_pls",
   "kind": "recipe",
-  "pipeline_version": "1.0.0",
+  "pipeline_version": "1.1.0",
   "schema_version": 1
 }
