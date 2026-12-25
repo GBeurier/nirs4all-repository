@@ -7,7 +7,9 @@ import hashlib
 import importlib
 import importlib.util
 import json
+import sys
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 import yaml
@@ -239,6 +241,23 @@ def test_complete_n4m_class_paths_are_admitted(reference):
     recipe = {"pipeline": [{"class": reference}]}
     assert scan_config(recipe, FMT).ok
     assert execution_requirements(recipe, Framework.nirs4all, FMT)["python_module_roots"] == ["n4m"]
+
+
+@pytest.mark.parametrize("command", [["publish"], ["validate", "--strict"]])
+@pytest.mark.parametrize(("reference", "code", "message"), [
+    ("n4m.roles.SNV", 0, ""),
+    ("n4m.roles.StandardNormalVariate", 1, "n4m.roles.StandardNormalVariate does not exist in the installed nirs4all-methods 1.11.0"),
+    ("n4m.model_selection.SPXYFold", 0, "were not checked, because n4m cannot be imported"),
+])
+def test_a_class_that_n4m_does_not_have_is_refused(make_catalog, monkeypatch, command, reference, code, message):
+    package, roles = ModuleType("n4m"), ModuleType("n4m.roles")
+    package.__version__, roles.SNV = "1.11.0", object
+    for name, module in (("n4m", package), ("n4m.roles", roles), ("n4m.model_selection", None), ("nirs4all", None)):
+        monkeypatch.setitem(sys.modules, name, module)
+    governance = {"status": "draft", "visibility": "public", "trust": "experimental"}
+    root = make_catalog(recipe={"pipeline": [{"class": reference}]}, descriptor_overrides={"governance": governance})
+    result = CliRunner().invoke(app, [*command, "demo_pipe", "--root", str(root)])
+    assert (result.exit_code, message in result.output) == (code, True)
 
 
 @pytest.mark.parametrize("reference", ["n4m.roles", "n4m.roles._private", "n4m._impl.native_sweeps.AOMPLSRegressor", "n4m.roles.SNV.fit"])

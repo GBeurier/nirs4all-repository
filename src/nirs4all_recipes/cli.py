@@ -124,6 +124,8 @@ def validate(
             typer.secho(f"FAIL {report.pipeline_id}", fg="red")
             for message in (*report.errors, *report.security_findings):
                 typer.secho(f"       {message}", fg="red", err=True)
+        for message in report.warnings:
+            typer.secho(f"       {message}", fg="yellow", err=True)
     if failed:
         typer.secho(f"{failed} pipeline(s) failed validation", fg="red", err=True)
         raise typer.Exit(1)
@@ -203,7 +205,9 @@ def publish(
     from .validate import validate_pipeline
 
     base = _resolved_root(root)
-    report = validate_pipeline(base, name)
+    report = validate_pipeline(base, name, strict=True)
+    for warning in report.warnings:
+        typer.secho(f"{name}: {warning}", fg="yellow", err=True)
     blockers = [*report.errors, *report.security_findings, *report.publication_blockers]
     if not blockers:
         typer.secho(f"{name}: ready to publish", fg="green")

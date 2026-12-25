@@ -10,10 +10,11 @@ lazily.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from importlib import import_module
 from pathlib import Path
 
 from .manifest import verify_bundle
-from .recipes import RecipeError, load_recipe_file, validate_recipe_structure
+from .recipes import RecipeError, is_n4m_class, load_recipe_file, recipe_class_refs, validate_recipe_structure
 from .schema import PipelineDescriptor, RecipeFormat
 from .security import scan_pipeline_bundle
 from .store import (
@@ -102,10 +103,23 @@ def validate_pipeline(
             report.errors.append(error.code)
 
     if strict and report.ok:
+        _check_n4m_classes(recipe, descriptor, report)
         report.warnings.extend(_strict_check(recipe, descriptor))
 
     report.publication_blockers = descriptor.publication_blockers()
     return report
+
+
+def _check_n4m_classes(recipe: object, descriptor: PipelineDescriptor, report: ValidationReport) -> None:
+    """Look up the classes of n4m that the recipe names. The static scan reads only the form of their path."""
+    names = sorted({name for name in recipe_class_refs(recipe, descriptor.recipe.format) if is_n4m_class(name)})
+    try:
+        missing = [name for name in names if not hasattr(import_module(name.rpartition(".")[0]), name.rpartition(".")[2])]
+    except Exception as exc:
+        report.warnings.append(f"the classes of n4m were not checked, because n4m cannot be imported: {exc}")
+        return
+    for name in missing:
+        report.errors.append(f"{name} does not exist in the installed nirs4all-methods {import_module('n4m').__version__}")
 
 
 def _strict_check(recipe: object, descriptor: PipelineDescriptor) -> list[str]:

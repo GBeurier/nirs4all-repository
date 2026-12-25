@@ -288,8 +288,9 @@ a repository mapping; an unmapped variant is refused even if rendered-card check
 have been refreshed. Duplicate YAML source keys are refused before any import writes
 or source-git query.
 
-Apart from mandatory GraphSpec admission, strict framework checks are opt-in
-and report warnings. Structural acceptance is
+Apart from mandatory GraphSpec admission, strict framework checks run only with
+`validate --strict` and `publish`. A class of n4m that the installed nirs4all-methods
+does not have is an error; the other findings are warnings. Structural acceptance is
 not proof that a runtime will execute the recipe. Security scanning is deliberately
 separate from contextual dependency observations. It examines import-shaped strings
 and native `n4m:`/`n4m.` references throughout **all step subtrees**, including nested
@@ -466,12 +467,12 @@ in Section 9 directly.
 | `show <id>` / `card <id>` | print descriptor + evaluation | no |
 | `get <id> [--with-artifacts]` | fetch to cache, print path | network |
 | `add <id> --recipe FILE --framework F [...]` | scaffold `pipelines/<id>/` from a recipe | no |
-| `validate [<id> | --all] [--strict]` | schema + structure + checksums + security scan; `--strict` adds opt-in nirs4all parsing warnings | `--strict` only |
+| `validate [<id> | --all] [--strict]` | schema + structure + checksums + security scan; `--strict` also looks up the classes of n4m and reads the recipe with nirs4all | `--strict` only |
 | `scan <id>` | security scan only (class allow-list + pickle opcodes) | no |
 | `build` | regenerate `manifest.json` + `ro-crate-metadata.json` + `catalog/index.json` | no |
 | `site [--out site]` | render the static catalogue site | no |
 | `evaluate <id>` | run against the reference dataset; compare to expected metrics; write status | nirs4all + data |
-| `publish <id>` | check `publication_blockers()`; report readiness | no |
+| `publish <id>` | `validate --strict`, then `publication_blockers()`; report readiness | as `--strict` |
 
 The CLI subcommands *are* the build/maintenance interface (there is no Makefile), as in
 `nirs4all-datasets`.
