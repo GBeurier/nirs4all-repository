@@ -213,6 +213,16 @@ def _synthetic_source(tmp_path, recipe):
     return source_root, source
 
 
+def test_no_classification_recipe_gives_osc_the_class_numbers():
+    choice = {"_or_": [None, "n4m.roles.OSC", {"class": "n4m.roles.OSC", "params": {"n_components": 2}}]}
+    steps = [{"_cartesian_": [{"_or_": [None, "n4m.roles.SNV"]}, choice]}, {"model": "n4m.roles.PLSDA"}]
+    assert _sync_module().without_osc(steps) == [{"_cartesian_": [{"_or_": [None, "n4m.roles.SNV"]}]}, {"model": "n4m.roles.PLSDA"}]
+    stored = {path.parent.name: path.read_text() for path in (ROOT / "pipelines").glob("*/pipeline.json")}
+    with_osc = {name for name, text in stored.items() if "OSC" in text}
+    # The seven regression recipes keep it: there the target is a quantity.
+    assert len(with_osc) == 7 and all(name.endswith("_regression") for name in with_osc)
+
+
 def test_synthetic_sync_and_whole_variant_parity(tmp_path, monkeypatch, full_recipe):
     source_root, source = _synthetic_source(tmp_path, full_recipe)
     module = _sync_module()

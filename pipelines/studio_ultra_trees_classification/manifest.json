@@ -32,12 +32,12 @@
     },
     {
       "relpath": "pipeline.json",
-      "sha256": "32f497896c83c19390dcefdfd8e4e2208ce1f43cd2d49b8172df47b094888f28",
-      "size_bytes": 7644
+      "sha256": "8b18ee5f626b0ade3089de472f1f56ba140f6b22c4c879ba2248263941e20d16",
+      "size_bytes": 7325
     }
   ],
   "fingerprints": {
-    "config_sha256": "a2ee0d56d71c170b"
+    "config_sha256": "8b0528c6ca533ba6"
   },
   "framework": "nirs4all",
   "generated_by": "nirs4all-studio preset import",

@@ -134,19 +134,6 @@
         {
           "_or_": [
             null,
-            "n4m.roles.OSC",
-            {
-              "class": "n4m.roles.OSC",
-              "params": {
-                "n_components": 2
-              }
-            },
-            {
-              "class": "n4m.roles.OSC",
-              "params": {
-                "n_components": 3
-              }
-            },
             {
               "class": "n4m.roles.FlexiblePCA",
               "params": {

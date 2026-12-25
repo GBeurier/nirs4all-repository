@@ -88,6 +88,18 @@ def _with_n4m_classes(node: object) -> object:
     return {"class": name, **({"params": params} if params else {})}
 
 
+def without_osc(node: object) -> object:
+    """Leave OSC out of a classification recipe: it reads the class numbers 0, 1, 2 as a quantity.
+
+    The scores then depend on the names of the classes. A choice that only offered OSC goes too.
+    """
+    if isinstance(node, list):
+        kept = [without_osc(item) for item in node
+                if (item.get("class") if isinstance(item, dict) else item) != "n4m.roles.OSC"]
+        return [item for item in kept if item != {"_or_": [None]}]
+    return {key: without_osc(value) for key, value in node.items()} if isinstance(node, dict) else node
+
+
 def rewrite_for_n4m(recipe: dict) -> dict:
     """Write a Studio recipe with the n4m classes that nirs4all 1.11 runs."""
     root = "pipeline" if "pipeline" in recipe else "steps"
@@ -119,6 +131,8 @@ def sync(studio: Path, root: Path) -> None:
         # every variant before writing any bundle or changing the snapshot.
         validate_json_value(data)
         data["variants"] = {task: rewrite_for_n4m(variant) for task, variant in data["variants"].items()}
+        if "classification" in data["variants"]:
+            data["variants"]["classification"] = without_osc(data["variants"]["classification"])
         for variant in data["variants"].values():
             recipe = {key: value for key, value in variant.items() if key != "format"}
             validate_recipe_structure(recipe, RecipeFormat.nirs4all_pipeline_config)

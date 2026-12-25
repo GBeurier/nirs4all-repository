@@ -55,6 +55,11 @@ identity of a record contains the schema ID, so an old record reads as `corrupt_
   is 1.1.0.
 - `studio_ultra_pls_classification` takes `n4m.roles.OPLSDA`, with one column for each class.
   The old class filtered the spectra with the class numbers 0, 1, 2 as if they were a quantity.
+- **Seven classification recipes give other scores**: `studio_complex_pls`, `complex_trees`,
+  `nonlinear_exploration`, `deep_nonlinear_exploration`, `ultra_pls`, `ultra_trees` and
+  `ultra_slow`. They no longer offer `n4m.roles.OSC` before the model. It read the class
+  numbers 0, 1, 2 as a quantity, so the same classes under other names gave another
+  accuracy. The regression recipes keep it.
 - Two operators give other values. `EMSC` divided by a mean of zero, and its spectra reached
   1e21: they are now usable. `WaveletDenoise` stops at the largest level that PyWavelets advises,
   which changes spectra below 224 wavelengths by about 0.1 %.

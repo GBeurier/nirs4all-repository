@@ -736,24 +736,6 @@
                     "n4m.roles.AsLS",
                     "n4m.roles.Detrend"
                   ]
-                },
-                {
-                  "_or_": [
-                    null,
-                    "n4m.roles.OSC",
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 2
-                      }
-                    },
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 3
-                      }
-                    }
-                  ]
                 }
               ],
               "count": 150
@@ -1191,24 +1173,6 @@
                     null,
                     "n4m.roles.AsLS",
                     "n4m.roles.Detrend"
-                  ]
-                },
-                {
-                  "_or_": [
-                    null,
-                    "n4m.roles.OSC",
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 2
-                      }
-                    },
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 3
-                      }
-                    }
                   ]
                 }
               ],
@@ -1665,24 +1629,6 @@
                     null,
                     "n4m.roles.AsLS",
                     "n4m.roles.Detrend"
-                  ]
-                },
-                {
-                  "_or_": [
-                    null,
-                    "n4m.roles.OSC",
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 2
-                      }
-                    },
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 3
-                      }
-                    }
                   ]
                 }
               ],
@@ -2181,19 +2127,6 @@
                 {
                   "_or_": [
                     null,
-                    "n4m.roles.OSC",
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 2
-                      }
-                    },
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 3
-                      }
-                    },
                     {
                       "class": "n4m.roles.FlexiblePCA",
                       "params": {
@@ -2777,19 +2710,6 @@
                 {
                   "_or_": [
                     null,
-                    "n4m.roles.OSC",
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 2
-                      }
-                    },
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 3
-                      }
-                    },
                     {
                       "class": "n4m.roles.FlexiblePCA",
                       "params": {
@@ -3480,19 +3400,6 @@
                 {
                   "_or_": [
                     null,
-                    "n4m.roles.OSC",
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 2
-                      }
-                    },
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 3
-                      }
-                    },
                     {
                       "class": "n4m.roles.FlexiblePCA",
                       "params": {
@@ -4063,24 +3970,6 @@
                     null,
                     "n4m.roles.AsLS",
                     "n4m.roles.Detrend"
-                  ]
-                },
-                {
-                  "_or_": [
-                    null,
-                    "n4m.roles.OSC",
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 2
-                      }
-                    },
-                    {
-                      "class": "n4m.roles.OSC",
-                      "params": {
-                        "n_components": 3
-                      }
-                    }
                   ]
                 }
               ],
