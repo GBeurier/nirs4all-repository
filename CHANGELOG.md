@@ -78,6 +78,11 @@ identity of a record contains the schema ID, so an old record reads as `corrupt_
 - The security scan admits the complete path of a public class in `n4m.roles`,
   `n4m.model_selection` and `n4m.model_selection.aom_search`. It still refuses `n4m:pls`
   and `n4m.SNV`.
+- `validate --strict` and `publish` refuse a class of `n4m` that the installed
+  nirs4all-methods does not have, such as `n4m.roles.StandardNormalVariate` for
+  `n4m.roles.SNV`. Without nirs4all-methods, a line says that the classes were not checked.
+- `publish` also reads the recipe with nirs4all, as `validate --strict`, and both commands
+  print the warnings of this check. They were not shown.
 - `ProjectClient` takes an explicit token first, then a token file, then
   `NIRS4ALL_PROJECT_TOKEN`. The environment variable came first before.
 - A token file must belong to the current user and have no other hard link.
