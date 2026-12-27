@@ -63,7 +63,7 @@ class Pipeline:
             raise BridgeError(f"pipeline {self.id!r} targets {self.descriptor.framework.value}, not nirs4all")
         recipe = self.recipe()
         if isinstance(recipe, dict):
-            unknown = set(recipe) - {"pipeline", "steps", "random_state", "name", "description"}
+            unknown = set(recipe) - {"pipeline", "steps", "random_state", "root_seed", "name", "description"}
             if unknown:
                 raise BridgeError(f"refusing nirs4all export: root fields would be lost: {sorted(unknown)}; use recipe() for exact content")
         return recipe

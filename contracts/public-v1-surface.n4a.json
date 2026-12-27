@@ -43,7 +43,7 @@
   ],
   "nirs4all_integration": {
     "extra_requirement": "nirs4all>=1.11,<1.12",
-    "validation_export": "nirs4all.PipelineConfigs",
+    "validation_export": "nirs4all_core.run_command",
     "recipe_ids": [
       "core_portable_snv_savgol_pls",
       "detrend_ridge",
@@ -56,6 +56,6 @@
     "exact_public_exports",
     "exact_callable_signatures",
     "provider_entry_points_resolve_bundled_recipes",
-    "all_nirs4all_recipes_load_through_public_pipelineconfigs"
+    "core_reads_all_nirs4all_recipes"
   ]
 }

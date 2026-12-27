@@ -9,13 +9,18 @@ lazily.
 
 from __future__ import annotations
 
+import json
+import tempfile
+from contextlib import redirect_stderr
 from dataclasses import dataclass, field
 from importlib import import_module
+from io import StringIO
 from pathlib import Path
+from typing import Any
 
 from .manifest import verify_bundle
-from .recipes import RecipeError, is_n4m_class, load_recipe_file, recipe_class_refs, validate_recipe_structure
-from .schema import PipelineDescriptor, RecipeFormat
+from .recipes import RecipeError, is_n4m_class, is_n4m_method, load_recipe_file, recipe_class_refs, validate_recipe_structure
+from .schema import Framework, PipelineDescriptor, RecipeFormat
 from .security import scan_pipeline_bundle
 from .store import (
     DESCRIPTOR_FILENAME,
@@ -103,43 +108,72 @@ def validate_pipeline(
             report.errors.append(error.code)
 
     if strict and report.ok:
-        _check_n4m_classes(recipe, descriptor, report)
-        report.warnings.extend(_strict_check(recipe, descriptor))
+        _check_n4m_names(recipe, descriptor, report)
+        report.warnings.extend(_strict_check(recipe_path, descriptor))
 
     report.publication_blockers = descriptor.publication_blockers()
     return report
 
 
-def _check_n4m_classes(recipe: object, descriptor: PipelineDescriptor, report: ValidationReport) -> None:
-    """Look up the classes of n4m that the recipe names. The static scan reads only the form of their path."""
-    names = sorted({name for name in recipe_class_refs(recipe, descriptor.recipe.format) if is_n4m_class(name)})
+def _has(reference: str) -> bool:
+    """Tell whether the installed n4m has this class, or this ID of a native method."""
+    if is_n4m_class(reference):
+        module, _, name = reference.rpartition(".")
+        return hasattr(import_module(module), name)
     try:
-        missing = [name for name in names if not hasattr(import_module(name.rpartition(".")[0]), name.rpartition(".")[2])]
+        import_module("n4m.roles").method_class(reference.removeprefix("n4m:"))
+    except ValueError:
+        return False
+    return True
+
+
+def _check_n4m_names(recipe: object, descriptor: PipelineDescriptor, report: ValidationReport) -> None:
+    """Look up the classes and the methods of n4m that the recipe names. The static scan reads only their form."""
+    names = sorted({name for name in recipe_class_refs(recipe, descriptor.recipe.format) if is_n4m_class(name) or is_n4m_method(name)})
+    try:
+        missing = [name for name in names if not _has(name)]
     except Exception as exc:
-        report.warnings.append(f"the classes of n4m were not checked, because n4m cannot be imported: {exc}")
+        report.warnings.append(f"the names of n4m were not checked, because n4m cannot be imported: {exc}")
         return
     for name in missing:
         report.errors.append(f"{name} does not exist in the installed nirs4all-methods {import_module('n4m').__version__}")
 
 
-def _strict_check(recipe: object, descriptor: PipelineDescriptor) -> list[str]:
-    """Opt-in framework-level recipe validation; returns warnings (never hard errors)."""
-    from .schema import Framework
+def read_with_core(recipe_path: Path) -> dict[str, Any]:
+    """Read a nirs4all recipe with the installed Core: the keywords of DAG-ML and the number of variants.
 
-    warnings: list[str] = []
-    if descriptor.framework is Framework.nirs4all:
-        try:
-            # PipelineConfigs is part of the public nirs4all surface. Do not couple
-            # Recipes to its module layout.
-            from nirs4all import PipelineConfigs
-        except Exception:
-            warnings.append("strict nirs4all check skipped: nirs4all not installed")
-            return warnings
-        try:
-            PipelineConfigs(recipe)
-        except Exception as exc:  # pragma: no cover - depends on optional dep
-            warnings.append(f"nirs4all rejected the recipe: {exc}")
-    return warnings
+    Nothing is fitted and no class is imported.
+
+    Args:
+        recipe_path: the JSON file of the recipe.
+
+    Returns:
+        The ``steps``, the ``variants`` and the ``warnings`` of the command ``recipe-check``.
+
+    Raises:
+        ImportError: when Core is not installed.
+        RecipeError: when Core refuses the recipe.
+    """
+    from nirs4all_core import run_command
+
+    with tempfile.TemporaryDirectory() as folder, redirect_stderr(StringIO()) as said:
+        answer = Path(folder) / "answer.json"
+        if run_command(["recipe-check", "--input", str(recipe_path), "--output", str(answer)]):
+            raise RecipeError(said.getvalue().strip())
+        read: dict[str, Any] = json.loads(answer.read_text(encoding="utf-8"))
+    return read
+
+
+def _strict_check(recipe_path: Path, descriptor: PipelineDescriptor) -> list[str]:
+    """Opt-in framework-level recipe validation; returns warnings (never hard errors)."""
+    if descriptor.framework is not Framework.nirs4all:
+        return []
+    try:
+        return list(read_with_core(recipe_path)["warnings"])
+    except ImportError as exc:
+        return [f"strict nirs4all check skipped: {exc}"]
+    except RecipeError as exc:
+        return [f"nirs4all rejected the recipe: {exc}"]
 
 
 def validate_all(root: Path, *, strict: bool = False, extra_allowlist: tuple[str, ...] = ()) -> list[ValidationReport]:

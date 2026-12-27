@@ -194,8 +194,8 @@ def test_strict_rejection_prevents_marker_import_and_clean_input_calls_checker(m
     validation = importlib.import_module("nirs4all_recipes.validate")
     calls = []
 
-    def marker_strict_check(recipe, descriptor):
-        calls.append(recipe)
+    def marker_strict_check(recipe_path, descriptor):
+        calls.append(recipe_path)
         importlib.import_module(module_name)  # Benign module marker only; no callable is invoked.
         return ["safe stand-in strict check completed"]
 
@@ -216,7 +216,7 @@ def test_strict_rejection_prevents_marker_import_and_clean_input_calls_checker(m
     try:
         clean = validation.validate_pipeline(root, "demo_pipe", strict=True)
         assert clean.ok
-        assert calls == [safe]
+        assert calls == [root / "pipelines/demo_pipe/pipeline.json"]
         assert clean.warnings == ["safe stand-in strict check completed"]
         assert marker.read_text() == "imported"
         assert not called.exists()

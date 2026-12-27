@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the Recipes V1 surface and load every recipe with the installed nirs4all."""
+"""Validate the Recipes V1 surface and read every recipe with the Core of the installed nirs4all."""
 
 from __future__ import annotations
 
@@ -79,17 +79,20 @@ def validate_recipes_surface(contract: dict[str, Any]) -> dict[str, Any]:
 
 
 def load_recipes(contract: dict[str, Any]) -> dict[str, Any]:
-    """Load every nirs4all recipe through the public ``PipelineConfigs`` of the installed nirs4all."""
+    """Read every nirs4all recipe with the Core of the installed nirs4all."""
     import nirs4all
 
     requirement = Requirement(contract["nirs4all_integration"]["extra_requirement"])
     _require(requirement.specifier.contains(nirs4all.__version__), f"nirs4all {nirs4all.__version__} is outside {requirement.specifier}")
-    _require(hasattr(nirs4all, "PipelineConfigs"), "public PipelineConfigs export is missing")
 
     package = _load_recipes_package()
+    from nirs4all_recipes.validate import read_with_core
+
     loaded: list[str] = []
     for entry in package.list(root=ROOT, framework="nirs4all"):
-        nirs4all.PipelineConfigs(package.get_pipeline(entry["id"], root=ROOT).to_nirs4all())
+        read = read_with_core(package.get_bundle(entry["id"], root=ROOT) / "pipeline.json")
+        refused = [text for text in read["warnings"] if text.startswith("DAG-ML does not read")]
+        _require(not refused, f"{entry['id']}: {refused}")
         loaded.append(entry["id"])
     return {"version": nirs4all.__version__, "recipes_loaded": loaded}
 

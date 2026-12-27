@@ -6,12 +6,11 @@ from __future__ import annotations
 import sys
 import tomllib
 from pathlib import Path
-from types import ModuleType
 
+import pytest
 from packaging.requirements import Requirement
 
-from nirs4all_recipes.schema import PipelineDescriptor
-from nirs4all_recipes.validate import _strict_check
+from nirs4all_recipes.validate import validate_pipeline
 
 
 def _nirs4all_requirement() -> Requirement:
@@ -30,33 +29,27 @@ def test_nirs4all_extra_accepts_the_series_1_11() -> None:
         assert not requirement.specifier.contains(version), version
 
 
-def test_strict_validation_uses_public_nirs4all_export(monkeypatch) -> None:
-    calls: list[object] = []
-    fake_nirs4all = ModuleType("nirs4all")
+def _strict_warnings(make_catalog, recipe) -> list[str]:
+    root = make_catalog(recipe=recipe)
+    report = validate_pipeline(root, "demo_pipe", strict=True)
+    assert report.errors == [] and report.security_findings == []
+    return report.warnings
 
-    class PipelineConfigs:
-        def __init__(self, recipe: object) -> None:
-            calls.append(recipe)
 
-    fake_nirs4all.PipelineConfigs = PipelineConfigs  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, "nirs4all", fake_nirs4all)
+def test_strict_validation_reads_the_recipe_with_the_keywords_of_dag_ml(make_catalog) -> None:
+    pytest.importorskip("nirs4all_core", reason="needs Core")
+    good = {"split": "kfold", "params": {"n_splits": 3}}
+    model = {"model": {"class": "sklearn.linear_model.Ridge"}}
+    assert _strict_warnings(make_catalog, [good, model]) == []
 
-    recipe = [{"y_processing": "SNV"}]
-    descriptor = PipelineDescriptor.model_validate(
-        {
-            "schema_version": 1,
-            "id": "nirs4all_compat",
-            "name": "nirs4all compatibility",
-            "summary": "Strict validation fixture.",
-            "framework": "nirs4all",
-            "kind": "recipe",
-            "task": "regression",
-            "version": "1.0.0",
-            "license": "CeCILL-2.1 OR AGPL-3.0-or-later",
-            "created_at": "2026-09-03",
-            "authors": [{"name": "Test Author"}],
-            "recipe": {"format": "nirs4all/pipeline-config", "path": "pipeline.json"},
-        }
-    )
-    assert _strict_check(recipe, descriptor) == []
-    assert calls == [recipe]
+
+def test_strict_validation_names_an_unknown_keyword(make_catalog) -> None:
+    pytest.importorskip("nirs4all_core", reason="needs Core")
+    (warning,) = _strict_warnings(make_catalog, [{"modl": {"class": "sklearn.linear_model.Ridge"}}])
+    assert "unknown step keyword `modl`" in warning
+
+
+def test_strict_validation_says_when_core_is_absent(make_catalog, monkeypatch) -> None:
+    monkeypatch.setitem(sys.modules, "nirs4all_core", None)
+    (warning,) = _strict_warnings(make_catalog, [{"model": {"class": "sklearn.linear_model.Ridge"}}])
+    assert warning.startswith("strict nirs4all check skipped:")
