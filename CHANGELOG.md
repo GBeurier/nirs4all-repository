@@ -44,6 +44,8 @@ identity of a record contains the schema ID, so an old record reads as `corrupt_
 - `get` and `fetch` accept `server_url` with a token, and `upload` sends a bundle, for
   private project recipes on a loopback or verified HTTPS service. `ProjectClient` gains
   `principal`, `resolve` and `get`, with pinned identities and a private cache.
+- `tests/test_recipes_run.py` runs every nirs4all recipe with nirs4all 1.11 on a small dataset, each choice
+  of the sweeps, and the portable recipe in Core without Python.
 - `get_public` and `fetch_public` acquire an experimental recipe that a project published
   on a nirs4all-server host, without credentials.
 
@@ -73,11 +75,20 @@ identity of a record contains the schema ID, so an old record reads as `corrupt_
   had an effect.
 - The `nirs4all` extra asks for nirs4all `>=1.11,<1.12`. The support of the versions 0.10 to
   1.0.0rc2 ends, with the pinned source trees in `contracts/public-v1-surface.n4a.json`.
-  `scripts/check_public_v1_surface.py` loads every nirs4all recipe with the installed nirs4all.
+  `scripts/check_public_v1_surface.py` reads every nirs4all recipe with the Core of the installed nirs4all.
 - The `datasets` extra asks for Datasets `>=0.5,<0.6`, whose extras fit nirs4all 1.11.
 - The security scan admits the complete path of a public class in `n4m.roles`,
-  `n4m.model_selection` and `n4m.model_selection.aom_search`. It still refuses `n4m:pls`
-  and `n4m.SNV`.
+  `n4m.model_selection` and `n4m.model_selection.aom_search`, and the complete ID of a native method,
+  as `n4m:preprocessing.scatter.snv`. It still refuses `n4m:pls` and `n4m.SNV`.
+- `core_portable_snv_savgol_pls` names native methods only, with `root_seed`: Core runs the same file in
+  every language. Its PLS was a class of scikit-learn, which needs Python. `to_nirs4all` admits `root_seed`.
+- The four `studio_*nonlinear_exploration_*` recipes name their network by `class`. nirs4all 1.11 refused
+  `function` with `framework`.
+- `validate --strict` asks Core to read the recipe, with the keywords of DAG-ML, and names an unknown one. It
+  called `nirs4all.PipelineConfigs`, which 1.11 does not have, and said that nirs4all was not installed. The
+  own list of step keywords is gone: `{"step": ...}`, a keyword of DAG-ML, is no longer refused.
+- `evaluate` compares each recorded score with the score of its own partition. It compared the validation
+  score with the one of the test.
 - `validate --strict` and `publish` refuse a class of `n4m` that the installed
   nirs4all-methods does not have, such as `n4m.roles.StandardNormalVariate` for
   `n4m.roles.SNV`. Without nirs4all-methods, a line says that the classes were not checked.

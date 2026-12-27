@@ -7,8 +7,7 @@
 
 # nirs4all-recipes
 
-> **Status: 0.1.0 beta.** The storage envelope and the cross-language `index.json`
-> contract are frozen at `schema_version: 1`. Catalogue website:
+> **Status: 0.3 beta**, for nirs4all 1.11. The index of the catalogue has the `schema_version: 2`. Catalogue website:
 > **[recipes.nirs4all.org](https://recipes.nirs4all.org)**.
 
 The public, versioned **collection of pre-configured, tested nirs4all pipelines** —
@@ -48,15 +47,20 @@ pip install "nirs4all-recipes[nirs4all]"
 ```
 
 That extra installs nirs4all 1.11, the version that runs the recipes. Recipes itself remains lightweight and can browse or fetch
-recipes without installing nirs4all.
+recipes without installing nirs4all: `n4r.list(framework="nirs4all")` lists them.
 
 ```python
+import nirs4all
 import nirs4all_recipes as n4r
 
-n4r.list(framework="nirs4all")        # browse the catalogue
-pipe = n4r.get("snv_savgol_pls")      # resolve by name (local → bundled → remote, sha256-verified)
-config = pipe.to_nirs4all()           # hand to nirs4all.run() / predict()
+pipe = n4r.get("core_portable_snv_savgol_pls")          # by name: local, bundled or remote
+result = nirs4all.run(pipe.to_nirs4all(), "my_dataset/")
+print(result.best_rmse, result.best_r2)
 ```
+
+`my_dataset/` holds your spectra and your values: `Xcal.csv` and `Ycal.csv` to train,
+`Xval.csv` and `Yval.csv` to test. The [documentation of nirs4all](https://nirs4all.readthedocs.io) gives the
+other forms of a dataset.
 
 For provider/core clients that want explicit preset/pipeline names,
 `get_pipeline_list()`, `get_pipeline()`, and `get_bundle()` are the stable

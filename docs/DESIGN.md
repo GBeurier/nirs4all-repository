@@ -208,8 +208,7 @@ functional evaluation, when `nirs4all`'s own `BundleLoader` opens it.
 - The pipeline **id** is the directory slug and the primary key.
 - The recipe file's full **SHA-256** is its byte identity. The legacy nirs4all
   `config_sha256` hashes only the selected steps with compact sorted JSON and truncates
-  to 16 characters; it omits root fields and need not match `PipelineConfigs.get_hash`
-  after framework processing. Existing authored fingerprints remain provenance records.
+  to 16 characters; it omits root fields and is no identity of a run. Existing authored fingerprints remain provenance records.
   For dag-ml, authored graph/campaign/controller fingerprints are retained when present.
 - Artifact blobs are addressed by full SHA-256 (`content_fingerprint`).
 - `index.json` indexes on `id` and exposes all fingerprints so a client can verify the

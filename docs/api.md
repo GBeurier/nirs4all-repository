@@ -88,8 +88,8 @@ types, order and complete variant mappings.
 
 `contracts/public-v1-surface.n4a.json` freezes the Recipes exports, provider
 entry points, required nirs4all recipes and the range of the `nirs4all` extra.
-`scripts/check_public_v1_surface.py` validates them, loads every nirs4all recipe
-through the public `PipelineConfigs` of the installed nirs4all, and emits one JSON
+`scripts/check_public_v1_surface.py` validates them, reads every nirs4all recipe
+with the Core of the installed nirs4all, and emits one JSON
 receipt. `--surface-only` checks the package without nirs4all.
 
 ## Optional local project client

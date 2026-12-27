@@ -9,23 +9,27 @@ nirs4all library and tool, across languages, plus a catalogue website at
 
 ```{admonition} Status
 :class: note
-0.1.0 beta. The storage envelope and the cross-language `index.json` contract are frozen
-at `schema_version: 1`.
+0.3 beta, for nirs4all 1.11. The index of the catalogue has the `schema_version: 2`.
 ```
 
 ## Quickstart
 
 ```bash
-pip install nirs4all-recipes
+pip install "nirs4all-recipes[nirs4all]"
 ```
 
 ```python
+import nirs4all
 import nirs4all_recipes as n4r
 
-n4r.list(framework="nirs4all")        # browse the catalogue
-pipe = n4r.get("snv_savgol_pls")      # resolve by name (local → bundled → remote)
-config = pipe.to_nirs4all()           # exact config or refusal; runtime support is separate
+pipe = n4r.get("core_portable_snv_savgol_pls")          # by name: local, bundled or remote
+result = nirs4all.run(pipe.to_nirs4all(), "my_dataset/")
+print(result.best_rmse, result.best_r2)
 ```
+
+`my_dataset/` holds your spectra and your values: `Xcal.csv` and `Ycal.csv` to train,
+`Xval.csv` and `Yval.csv` to test. The [documentation of nirs4all](https://nirs4all.readthedocs.io) gives the
+other forms of a dataset.
 
 ```{toctree}
 :maxdepth: 2

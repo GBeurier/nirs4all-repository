@@ -235,7 +235,7 @@ wheel-bundled copy resolves the same `relpath`s offline under
 
 | value | meaning | parsed/validated as |
 |---|---|---|
-| `nirs4all/pipeline-config` | a bare step list, or an object containing exactly one of `pipeline` and `steps`; both aliases together are refused even when equal | structural step checks only; list/alias shape, root fields and nested values are preserved. The legacy 16-character `config_sha256` covers steps only and is not a complete recipe identity or guaranteed framework hash. Optional strict check via `nirs4all.PipelineConfigs` |
+| `nirs4all/pipeline-config` | a bare step list, or an object containing exactly one of `pipeline` and `steps`; both aliases together are refused even when equal | structural step checks only; list/alias shape, root fields and nested values are preserved. The legacy 16-character `config_sha256` covers steps only and is not a complete recipe identity or guaranteed framework hash. Optional strict check: Core reads the recipe with the keywords of DAG-ML |
 | `dag-ml/pipeline-dsl` | a declared dag-ml DSL list or object | non-empty list/object check only; Recipes does not compile it |
 | `dag-ml/compiled-artifact` | a declared compiled artifact containing `graph` and `campaign_template` | required root keys present only; Recipes does not validate graph semantics or replay |
 | `dag-ml/graph-spec` | a native DAG-ML GraphSpec v1 | admission requires `dag_ml.validate_graph_json` after the security scan |
@@ -289,8 +289,8 @@ have been refreshed. Duplicate YAML source keys are refused before any import wr
 or source-git query.
 
 Apart from mandatory GraphSpec admission, strict framework checks run only with
-`validate --strict` and `publish`. A class of n4m that the installed nirs4all-methods
-does not have is an error; the other findings are warnings. Structural acceptance is
+`validate --strict` and `publish`. A class or a method ID of n4m that the installed
+nirs4all-methods does not have is an error; the other findings are warnings. Structural acceptance is
 not proof that a runtime will execute the recipe. Security scanning is deliberately
 separate from contextual dependency observations. It examines import-shaped strings
 and native `n4m:`/`n4m.` references throughout **all step subtrees**, including nested
@@ -314,15 +314,16 @@ nested model is scanned just like other step strings: owner serialization can im
 it before execution. Plain display names such as `My step` remain ordinary strings.
 The root name/description exemptions remain unchanged. Strict framework validation
 is invoked only after all static errors and security findings are absent; rejected
-recipes must never reach `PipelineConfigs` through `validate --strict`. A clean
+recipes must never reach Core through `validate --strict`. A clean
 static scan still permits imports from allowlisted roots during an opt-in strict
 check and is not a sandbox. DAG-ML display exemptions do not qualify cross-routing
 a DAG-ML recipe through the nirs4all parser.
 The scan admits the complete import path of a public class in `n4m.roles`,
 `n4m.model_selection` or `n4m.model_selection.aom_search`, such as `n4m.roles.SNV`,
-and counts `n4m` as its Python module root. Every other `n4m` reference is refused as
-an unqualified owner namespace: `n4m:` role references such as `n4m:pls`, and aliases
-such as `n4m.SNV`. Recipes does not expand them.
+and counts `n4m` as its Python module root. It also admits the complete ID of a native
+method, such as `n4m:preprocessing.scatter.snv`: it imports no module and every language
+runs it. Every other `n4m` reference is refused as an unqualified owner namespace, such as
+`n4m:pls` and `n4m.SNV`. Recipes does not expand them.
 
 ### Derived execution requirements
 
@@ -467,7 +468,7 @@ in Section 9 directly.
 | `show <id>` / `card <id>` | print descriptor + evaluation | no |
 | `get <id> [--with-artifacts]` | fetch to cache, print path | network |
 | `add <id> --recipe FILE --framework F [...]` | scaffold `pipelines/<id>/` from a recipe | no |
-| `validate [<id> | --all] [--strict]` | schema + structure + checksums + security scan; `--strict` also looks up the classes of n4m and reads the recipe with nirs4all | `--strict` only |
+| `validate [<id> | --all] [--strict]` | schema + structure + checksums + security scan; `--strict` also looks up the names of n4m and reads the recipe with Core | `--strict` only |
 | `scan <id>` | security scan only (class allow-list + pickle opcodes) | no |
 | `build` | regenerate `manifest.json` + `ro-crate-metadata.json` + `catalog/index.json` | no |
 | `site [--out site]` | render the static catalogue site | no |
