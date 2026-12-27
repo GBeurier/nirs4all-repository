@@ -2,43 +2,19 @@
 """Lossless recipe parsing, structural validation, and requirement observations.
 
 The repository validates recipes *structurally* without importing the heavy
-frameworks, so the hermetic CI gate stays dependency-light. Strict, framework-level
-validation via ``nirs4all.PipelineConfigs`` is opt-in; DAG-ML compilation remains
-an owner responsibility, not a Recipes check.
+frameworks, so the hermetic CI gate stays dependency-light. The keywords of a recipe
+belong to DAG-ML: ``validate --strict`` asks the installed Core to read the recipe.
 """
 
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 from .canonical import nirs4all_config_hash, validate_json_value
 from .schema import EXECUTION_REQUIREMENTS_UNKNOWN, Framework, RecipeFormat
-
-#: Structural admission vocabulary, not a compiler or an exhaustive owner schema.
-NIRS4ALL_STEP_KEYWORDS = frozenset(
-    {
-        "class",
-        "function",
-        "instance",
-        "params",
-        "model",
-        "meta_model",
-        "y_processing",
-        "feature_augmentation",
-        "branch",
-        "merge",
-        "name",
-        "finetune_params",
-        "action",
-        "_or_",
-        "_cartesian_",
-        "_range_",
-        "pick",
-        "count",
-    }
-)
 
 
 class RecipeError(ValueError):
@@ -102,10 +78,6 @@ def _check_nirs4all_step(step: Any, index: int) -> None:
         raise RecipeError(f"step {index} must be a string or mapping, got {type(step).__name__}")
     if not step:
         raise RecipeError(f"step {index} is an empty mapping")
-    # Stay forward-compatible with nirs4all (don't reject unknown keys), but a step must
-    # carry at least one recognised keyword.
-    if not (set(step) & NIRS4ALL_STEP_KEYWORDS):
-        raise RecipeError(f"step {index} has no recognised nirs4all keyword: {sorted(step)}")
 
 
 def validate_nirs4all_structure(recipe: Any) -> list[Any]:
@@ -223,6 +195,14 @@ def is_n4m_class(reference: str) -> bool:
     """Tell whether a reference is the full import path of a class in a public n4m module."""
     module, _, name = reference.rpartition(".")
     return module in {"n4m.roles", "n4m.model_selection", "n4m.model_selection.aom_search"} and name.isidentifier() and not name.startswith("_")
+
+
+def is_n4m_method(reference: str) -> bool:
+    """Tell whether a reference is the full ID of a native method, as ``n4m:preprocessing.scatter.snv``.
+
+    Every language runs it. It names a function of the Methods library and imports no module.
+    """
+    return re.fullmatch(r"n4m:[a-z][a-z0-9_]*(\.[a-z0-9_]+)+", reference) is not None
 
 
 def python_reference_root(reference: str) -> str | None:

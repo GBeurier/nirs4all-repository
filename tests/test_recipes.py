@@ -46,12 +46,10 @@ def test_validate_nirs4all_structure_ok():
     )
 
 
-def test_validate_nirs4all_structure_rejects_archival_step_records():
-    with pytest.raises(RecipeError, match="no recognised nirs4all keyword"):
-        validate_recipe_structure(
-            {"steps": [{"step": "sklearn.preprocessing.MinMaxScaler"}]},
-            RecipeFormat.nirs4all_pipeline_config,
-        )
+@pytest.mark.parametrize(("step", "message"), [({}, "empty mapping"), (3, "string or mapping")])
+def test_validate_nirs4all_structure_rejects_a_step_without_content(step, message):
+    with pytest.raises(RecipeError, match=message):
+        validate_recipe_structure({"steps": [step]}, RecipeFormat.nirs4all_pipeline_config)
 
 
 def test_validate_dagml_dsl_ok():
