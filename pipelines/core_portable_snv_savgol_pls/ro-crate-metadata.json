@@ -42,29 +42,29 @@
     {
       "@id": "card.md",
       "@type": "File",
-      "contentSize": 605,
-      "dagml:sha256": "d003455cd4d39ddf2290964b4e91bbb3c64d7c159fc3edeb06eb2211d0577226",
+      "contentSize": 710,
+      "dagml:sha256": "52fe6a6115bb614c510c709f70a175877a8a22258584dcea5ef40d1a9b5b5da3",
       "encodingFormat": "text/markdown",
       "name": "card.md",
-      "sha256": "d003455cd4d39ddf2290964b4e91bbb3c64d7c159fc3edeb06eb2211d0577226"
+      "sha256": "52fe6a6115bb614c510c709f70a175877a8a22258584dcea5ef40d1a9b5b5da3"
     },
     {
       "@id": "descriptor.yaml",
       "@type": "File",
-      "contentSize": 1291,
-      "dagml:sha256": "d418e269294531f3de462b917c6a5649ef0c8bada43ecb194251422dc4e4d623",
+      "contentSize": 1305,
+      "dagml:sha256": "fe4fbba075a07b397665fbd40c82df0240359daad9e95f1067613c8f8c89dab4",
       "encodingFormat": "application/yaml",
       "name": "descriptor.yaml",
-      "sha256": "d418e269294531f3de462b917c6a5649ef0c8bada43ecb194251422dc4e4d623"
+      "sha256": "fe4fbba075a07b397665fbd40c82df0240359daad9e95f1067613c8f8c89dab4"
     },
     {
       "@id": "pipeline.json",
       "@type": "File",
-      "contentSize": 717,
-      "dagml:sha256": "e2f9875050c03862274197eaa4335891b12afc0e10e8323f96b66f7a2a1ec2d2",
+      "contentSize": 783,
+      "dagml:sha256": "ae64fa1cecf5845cdbc391791bfdf0f63bf3a8ec0627b2f4a85c6504d8d2bdb9",
       "encodingFormat": "application/json",
       "name": "pipeline.json",
-      "sha256": "e2f9875050c03862274197eaa4335891b12afc0e10e8323f96b66f7a2a1ec2d2"
+      "sha256": "ae64fa1cecf5845cdbc391791bfdf0f63bf3a8ec0627b2f4a85c6504d8d2bdb9"
     }
   ]
 }

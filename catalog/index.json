@@ -3,7 +3,7 @@
   "catalog": "nirs4all-recipes",
   "catalog_version": "0.3.0",
   "count": 26,
-  "generated_at": "2026-12-25",
+  "generated_at": "2026-12-27",
   "pipelines": {
     "core_portable_snv_savgol_pls": {
       "authors": [
@@ -16,17 +16,14 @@
       "card_url": "pipeline/core_portable_snv_savgol_pls.html",
       "descriptor": {
         "relpath": "descriptor.yaml",
-        "sha256": "d418e269294531f3de462b917c6a5649ef0c8bada43ecb194251422dc4e4d623",
-        "size_bytes": 1291,
+        "sha256": "fe4fbba075a07b397665fbd40c82df0240359daad9e95f1067613c8f8c89dab4",
+        "size_bytes": 1305,
         "url": "https://recipes.nirs4all.org/data/pipelines/core_portable_snv_savgol_pls/descriptor.yaml"
       },
       "evaluation": null,
       "execution_requirements": {
         "framework": "nirs4all",
-        "python_module_roots": [
-          "n4m",
-          "sklearn"
-        ],
+        "python_module_roots": [],
         "recipe_format": "nirs4all/pipeline-config",
         "schema": "nirs4all-recipes.execution-requirements.v1",
         "unknown": [
@@ -42,8 +39,8 @@
           "backend": null,
           "download_url": null,
           "relpath": "card.md",
-          "sha256": "d003455cd4d39ddf2290964b4e91bbb3c64d7c159fc3edeb06eb2211d0577226",
-          "size_bytes": 605,
+          "sha256": "52fe6a6115bb614c510c709f70a175877a8a22258584dcea5ef40d1a9b5b5da3",
+          "size_bytes": 710,
           "storage": "inline",
           "url": "https://recipes.nirs4all.org/data/pipelines/core_portable_snv_savgol_pls/card.md"
         }
@@ -57,8 +54,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "e2f9875050c03862274197eaa4335891b12afc0e10e8323f96b66f7a2a1ec2d2",
-        "size_bytes": 717,
+        "sha256": "ae64fa1cecf5845cdbc391791bfdf0f63bf3a8ec0627b2f4a85c6504d8d2bdb9",
+        "size_bytes": 783,
         "url": "https://recipes.nirs4all.org/data/pipelines/core_portable_snv_savgol_pls/pipeline.json"
       },
       "reference": {
@@ -813,8 +810,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "a6222ce48acd066b2400856dfc938f054a5cb63febb3ad0985f395bc995ac6bb",
-        "size_bytes": 7012,
+        "sha256": "fcb8a0a483e5eceb11d73fc965c61ddfb03ea78b63bdce9e8c6c0c24238eabe6",
+        "size_bytes": 6977,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_classification/pipeline.json"
       },
       "reference": null,
@@ -883,8 +880,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "1d74a1a711133d1dc94cf85dd3f82041ce59915bdb44c9a5542d39a0d5dce47f",
-        "size_bytes": 7232,
+        "sha256": "401146770f2b6dea4f28ee53fc8ba375adb4bce87718c81ea1c20305bebce123",
+        "size_bytes": 7197,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_deep_nonlinear_exploration_regression/pipeline.json"
       },
       "reference": null,
@@ -1086,8 +1083,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "e0bc7bc1b51e2fc605baf51a6ec8b35aae241dd5e9a6bb16df4b5f4da06db1b5",
-        "size_bytes": 4624,
+        "sha256": "d7cfbb65b3ac90d4ddd8517bffc9e6faa2e1dfba2fee984d39d86c7f72f1cfe0",
+        "size_bytes": 4589,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_nonlinear_exploration_classification/pipeline.json"
       },
       "reference": null,
@@ -1156,8 +1153,8 @@
       "recipe": {
         "format": "nirs4all/pipeline-config",
         "relpath": "pipeline.json",
-        "sha256": "dda5a045b255f9ea4d92972e90717854c2698e03aee33ade0b51fc4f2caed866",
-        "size_bytes": 4914,
+        "sha256": "b4b51b1f23eec6ce3e4d2bc05de37cde72b9e445190d73a53532272c4f57949f",
+        "size_bytes": 4879,
         "url": "https://recipes.nirs4all.org/data/pipelines/studio_nonlinear_exploration_regression/pipeline.json"
       },
       "reference": null,

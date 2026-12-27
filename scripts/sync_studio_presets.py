@@ -79,6 +79,8 @@ def _with_n4m_classes(node: object) -> object:
         return {"class": name, "params": dict(defaults)} if defaults else name
     if not isinstance(node, dict):
         return node
+    if node.get("framework") == "pytorch" and "function" in node:  # nirs4all 1.11 names a network as a class.
+        return {"class": node["function"]}
     old = node.get("class")
     if old not in N4M_CLASSES:
         return {key: _with_n4m_classes(value) for key, value in node.items()}

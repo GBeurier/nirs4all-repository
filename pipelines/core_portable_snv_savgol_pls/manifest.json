@@ -3,10 +3,7 @@
   "created_at": "2026-07-04",
   "execution_requirements": {
     "framework": "nirs4all",
-    "python_module_roots": [
-      "n4m",
-      "sklearn"
-    ],
+    "python_module_roots": [],
     "recipe_format": "nirs4all/pipeline-config",
     "schema": "nirs4all-recipes.execution-requirements.v1",
     "unknown": [
@@ -20,22 +17,22 @@
   "files": [
     {
       "relpath": "card.md",
-      "sha256": "d003455cd4d39ddf2290964b4e91bbb3c64d7c159fc3edeb06eb2211d0577226",
-      "size_bytes": 605
+      "sha256": "52fe6a6115bb614c510c709f70a175877a8a22258584dcea5ef40d1a9b5b5da3",
+      "size_bytes": 710
     },
     {
       "relpath": "descriptor.yaml",
-      "sha256": "d418e269294531f3de462b917c6a5649ef0c8bada43ecb194251422dc4e4d623",
-      "size_bytes": 1291
+      "sha256": "fe4fbba075a07b397665fbd40c82df0240359daad9e95f1067613c8f8c89dab4",
+      "size_bytes": 1305
     },
     {
       "relpath": "pipeline.json",
-      "sha256": "e2f9875050c03862274197eaa4335891b12afc0e10e8323f96b66f7a2a1ec2d2",
-      "size_bytes": 717
+      "sha256": "ae64fa1cecf5845cdbc391791bfdf0f63bf3a8ec0627b2f4a85c6504d8d2bdb9",
+      "size_bytes": 783
     }
   ],
   "fingerprints": {
-    "config_sha256": "faf9236f8d232dae"
+    "config_sha256": "962c2d328c1991d8"
   },
   "framework": "nirs4all",
   "generated_by": "nirs4all-core portable parity fixtures",

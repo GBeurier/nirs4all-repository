@@ -249,8 +249,7 @@
     },
     {
       "model": {
-        "function": "nirs4all.operators.models.pytorch.nicon.customizable_nicon",
-        "framework": "pytorch"
+        "class": "nirs4all.operators.models.pytorch.nicon.customizable_nicon"
       },
       "name": "NICON-CNN",
       "finetune_params": {

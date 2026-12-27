@@ -215,7 +215,7 @@ def test_actual_model_factory_dependencies_remain_explicitly_unknown(repo_root):
     assert len(ids) == 4
     for pid in ids:
         pipe = n4r.get(pid, root=repo_root)
-        assert '"framework": "pytorch"' in _text(pipe.recipe())
+        assert "models.pytorch.nicon" in _text(pipe.recipe())
         block = pipe.execution_requirements()
         assert "nirs4all" in block["python_module_roots"]
         assert "torch" not in block["python_module_roots"]
@@ -243,15 +243,35 @@ def test_complete_n4m_class_paths_are_admitted(reference):
     assert execution_requirements(recipe, Framework.nirs4all, FMT)["python_module_roots"] == ["n4m"]
 
 
+def test_a_native_method_id_is_admitted_and_needs_no_module():
+    recipe = {"pipeline": ["n4m:preprocessing.scatter.snv", {"model": {"class": "n4m:models.pls.pls_regression"}}]}
+    assert scan_config(recipe, FMT).ok
+    assert execution_requirements(recipe, Framework.nirs4all, FMT)["python_module_roots"] == []
+
+
+@pytest.mark.parametrize("reference", ["n4m:", "n4m:os/system", "n4m:.snv", "n4m:models.pls;x", "n4m:Models.pls", "n4m:models.pls\n"])
+def test_a_text_that_is_no_method_id_is_refused(reference):
+    assert not scan_config({"pipeline": [{"class": reference}]}, FMT).ok
+
+
 @pytest.mark.parametrize("command", [["publish"], ["validate", "--strict"]])
 @pytest.mark.parametrize(("reference", "code", "message"), [
     ("n4m.roles.SNV", 0, ""),
     ("n4m.roles.StandardNormalVariate", 1, "n4m.roles.StandardNormalVariate does not exist in the installed nirs4all-methods 1.11.0"),
     ("n4m.model_selection.SPXYFold", 0, "were not checked, because n4m cannot be imported"),
+    ("n4m:preprocessing.scatter.snv", 0, ""),
+    ("n4m:preprocessing.scatter.svn", 1, "n4m:preprocessing.scatter.svn does not exist in the installed nirs4all-methods 1.11.0"),
 ])
 def test_a_class_that_n4m_does_not_have_is_refused(make_catalog, monkeypatch, command, reference, code, message):
     package, roles = ModuleType("n4m"), ModuleType("n4m.roles")
     package.__version__, roles.SNV = "1.11.0", object
+
+    def method_class(method_id):
+        if method_id != "preprocessing.scatter.snv":
+            raise ValueError(f"no n4m role class for {method_id!r}")
+        return object
+
+    roles.method_class = method_class
     for name, module in (("n4m", package), ("n4m.roles", roles), ("n4m.model_selection", None), ("nirs4all", None)):
         monkeypatch.setitem(sys.modules, name, module)
     governance = {"status": "draft", "visibility": "public", "trust": "experimental"}

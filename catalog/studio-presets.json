@@ -1504,8 +1504,7 @@
             },
             {
               "model": {
-                "function": "nirs4all.operators.models.pytorch.nicon.customizable_nicon",
-                "framework": "pytorch"
+                "class": "nirs4all.operators.models.pytorch.nicon.customizable_nicon"
               },
               "name": "NICON-CNN",
               "train_params": {
@@ -1710,8 +1709,7 @@
             },
             {
               "model": {
-                "function": "nirs4all.operators.models.pytorch.nicon.customizable_nicon_classification",
-                "framework": "pytorch"
+                "class": "nirs4all.operators.models.pytorch.nicon.customizable_nicon_classification"
               },
               "name": "NICON-CNN",
               "train_params": {
@@ -3183,8 +3181,7 @@
             },
             {
               "model": {
-                "function": "nirs4all.operators.models.pytorch.nicon.customizable_nicon",
-                "framework": "pytorch"
+                "class": "nirs4all.operators.models.pytorch.nicon.customizable_nicon"
               },
               "name": "NICON-CNN",
               "finetune_params": {
@@ -3504,8 +3501,7 @@
             },
             {
               "model": {
-                "function": "nirs4all.operators.models.pytorch.nicon.customizable_nicon_classification",
-                "framework": "pytorch"
+                "class": "nirs4all.operators.models.pytorch.nicon.customizable_nicon_classification"
               },
               "name": "NICON-CNN",
               "finetune_params": {
