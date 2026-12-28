@@ -43,7 +43,7 @@
   ],
   "nirs4all_integration": {
     "extra_requirement": "nirs4all>=1.11,<1.12",
-    "validation_export": "nirs4all_core.run_command",
+    "validation_export": "nirs4all.command",
     "recipe_ids": [
       "core_portable_snv_savgol_pls",
       "detrend_ridge",

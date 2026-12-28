@@ -9,12 +9,8 @@ lazily.
 
 from __future__ import annotations
 
-import json
-import tempfile
-from contextlib import redirect_stderr
 from dataclasses import dataclass, field
 from importlib import import_module
-from io import StringIO
 from pathlib import Path
 from typing import Any
 
@@ -154,13 +150,12 @@ def read_with_core(recipe_path: Path) -> dict[str, Any]:
         ImportError: when Core is not installed.
         RecipeError: when Core refuses the recipe.
     """
-    from nirs4all_core import run_command
+    from nirs4all import command
 
-    with tempfile.TemporaryDirectory() as folder, redirect_stderr(StringIO()) as said:
-        answer = Path(folder) / "answer.json"
-        if run_command(["recipe-check", "--input", str(recipe_path), "--output", str(answer)]):
-            raise RecipeError(said.getvalue().strip())
-        read: dict[str, Any] = json.loads(answer.read_text(encoding="utf-8"))
+    try:
+        read: dict[str, Any] = command("recipe-check", {"input": recipe_path})
+    except ValueError as exc:
+        raise RecipeError(str(exc)) from exc
     return read
 
 

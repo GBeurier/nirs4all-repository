@@ -6,7 +6,6 @@ from __future__ import annotations
 import importlib.util
 import json
 import warnings
-from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import pytest
@@ -16,11 +15,7 @@ from nirs4all_recipes.schema import RecipeFormat
 from nirs4all_recipes.store import list_pipeline_ids
 from nirs4all_recipes.validate import read_with_core
 
-try:
-    CURRENT = version("nirs4all").startswith("1.11.")
-except PackageNotFoundError:
-    CURRENT = False
-pytestmark = pytest.mark.skipif(not CURRENT, reason="needs nirs4all 1.11")
+nirs4all = pytest.importorskip("nirs4all")
 
 ROOT = Path(__file__).resolve().parents[1]
 IDS = list_pipeline_ids(ROOT)
@@ -69,7 +64,6 @@ def _dataset(classes):
 
 
 def _run(steps, classes=False):
-    import nirs4all
     import numpy as np
 
     with warnings.catch_warnings(record=True) as said:
@@ -127,11 +121,15 @@ def test_a_recipe_of_native_methods_runs_without_python(pipeline_id):
     if not all(is_n4m_method(name) for name in names):
         assert pipeline_id != "core_portable_snv_savgol_pls"
         pytest.skip("it names classes of Python")
-    from nirs4all.api.core_run import in_text, item_of
-    from nirs4all_core import RunResult, run_pipeline
+    import n4m
 
-    alone = RunResult(run_pipeline(in_text(item_of(_dataset(classes=False))["dataset"]), {"schema": "dag-ml.pipeline-dsl.v1", "dsl": recipe}))
-    assert alone.best_score == pytest.approx(_run(recipe).best_score, rel=1e-12)
+    x, y, parts = _dataset(classes=False)
+    rows = {"targets": [y.tolist()], "partitions": ["train"] * parts["train"] + ["test"] * len(y[parts["test"]])}
+    data = nirs4all.command("dataset", record={"matrices": [x.tolist()], "rows": rows})
+    request = {"dataset": data["dataset"], "pipeline": {"schema": "dag-ml.pipeline-dsl.v1", "dsl": recipe}}
+    alone = nirs4all.command("run", {"run_id": "run:recipe", "methods_library": n4m.library_path()}, request)
+    best = nirs4all.command("results", record={"model": alone, "request": {"name": "best"}})["rows"]["final"]
+    assert best["test_score"] == pytest.approx(_run(recipe).best_score, rel=1e-12)
 
 
 @pytest.mark.parametrize("page", ["README.md", "docs/index.md"])

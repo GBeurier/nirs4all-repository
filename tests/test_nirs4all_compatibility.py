@@ -37,19 +37,19 @@ def _strict_warnings(make_catalog, recipe) -> list[str]:
 
 
 def test_strict_validation_reads_the_recipe_with_the_keywords_of_dag_ml(make_catalog) -> None:
-    pytest.importorskip("nirs4all_core", reason="needs Core")
+    pytest.importorskip("nirs4all", reason="needs nirs4all")
     good = {"split": "kfold", "params": {"n_splits": 3}}
     model = {"model": {"class": "sklearn.linear_model.Ridge"}}
     assert _strict_warnings(make_catalog, [good, model]) == []
 
 
 def test_strict_validation_names_an_unknown_keyword(make_catalog) -> None:
-    pytest.importorskip("nirs4all_core", reason="needs Core")
+    pytest.importorskip("nirs4all", reason="needs nirs4all")
     (warning,) = _strict_warnings(make_catalog, [{"modl": {"class": "sklearn.linear_model.Ridge"}}])
     assert "unknown step keyword `modl`" in warning
 
 
 def test_strict_validation_says_when_core_is_absent(make_catalog, monkeypatch) -> None:
-    monkeypatch.setitem(sys.modules, "nirs4all_core", None)
+    monkeypatch.setitem(sys.modules, "nirs4all", None)
     (warning,) = _strict_warnings(make_catalog, [{"model": {"class": "sklearn.linear_model.Ridge"}}])
     assert warning.startswith("strict nirs4all check skipped:")

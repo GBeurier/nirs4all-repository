@@ -7,6 +7,8 @@ shape but may still change before `1.0`.
 
 ## [0.3.0] - Unreleased
 
+Strict validation now reads recipes through `nirs4all.command` in SDK 1.11.
+
 The project is now **nirs4all-recipes**. Its former name, nirs4all-repository, ends with
 0.2.0. The old names are not accepted: there is no alias module, and files or credentials
 with the old names are refused.
