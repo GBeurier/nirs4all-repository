@@ -77,15 +77,14 @@ The catalogue is a static contract: any language fetches
 recipe `url`, and verifies the published `sha256`. See {doc}`SPECIFICATION` §9.
 
 A recipe runs in every language when all its operators are native methods, named `n4m:` and an ID.
-`core_portable_snv_savgol_pls` is one. The others name classes of Python. Put the file of the recipe
-under `dsl`. In JavaScript, with `data` from `dataset-read` of Core:
+`core_portable_snv_savgol_pls` is one. The others name classes of Python. Give the file of the recipe to `run`,
+here with a dataset in a file:
 
 ```javascript
-const recipe = { schema: 'dag-ml.pipeline-dsl.v1', dsl: JSON.parse(fs.readFileSync('pipeline.json', 'utf8')) };
-const model = await runPipeline(data, recipe);
+const result = await run('pipeline.json', 'dataset.json');
 ```
 
-R takes the steps, `nirs4all_run(recipe$pipeline, data)`, and Octave the same structure as JavaScript.
-Without a language, the command `pipeline-run` of `nirs4all-core-archive` reads
+R writes `nirs4all_run("pipeline.json", "dataset.json")`, Octave `nirs4all.run('pipeline.json', 'dataset.json')`.
+Without a language, the command `run` of `nirs4all-core-archive` reads
 `{"dataset": data, "pipeline": recipe}`. See
 [datasets and folds](https://github.com/GBeurier/nirs4all-core/blob/main/docs/datasets_and_folds.md) of Core.
