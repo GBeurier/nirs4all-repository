@@ -31,7 +31,10 @@ def _steps(pipeline_id):
 
 def _installed(step):
     """TabPFN downloads its weights at the first fit, so its steps are left out too."""
-    roots = {python_reference_root(name) for name in recipe_class_refs([step], RecipeFormat.nirs4all_pipeline_config)} - {None}
+    references = recipe_class_refs([step], RecipeFormat.nirs4all_pipeline_config)
+    roots = {python_reference_root(name) for name in references} - {None}
+    if any(name.startswith("nirs4all.operators.models.pytorch.") for name in references):
+        roots.add("torch")
     return "tabpfn" not in roots and all(importlib.util.find_spec(root) for root in roots)
 
 
