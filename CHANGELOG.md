@@ -5,7 +5,7 @@ All notable changes to **nirs4all-recipes** are documented here. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the public surface is stable in
 shape but may still change before `1.0`.
 
-## [0.3.0] - Unreleased
+## [0.3.0] - 2026-12-30
 
 Strict validation now reads recipes through `nirs4all.command` in SDK 1.11.
 
