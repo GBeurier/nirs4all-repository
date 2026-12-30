@@ -57,5 +57,5 @@ html_theme_options = {
     "dark_css_variables": {"color-brand-primary": "#2dd4bf", "color-brand-content": "#2dd4bf"},
 }
 
-ogp_site_url = "https://nirs4all-recipes.readthedocs.io/en/latest/"
+ogp_site_url = "https://nirs4all-repository.readthedocs.io/en/latest/"
 ogp_image = "https://recipes.nirs4all.org/assets/brand/og.png"

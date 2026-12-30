@@ -34,8 +34,9 @@ with the old names are refused.
 | Catalogue functions | `build_catalog`, `build_index` with `repository_version` | the same with `catalog_version` |
 | Surface contract | `n4a.repository-public-v1-surface/v1`, `nirs4all.repository.catalog` | `n4a.recipes-public-v1-surface/v1`, `nirs4all.recipes.catalog` |
 | Website | `https://repository.nirs4all.org` | `https://recipes.nirs4all.org` |
-| Documentation | `https://nirs4all-repository.readthedocs.io` | `https://nirs4all-recipes.readthedocs.io` |
 | Source code | `https://github.com/GBeurier/nirs4all-repository` | `https://github.com/GBeurier/nirs4all-recipes` |
+
+The [documentation](https://nirs4all-repository.readthedocs.io) keeps its existing URL.
 
 Issue new credentials, and add the private recipes again to an empty project store: the
 identity of a record contains the schema ID, so an old record reads as `corrupt_record`.

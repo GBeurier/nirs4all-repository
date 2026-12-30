@@ -67,7 +67,7 @@ n4a-recipes = "nirs4all_recipes.cli:app"
 [project.urls]
 Homepage = "https://recipes.nirs4all.org"
 Repository = "https://github.com/GBeurier/nirs4all-recipes"
-Documentation = "https://nirs4all-recipes.readthedocs.io"
+Documentation = "https://nirs4all-repository.readthedocs.io"
 Issues = "https://github.com/GBeurier/nirs4all-recipes/issues"
 Changelog = "https://github.com/GBeurier/nirs4all-recipes/blob/main/CHANGELOG.md"
 

@@ -95,7 +95,7 @@ def _header(prefix: str) -> str:
         '<span class="pill-badge">recipes</span><span class="spacer"></span>'
         '<nav><a href="https://nirs4all.org">nirs4all.org</a>'
         '<a href="https://github.com/GBeurier/nirs4all-recipes">GitHub</a>'
-        '<a href="https://nirs4all-recipes.readthedocs.io">Docs</a></nav>'
+        '<a href="https://nirs4all-repository.readthedocs.io">Docs</a></nav>'
         "</div></header>"
     )
 
