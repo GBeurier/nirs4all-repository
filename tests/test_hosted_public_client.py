@@ -26,6 +26,7 @@ from nirs4all_recipes.store import load_descriptor_bytes
 
 PUBLICATION_ID = "a" * 32
 SERVER_URL = "https://example.invalid"
+requires_posix_cache = pytest.mark.skipif(os.name != "posix", reason="Hosted cache requires POSIX private files")
 
 
 @pytest.fixture
@@ -118,6 +119,17 @@ def hosted(monkeypatch, public_bundle):
     return Client
 
 
+@pytest.mark.skipif(os.name == "posix", reason="Non-POSIX cache refusal")
+@pytest.mark.parametrize("acquire", [n4r.get_public, n4r.fetch_public])
+def test_non_posix_cache_refuses_before_download(hosted, tmp_path, acquire):
+    with pytest.raises(PublicPresetError, match="^local_files_require_posix$"):
+        acquire(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
+    assert hosted.detail_calls == 1
+    assert not hosted.downloads
+    assert not (tmp_path / "hosted-public").exists()
+
+
+@requires_posix_cache
 def test_exact_public_files_and_owner_load_keep_full_recipe(hosted, public_bundle, tmp_path):
     original = copy.deepcopy(hosted.detail)
     preset = get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path,
@@ -147,6 +159,7 @@ def test_exact_public_files_and_owner_load_keep_full_recipe(hosted, public_bundl
         pipeline.to_nirs4all()
 
 
+@requires_posix_cache
 def test_current_detail_is_read_before_reusing_exact_cache(hosted, tmp_path):
     first = get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
     downloads = list(hosted.downloads)
@@ -158,6 +171,7 @@ def test_current_detail_is_read_before_reusing_exact_cache(hosted, tmp_path):
     assert hosted.downloads == downloads
 
 
+@requires_posix_cache
 def test_withdrawal_refuses_despite_cached_bytes(hosted, tmp_path):
     preset = get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
     hosted.active = False
@@ -167,6 +181,7 @@ def test_withdrawal_refuses_despite_cached_bytes(hosted, tmp_path):
     assert preset.directory.is_dir()
 
 
+@requires_posix_cache
 def test_withdrawal_during_transfer_does_not_publish_cache(hosted, tmp_path):
     hosted.fail_after_download = True
     with pytest.raises(PublicPresetError, match="public_request_failed"):
@@ -176,6 +191,7 @@ def test_withdrawal_during_transfer_does_not_publish_cache(hosted, tmp_path):
 
 
 @pytest.mark.parametrize("name", ["pipeline.json", "descriptor.yaml", "card.md", "manifest.json"])
+@requires_posix_cache
 def test_corrupt_cache_refuses_without_redownload_or_fallback(hosted, tmp_path, name):
     preset = get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
     (preset.directory / name).write_bytes(b"tampered")
@@ -187,6 +203,7 @@ def test_corrupt_cache_refuses_without_redownload_or_fallback(hosted, tmp_path, 
         preset.load()
 
 
+@requires_posix_cache
 def test_cache_is_scoped_by_service_and_publication(hosted, tmp_path):
     first = get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
     second = get_public(PUBLICATION_ID, server_url="https://other.invalid", cache_dir=tmp_path)
@@ -198,15 +215,18 @@ def test_cache_is_scoped_by_service_and_publication(hosted, tmp_path):
 @pytest.mark.parametrize("field,value", [
     ("schema", "recipes.project-public-recipe/v2"), ("trust", "official"),
     ("trust", "community"), ("static_validation", "unknown"),
-    ("functional_validation", "passed"), ("id", "another_recipe"),
+    ("functional_validation", "passed"), pytest.param("id", "another_recipe", marks=requires_posix_cache),
 ])
 def test_projection_claims_and_descriptor_must_match(hosted, tmp_path, field, value):
     hosted.detail["projection"][field] = value
-    with pytest.raises(PublicPresetError):
+    expected = "public_recipe_refused" if field == "id" else "invalid_public_preset"
+    with pytest.raises(PublicPresetError, match=expected):
         get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
 
 
-@pytest.mark.parametrize("mutation", ["destination", "identity", "extra", "duplicate", "missing", "unknown", "digest", "size"])
+@pytest.mark.parametrize("mutation", ["destination", "identity", "extra", "duplicate", "missing", "unknown",
+                                      pytest.param("digest", marks=requires_posix_cache),
+                                      pytest.param("size", marks=requires_posix_cache)])
 def test_invalid_public_detail_or_source_integrity_refuses(hosted, tmp_path, mutation):
     if mutation == "destination":
         hosted.detail["destination"] = "arena"
@@ -224,11 +244,13 @@ def test_invalid_public_detail_or_source_integrity_refuses(hosted, tmp_path, mut
         hosted.detail["files"][0]["sha256"] = "0" * 64
     elif mutation == "size":
         hosted.detail["files"][0]["size_bytes"] += 1
-    with pytest.raises(PublicPresetError):
+    expected = "cache_corrupt" if mutation in {"digest", "size"} else "invalid_public_preset"
+    with pytest.raises(PublicPresetError, match=expected):
         get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
     assert not list(tmp_path.glob("hosted-public/*/" + PUBLICATION_ID))
 
 
+@requires_posix_cache
 def test_curated_security_scan_cannot_be_widened_by_environment(hosted, monkeypatch, tmp_path):
     hosted.files["pipeline.json"] = b'{"pipeline":[{"class":"os.system","params":{"command":"synthetic"}}]}'
     hosted.detail = public_detail(hosted.files)
@@ -237,6 +259,7 @@ def test_curated_security_scan_cannot_be_widened_by_environment(hosted, monkeypa
         get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
 
 
+@requires_posix_cache
 def test_requirements_preserve_exact_native_sidecar_without_framework_execution(hosted, tmp_path):
     descriptor = yaml.safe_load(hosted.files["descriptor.yaml"])
     descriptor["framework"] = "dag-ml"
@@ -258,6 +281,7 @@ def test_requirements_preserve_exact_native_sidecar_without_framework_execution(
     assert pipeline.execution_requirements()["unknown"]
 
 
+@requires_posix_cache
 def test_undeclared_requirement_attachment_refuses(hosted, tmp_path):
     hosted.files["requirements.json"] = b"{}"
     hosted.detail = public_detail(hosted.files)
@@ -265,6 +289,7 @@ def test_undeclared_requirement_attachment_refuses(hosted, tmp_path):
         get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
 
 
+@requires_posix_cache
 def test_acquisition_and_load_do_not_import_recipe_components(hosted, monkeypatch, tmp_path):
     original_import = builtins.__import__
 
@@ -297,6 +322,7 @@ def test_only_explicit_publication_ids_are_accepted(value, tmp_path):
         get_public(value, server_url=SERVER_URL, cache_dir=tmp_path)
 
 
+@requires_posix_cache
 def test_public_facades_return_the_public_handle(hosted, tmp_path):
     first = n4r.get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
     second = n4r.fetch_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
@@ -304,6 +330,7 @@ def test_public_facades_return_the_public_handle(hosted, tmp_path):
     assert first.directory == second.directory
 
 
+@requires_posix_cache
 def test_symlink_or_nonprivate_cache_file_refuses(hosted, tmp_path):
     preset = get_public(PUBLICATION_ID, server_url=SERVER_URL, cache_dir=tmp_path)
     card = preset.directory / "card.md"
