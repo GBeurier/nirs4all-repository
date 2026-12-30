@@ -5,9 +5,13 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import sys
 from types import SimpleNamespace
 
 import pytest
+
+if sys.platform == "win32":
+    pytest.skip("The project service requires POSIX", allow_module_level=True)
 
 from nirs4all_recipes.project_protocol import SUBMISSION_SCHEMA, parse_submission
 from nirs4all_recipes.project_public import project_recipe_projection
